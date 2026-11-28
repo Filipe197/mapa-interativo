@@ -386,8 +386,16 @@
         },
         curto: (it) => (it.name.includes(':') ? it.name.slice(it.name.indexOf(':') + 1).trim() : it.name),
       },
+      // demais categorias: separadas pelo tipo do local quando há mais de um tipo (ex.: Lojas → Posto de gasolina, Lava-jato…)
+      _tipo: { resto: 'Sem tipo', nome: (it) => it.type || 'Sem tipo', curto: (it) => it.name },
     },
   };
+  function subgrupoDe(cat, items) {
+    const regras = game && SUBGRUPOS[game.id];
+    if (!regras) return null;
+    if (regras[cat.id]) return regras[cat.id];
+    return regras._tipo && new Set(items.map((it) => it.type || '')).size > 1 ? regras._tipo : null;
+  }
   const openSubs = new Set(); // coleções abertas na lista ("card|Delights")
 
   const neon = () => (game && NEON[game.id]) || null;
@@ -566,7 +574,7 @@
               <input type="checkbox" ${found.has(it.id) ? 'checked' : ''} title="Encontrado">
             </div>`;
         // categorias divididas em coleções (ex.: cartas por série): cada coleção abre e fecha sozinha
-        const sub = SUBGRUPOS[game.id]?.[cat.id];
+        const sub = subgrupoDe(cat, items);
         const fillSub = () => {
           const grupos = new Map();
           for (const it of items) {
