@@ -452,6 +452,8 @@
         store: 'building-store', fence: 'tools', safe: 'lock-dollar', towatm: 'credit-card', payday: 'cash', weapon: 'bomb',
         safehouse: 'home', shop: 'shopping-bag', food: 'glass-cocktail', transport: 'bus', civic: 'shield',
         leisure: 'building-carousel', building: 'building-skyscraper', other: 'map-pin',
+        lootbox: 'box', scoop: 'container', watch: 'clock-hour-4', wyman: 'engine', easteregg: 'egg', carmeet: 'car-garage',
+        kittylab: 'flask', helipad: 'helicopter-landing',
       },
       groups: { colecionaveis: 'star', atividades: 'target', crime: 'moneybag', locais: 'map-pin', outros: 'pin' },
       trust: { comunidade: 'camera' },

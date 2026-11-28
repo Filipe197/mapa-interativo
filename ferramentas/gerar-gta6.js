@@ -16,7 +16,26 @@ const path = require('path');
 const src = process.argv[2] || path.join(__dirname, 'gta6-dados');
 const load = (f) => JSON.parse(fs.readFileSync(path.join(src, f), 'utf8').replace(/^\uFEFF/, ''));
 const locations = load('locations.json');
-const { kinds } = load('categories.json');
+const { kinds: kindsFonte } = load('categories.json');
+// A fonte joga vários tipos diferentes na categoria "other". Aqui cada tipo vira a sua categoria, no grupo certo.
+// Os ids dos locais não mudam, então o progresso já marcado continua valendo. Tipos novos sem regra ficam em "Outros".
+const DIVIDIR_OUTROS = [
+  // [tipo na fonte (minúsculas), categoria nova (ou existente), grupo, nome, ícone, cor]
+  ['yellow loot box', 'lootbox', 'Collectibles', 'Caixas amarelas de saque', '📦', '#f2c94c'],
+  ['scoop container', 'scoop', 'Collectibles', 'Contêineres SCOOP', '🔒', '#f4a259'],
+  ['luxury watch', 'watch', 'Collectibles', 'Relógios de luxo', '⌚', '#d4af37'],
+  ['wyman car', 'wyman', 'Collectibles', 'Peças de carro do Wyman', '🔧', '#9b5de5'],
+  ['easter egg', 'easteregg', 'Collectibles', 'Easter eggs e segredos', '🥚', '#06d6a0'],
+  ['waink noflusher', 'waink'],
+  ['car meet', 'carmeet', 'Activities', 'Encontros de carros', '🚘', '#ef476f'],
+  ['kitty litter lab', 'kittylab', 'Crime', 'Laboratórios de Kitty Litter', '🧪', '#8ac926'],
+  ['helipad', 'helipad', 'Places', 'Helipontos', '🚁', '#4cc9f0'],
+];
+const REGRA_OUTROS = new Map(DIVIDIR_OUTROS.map((r) => [r[0], r]));
+const kindDe = (l) => (l.kind === 'other' && REGRA_OUTROS.has(String(l.type || '').toLowerCase()) ? REGRA_OUTROS.get(String(l.type).toLowerCase())[1] : l.kind);
+const kinds = [...kindsFonte];
+DIVIDIR_OUTROS.filter((r) => r.length > 2 && !kinds.some((k) => k.key === r[1]))
+  .forEach(([, key, group, name, icon, colour]) => kinds.push({ key, group, name, icon, colour }));
 const districts = load('districts.json');
 // traduções para o português (geradas à parte; nomes próprios do jogo continuam em inglês)
 const optional = (f) => (fs.existsSync(path.join(src, f)) ? load(f) : {});
@@ -90,7 +109,7 @@ const SRC = { name: 'Open GTA 6 Map (CC BY 4.0)', url: 'https://github.com/fbrit
 const groups = GROUPS.map(([key, id, name, icon]) => ({
   id, name, icon,
   categories: kinds.filter((k) => k.group === key).map((k) => {
-    const items = all.filter((l) => l.kind === k.key)
+    const items = all.filter((l) => kindDe(l) === k.key)
       .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
       .map((l) => {
         const extra = { id: l.id };
