@@ -602,7 +602,7 @@
         const fill = sub ? fillSub : (count = Math.max(PAGE, shownCount.get(cat.id) || 0)) => {
           const n = Math.min(count, list.length);
           shownCount.set(cat.id, n);
-          box.innerHTML = (list.slice(0, n).map(row).join('') || '<div class="empty">Nenhum item.</div>')
+          box.innerHTML = (list.slice(0, n).map((it) => row(it)).join('') || '<div class="empty">Nenhum item.</div>')
             + (n < list.length ? `<button class="more-btn">Mostrar mais ${Math.min(PAGE, list.length - n)} (faltam ${list.length - n})</button>` : '');
           box.querySelector('.more-btn')?.addEventListener('click', () => fill(n + PAGE));
           box.dataset.filled = '1';
