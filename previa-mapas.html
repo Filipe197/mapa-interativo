@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia — versões do mapa do GTA VI</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090c;--panel:#12141a;--panel2:#1a1d25;--line:#2a2e38;--text:#e9ecf2;--muted:#9aa3b2;--accent:#e8542f;--ok:#3fbf73;--warn:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,sans-serif;padding:20px 16px 60px}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:0 0 6px}
+h1{font-size:28px} h1 span{color:var(--accent)} h2{font-size:19px;margin-top:34px}
+p{color:var(--muted);margin:0 0 12px}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{padding:10px 12px;font-size:13px;color:var(--muted)}
+figcaption b{color:var(--text);font-family:Oswald,sans-serif;letter-spacing:.4px;text-transform:uppercase;font-size:14px;margin-right:6px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:Oswald,sans-serif;letter-spacing:.4px;text-transform:uppercase;font-weight:500;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.sim{color:var(--ok)} .nao{color:#ff6b6b} .talvez{color:var(--warn)}
+.rolar{overflow-x:auto}
+.nota{border-left:3px solid var(--accent);padding:10px 14px;background:var(--panel);border-radius:0 12px 12px 0;color:var(--muted);margin-top:12px}
+.nota b{color:var(--text)}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;padding:16px;cursor:zoom-out;z-index:9}
+#zoom img{max-width:100%;max-height:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Versões do <span>mapa do GTA VI</span></h1>
+  <p>Comparação entre o mapa que o site usa hoje (Open GTA 6 Map) e o do <b>gtadb.org</b>, o outro mapa aberto do GTA VI, com a mesma licença (CC BY 4.0).
+  As imagens são capturas de tela dos dois sites, na mesma área e escala parecida. Clique numa imagem para ampliar.</p>
+
+  <h2>1. Mapa inteiro</h2>
+  <div class="par">
+    <figure><img src="previa-mapas/atual-inteiro.jpg" alt=""><figcaption><b>Atual</b>Cores fortes, estilo "mapa de navegador". Litoral com brilho.</figcaption></figure>
+    <figure><img src="previa-mapas/gtadb-inteiro-grande.jpg" alt=""><figcaption><b>gtadb</b>(Abre mais de perto, na região de Vice City.) Estilo "Google Maps" com relevo sombreado: morros, vegetação e fundo do mar com profundidade.</figcaption></figure>
+  </div>
+
+  <h2>2. Mesma área aproximada (aeroporto de Vice City)</h2>
+  <div class="par">
+    <figure><img src="previa-mapas/atual-aeroporto.jpg" alt=""><figcaption><b>Atual</b>Ruas nítidas, prédios como manchas lilás sem contorno.</figcaption></figure>
+    <figure><img src="previa-mapas/gtadb-aeroporto.jpg" alt=""><figcaption><b>gtadb</b>Mais detalhe: contorno dos prédios, pistas com marcações, terminais, vegetação e água com textura.</figcaption></figure>
+  </div>
+
+  <h2>3. Zoom máximo</h2>
+  <div class="par">
+    <figure><img src="previa-mapas/atual-maximo.jpg" alt=""><figcaption><b>Atual</b>No zoom máximo a imagem fica borrada: a fonte não tem mais detalhe que isso.</figcaption></figure>
+    <figure><img src="previa-mapas/gtadb-3d-perto.jpg" alt=""><figcaption><b>gtadb</b>Bem de perto, as formas continuam com borda definida (visão 3D inclinada; em 2D fica igual, só reto).</figcaption></figure>
+  </div>
+
+  <h2>4. Visão 3D (só no gtadb)</h2>
+  <div class="par">
+    <figure><img src="previa-mapas/gtadb-3d.jpg" alt=""><figcaption><b>gtadb 3D</b>O mapa inclinado com o relevo do terreno, que dá para girar.</figcaption></figure>
+    <div class="nota" style="margin:0"><b>O 3D mostra o relevo do chão (morros, fundo do mar), não os prédios.</b>
+      Não resolve a dúvida "térreo ou telhado": os prédios continuam planos. Para isso, o selo "onde fica" da outra prévia ajuda mais.
+      Também pesa: o 3D roda em WebGL e é bem mais pesado no celular que o mapa atual.</div>
+  </div>
+
+  <h2>Comparação</h2>
+  <div class="rolar"><table>
+    <thead><tr><th></th><th>Atual (Open GTA 6 Map)</th><th>gtadb.org</th></tr></thead>
+    <tbody>
+      <tr><td>Detalhe de perto</td><td class="nao">Borra no zoom máximo</td><td class="sim">Prédios com contorno, pistas, relevo</td></tr>
+      <tr><td>Versões</td><td>Dia e noite</td><td>Dia (2D) e 3D com relevo</td></tr>
+      <tr><td>Licença</td><td class="sim">CC BY 4.0</td><td class="sim">CC BY 4.0</td></tr>
+      <tr><td>Encaixe com os 5.838 locais</td><td class="sim">Perfeito (mesma fonte)</td><td class="talvez">Precisa calibrar: o gtadb usa outro sistema de coordenadas. Dá para converter com pontos de referência conhecidos e conferir no mapa.</td></tr>
+      <tr><td>Hospedagem das imagens</td><td class="sim">Já estão no site</td><td class="talvez">O servidor do gtadb não deixa outros sites carregarem as imagens. Seria preciso baixar as imagens do repositório deles (licença permite) e publicar aqui; tamanho a medir antes.</td></tr>
+      <tr><td>Peso no celular</td><td class="sim">Leve</td><td class="sim">2D: parecido · <span class="talvez">3D: pesado</span></td></tr>
+      <tr><td>Modo noite</td><td class="sim">Tem</td><td class="nao">Não tem (dá para manter o noite atual como opção)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="nota"><b>Como poderia entrar no site:</b> o mapa do gtadb como um terceiro estilo no botão de estilo do mapa (Dia · Noite · Detalhado), com todos os pinos e categorias funcionando igual.
+  Antes de decidir, eu precisaria conferir duas coisas: se as imagens estão disponíveis no repositório para baixar (e quanto pesam) e se os pontos encaixam certinho depois da conversão.</div>
+
+  <h2>Outra opção: mapa oficial da Rockstar</h2>
+  <p>Segundo sites de mapas do jogo, a Rockstar ia liberar um mapa oficial de Leonida para imprimir no dia do lançamento (não conferi no site da Rockstar). É uma imagem única, bonita, mas feita para pôster: o site já testou o pôster antigo e ele não encaixava com os locais. Não entra na comparação por isso.</p>
+</div>
+<div id="zoom"><img alt=""></div>
+<script>
+const z = document.getElementById('zoom');
+document.querySelectorAll('figure img').forEach((i) => i.onclick = () => { z.querySelector('img').src = i.src; z.style.display = 'grid'; });
+z.onclick = () => { z.style.display = 'none'; };
+</script>
+</body>
+</html>

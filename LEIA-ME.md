@@ -33,7 +33,9 @@ Depois acesse http://localhost:8765.
   aceita só pedidos vindos do site, com limite de 30 perguntas por hora por IP e respostas de até 700 tokens.
   Localmente (python http.server) o chat não funciona; só no site publicado.
 - **Aplicativo:** dá para instalar no celular ou no PC pela opção "Instalar" do navegador. O mapa já visto funciona sem internet.
-  Ao publicar uma versão nova, aumente `VERSAO` em `sw.js`.
+  **Atualização automática:** a cada commit, o gancho `ferramentas/pre-commit` (instalado em `.git/hooks/`) troca `versao.json` e a
+  `VERSAO` do `sw.js`. O `auto-atualizar.js` confere essa versão ao abrir, ao voltar para o app e a cada 5 minutos: se mudou, a página
+  recarrega sozinha (ou mostra "Atualizar" se a pessoa está usando). Depois de clonar o projeto de novo: `cp ferramentas/pre-commit .git/hooks/`.
 
 ## De onde vêm os dados
 
@@ -126,7 +128,7 @@ Os arquivos `dados/gta6.js` e `dados/rdr2.js` são gerados: edite os geradores, 
 - Endereço: https://mapa-interativo.vercel.app (confira o endereço exato no painel do Vercel).
 - Não dá para publicar com `vercel deploy` direto do PC: no plano grátis o envio pela linha de comando aceita até
   100 MB, e os blocos dos mapas têm cerca de 370 MB. Por isso a publicação passa pelo GitHub.
-- Para republicar depois de mudar algo, aumente `VERSAO` em `sw.js` e rode na pasta do projeto:
+- Para republicar depois de mudar algo, rode na pasta do projeto (a versão muda sozinha):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ferramentas\publicar.ps1

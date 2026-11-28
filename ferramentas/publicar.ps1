@@ -1,6 +1,6 @@
 ﻿# Publica o site no Vercel: envia as mudanças para o GitHub, e o Vercel publica sozinho a cada envio.
 # Uso, na pasta MapaInterativo:   powershell -ExecutionPolicy Bypass -File ferramentas\publicar.ps1
-# Antes de publicar mudanças no site, aumente VERSAO em sw.js para quem já instalou receber a versão nova.
+# A versão (sw.js e versao.json) muda sozinha no commit, pelo gancho ferramentas/pre-commit: quem está com o site aberto recebe a versão nova.
 # O que não vai para o site publicado está em .vercelignore; o que não vai nem para o GitHub, em .gitignore.
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot

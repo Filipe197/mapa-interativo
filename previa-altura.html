@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia — onde fica (altura)</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090c;--panel:#12141a;--panel2:#1a1d25;--line:#2a2e38;--text:#e9ecf2;--muted:#9aa3b2;--accent:#e8542f;--pink:#ff4fa3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,sans-serif;padding:20px 16px 60px}
+.wrap{max-width:1000px;margin:0 auto}
+h1,h2{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:0 0 6px}
+h1{font-size:28px} h1 span{color:var(--accent)} h2{font-size:18px;margin-top:30px}
+p{color:var(--muted);margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+/* selo "onde fica" */
+.alt{display:inline-flex;align-items:center;gap:5px;font:600 11.5px Inter,sans-serif;border-radius:999px;padding:2px 9px;border:1px solid}
+.alt-telhado{color:#ffb38a;border-color:#ff7a3d;background:rgba(255,122,61,.12)}
+.alt-andar{color:#c9b3ff;border-color:#9b7bff;background:rgba(155,123,255,.12)}
+.alt-terreo{color:#9fe3b8;border-color:#3fbf73;background:rgba(63,191,115,.12)}
+.alt-subsolo{color:#d0d4dc;border-color:#7d8594;background:rgba(125,133,148,.14)}
+.alt-agua{color:#8fdcff;border-color:#2fb5f0;background:rgba(47,181,240,.12)}
+/* balão */
+.pop{max-width:320px}
+.pop .cab{display:flex;justify-content:space-between;gap:8px;align-items:center;font:600 11px Oswald,sans-serif;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+.pop h3{margin:4px 0 6px;font:600 16px Inter,sans-serif}
+.pop img{display:block;width:100%;height:160px;object-fit:cover;border-radius:6px;border:1px solid var(--line);margin:8px 0;background:#0b0d11}
+.pop .desc{font-size:13px;color:#cfd5df}
+.pop .desc mark{background:none;color:#ffd166;font-weight:600}
+/* lista */
+.lista .it{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.lista .it:last-child{border-bottom:0}
+.lista .n{color:var(--muted);font-size:12px;width:22px;text-align:right}
+.lista .nome{flex:1;min-width:0}
+.lista small{display:block;color:var(--muted)}
+/* pinos */
+.pinos{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;padding:18px 8px 6px}
+.pino{position:relative;width:34px;height:34px;border-radius:50%;background:#14161c;border:2px solid var(--pink);display:grid;place-items:center;box-shadow:0 0 12px rgba(255,79,163,.55)}
+.pino svg{width:18px;height:18px;stroke:var(--pink)}
+.pino b{position:absolute;right:-9px;top:-9px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;border:1.5px solid #08090c}
+.pino + span{display:block;text-align:center;font-size:11px;color:var(--muted);margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.nums div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.nums b{display:block;font:700 22px Oswald,sans-serif}
+.nota{border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel);border-radius:0 10px 10px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Prévia: <span>onde fica</span> o item</h1>
+  <p>Não existe versão 3D do mapa do GTA VI com altura. A fonte (Open GTA 6 Map) só tem o mapa de dia e o de noite, e os locais vêm só com a posição no mapa, sem a altura.
+  O que dá para fazer é ler a descrição de cada local e mostrar um selo dizendo se ele fica no telhado, num andar de cima, no térreo, no subsolo ou debaixo d'água.
+  Exemplos abaixo com locais reais.</p>
+
+  <h2>Quantos locais têm essa informação</h2>
+  <div class="nums">
+    <div><b>228</b><span class="alt alt-telhado">🏢 No alto</span></div>
+    <div><b>77</b><span class="alt alt-andar">🪜 Andar de cima</span></div>
+    <div><b>45</b><span class="alt alt-terreo">🚪 Térreo</span></div>
+    <div><b>6</b><span class="alt alt-subsolo">⬇ Subsolo</span></div>
+    <div><b>20</b><span class="alt alt-agua">🌊 Debaixo d'água</span></div>
+  </div>
+  <p style="margin-top:10px">Cerca de 370 dos 5.838 locais. Nos outros, a descrição não diz a altura; aí a captura de tela, quando existe, continua sendo a melhor pista. Os números são a contagem inicial e devem mudar um pouco depois que eu conferir os textos.</p>
+
+  <h2>1. No balão do local</h2>
+  <div class="grid">
+    <div class="card pop">
+      <div class="cab"><span>Armas para pegar</span><span class="alt alt-telhado">🏢 No alto</span></div>
+      <h3>Rifle de precisão</h3>
+      <img src="https://raw.githubusercontent.com/fbritoferreira/gta6/77cd5024140f8ff857363998a210750191d9c777/public/screenshots/weapon-spawn-001.webp" alt="">
+      <div class="desc"><mark>No topo da torre</mark> há um rifle de precisão.</div>
+    </div>
+    <div class="card pop">
+      <div class="cab"><span>Cartas colecionáveis</span><span class="alt alt-andar">🪜 2º andar</span></div>
+      <h3>Backyard Wrestling: BAM Shovel</h3>
+      <img src="https://raw.githubusercontent.com/fbritoferreira/gta6/77cd5024140f8ff857363998a210750191d9c777/public/screenshots/card-backyard-wrestling-003.webp" alt="">
+      <div class="desc">BAM Shovel 8 de 12 — <mark>no segundo andar</mark>, no lado oposto à água, do grande prédio rosa do Harpoon Saloon.</div>
+    </div>
+    <div class="card pop">
+      <div class="cab"><span>Meteoritos</span><span class="alt alt-agua">🌊 Debaixo d'água</span></div>
+      <h3>Fragmento de meteorito</h3>
+      <img src="https://raw.githubusercontent.com/fbritoferreira/gta6/77cd5024140f8ff857363998a210750191d9c777/public/screenshots/gta6-meteorite-097.webp" alt="">
+      <div class="desc"><mark>No fundo, debaixo d'água.</mark></div>
+    </div>
+  </div>
+  <p style="margin-top:10px">O trecho da descrição que diz a altura fica destacado em amarelo.</p>
+
+  <h2>2. No pino do mapa</h2>
+  <div class="card">
+    <div class="pinos">
+      <div><div class="pino"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9z"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/></svg><b style="background:#ff7a3d">▲</b></div><span>no alto</span></div>
+      <div><div class="pino"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9z"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/></svg><b style="background:#9b7bff;color:#fff">2</b></div><span>andar de cima</span></div>
+      <div><div class="pino"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9z"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/></svg><b style="background:#7d8594">▼</b></div><span>subsolo</span></div>
+      <div><div class="pino"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9z"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/></svg><b style="background:#2fb5f0">~</b></div><span>debaixo d'água</span></div>
+      <div><div class="pino"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9z"/><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2"/></svg></div><span>sem informação</span></div>
+    </div>
+    <p style="margin:8px 0 0">Uma bolinha no canto do pino. Dá para ver de longe quais itens exigem subir, sem abrir o balão.</p>
+  </div>
+
+  <h2>3. Na lista e no filtro</h2>
+  <div class="grid">
+    <div class="card lista">
+      <div class="it"><span class="n">85</span><div class="nome">Delights: Thelma<small>Sala de controle no topo da Badger R&amp;D Tower</small></div><span class="alt alt-telhado">🏢 No alto</span></div>
+      <div class="it"><span class="n">103</span><div class="nome">Liberty City Wrath: Dartanyon Pearson<small>No andar de cima da casa</small></div><span class="alt alt-andar">🪜 Andar de cima</span></div>
+      <div class="it"><span class="n">6</span><div class="nome">America's Next Top Hooker: Sapphire<small>No porão, ao lado da cama</small></div><span class="alt alt-subsolo">⬇ Subsolo</span></div>
+      <div class="it"><span class="n">13</span><div class="nome">Los Santos Pounders: Maximus Goldbart<small>No térreo, do lado de fora</small></div><span class="alt alt-terreo">🚪 Térreo</span></div>
+    </div>
+    <div class="card">
+      <p style="color:var(--text);margin-bottom:8px">Filtro "Onde fica" no painel de categorias:</p>
+      <div class="chips"><span class="chip on">Todos</span><span class="chip">🏢 No alto</span><span class="chip">🪜 Andar de cima</span><span class="chip">🚪 Térreo</span><span class="chip">⬇ Subsolo</span><span class="chip">🌊 Debaixo d'água</span></div>
+      <p style="margin-top:10px">Ex.: escolher "No alto" mostra só o que fica em telhado ou no topo de prédio, para pegar tudo de helicóptero de uma vez.</p>
+    </div>
+  </div>
+
+  <h2>Qualidade da imagem no zoom</h2>
+  <p class="nota">Continua igual: o selo não muda o mapa. As imagens do mapa do GTA VI têm 4 vezes mais detalhe do que aparece com o mapa inteiro na tela. No zoom máximo, cada pixel da imagem ocupa exatamente um pixel da tela, sem esticar. A fonte não tem uma versão com mais detalhe que essa.</p>
+</div>
+</body>
+</html>

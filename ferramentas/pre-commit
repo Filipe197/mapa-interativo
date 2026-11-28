@@ -1,0 +1,12 @@
+#!/bin/sh
+# Gancho do git (cópia instalada em .git/hooks/pre-commit): a cada commit, marca uma versão nova do site.
+# - versao.json: lido por auto-atualizar.js; quando muda, o app aberto se recarrega sozinho.
+# - VERSAO em sw.js: faz o service worker renovar a cópia offline.
+# Instalar de novo (ex.: depois de clonar):  cp ferramentas/pre-commit .git/hooks/pre-commit
+cd "$(git rev-parse --show-toplevel)" || exit 0
+# só quando o commit muda algo que vai para o site
+git diff --cached --name-only | grep -v -E '^(ferramentas/|LEIA-ME|previa-|\.git)' | grep -q . || exit 0
+v="v-$(date +%Y%m%d-%H%M%S)"
+printf '{"v":"%s"}\n' "$v" > versao.json
+sed -i "s/^const VERSAO = '[^']*';/const VERSAO = '$v';/" sw.js
+git add versao.json sw.js
