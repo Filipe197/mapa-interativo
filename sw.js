@@ -2,7 +2,7 @@
    - Arquivos do site e dados: "rede primeiro" (pega a versão nova quando há internet; usa a cópia sem internet).
    - Blocos do mapa e capturas de tela: "cache primeiro" (guarda o que você já viu).
    Ao publicar uma versão nova do site, aumente VERSAO para limpar os caches antigos. */
-const VERSAO = 'v-20261128-fix1';
+const VERSAO = 'v-20261128-visitas';
 const APP = `app-${VERSAO}`;
 const BLOCOS = `blocos-${VERSAO}`;
 const IMAGENS = `imagens-${VERSAO}`;
@@ -57,6 +57,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
+    if (url.pathname.startsWith('/_vercel/')) return; // contador de visitas do Vercel: sempre direto da rede
     if (url.pathname.includes('/mapas/')) { e.respondWith(cachePrimeiro(req, BLOCOS, LIMITE_BLOCOS)); return; }
     e.respondWith(redePrimeiro(req));
     return;
