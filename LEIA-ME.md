@@ -29,7 +29,7 @@ Depois acesse http://localhost:8765.
   como "só no epílogo" (contorno da região no `gerar-rdr2.js`). No GTA 6, são frases da descrição que falam de
   capítulo, missão, edição ou de algo perdível.
 - **💬 Chat com IA (DeepSeek):** responde dúvidas usando os dados do mapa e cria botões "Ver no mapa". A chave fica só
-  no Netlify, na variável de ambiente `DEEPSEEK_API_KEY`, e é lida pela função `netlify/functions/chat.mjs`. Ela
+  no Vercel, na variável de ambiente `DEEPSEEK_API_KEY`, e é lida pela função `api/chat.mjs`. Ela
   aceita só pedidos vindos do site, com limite de 30 perguntas por hora por IP e respostas de até 700 tokens.
   Localmente (python http.server) o chat não funciona; só no site publicado.
 - **Aplicativo:** dá para instalar no celular ou no PC pela opção "Instalar" do navegador. O mapa já visto funciona sem internet.
@@ -102,7 +102,7 @@ Os arquivos `dados/gta6.js` e `dados/rdr2.js` são gerados: edite os geradores, 
 - Uma tarefa do Agendador de Tarefas do Windows ("Mapa Interativo - atualizar dados") roda todo dia às 9h, ou assim
   que o PC ligar, se estava desligado nesse horário. Ela executa `ferramentastualizar.ps1`.
 - O script verifica se o Open GTA 6 Map ou o RDOMap mudaram. Se mudaram, baixa os dados novos, confere se o JSON está
-  válido, gera os arquivos do site, baixa desenhos novos do RDR2, atualiza a versão do cache e publica no Netlify.
+  válido, gera os arquivos do site, baixa desenhos novos do RDR2, atualiza a versão do cache e publica no Vercel (via GitHub).
   Se a checagem cruzada do RDR2 falhar ou algo der erro, nada é publicado.
 - Registro de cada execução: `ferramentastualizacao.log`.
 - Rodar na mão: `powershell -ExecutionPolicy Bypass -File ferramentastualizar.ps1` (opções `-Forcar` e `-SemPublicar`).
@@ -112,15 +112,21 @@ Os arquivos `dados/gta6.js` e `dados/rdr2.js` são gerados: edite os geradores, 
   rebaixados.
 
 ## Publicação
-- Endereço: https://mapa-interativo-c7a142.netlify.app (Netlify, fora do Google: `noindex` e `robots.txt`).
+- Hospedagem: Vercel (plano Hobby, até 100 publicações por dia), ligado a um repositório privado no GitHub.
+  Cada `git push` na branch `main` publica sozinho. Fora do Google: `noindex` (em `vercel.json`) e `robots.txt`.
+- Endereço: https://mapa-interativo.vercel.app (confira o endereço exato no painel do Vercel).
+- Não dá para publicar com `vercel deploy` direto do PC: no plano grátis o envio pela linha de comando aceita até
+  100 MB, e os blocos dos mapas têm cerca de 370 MB. Por isso a publicação passa pelo GitHub.
 - Para republicar depois de mudar algo, aumente `VERSAO` em `sw.js` e rode na pasta do projeto:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ferramentas\publicar.ps1
 ```
 
-O script monta uma cópia só com os arquivos do site, sem `ferramentas/`, o pôster e o LEIA-ME, e envia ao Netlify.
-Só os arquivos que mudaram sobem.
+O script faz commit de tudo e envia ao GitHub. O que fica fora do site publicado (`ferramentas/`, pôster, prévias,
+LEIA-ME) está em `.vercelignore`; o que fica fora até do GitHub, em `.gitignore`.
+- Cabeçalhos (cache dos mapas por 30 dias, `noindex`, etc.) ficam em `vercel.json`.
+- As pastas `netlify/`, `.netlify/` e o arquivo `_headers` são da hospedagem antiga e podem ser apagados.
 
 ## Zelda: Ocarina of Time (remake de 2026, Switch 2)
 
