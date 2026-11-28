@@ -1,0 +1,17 @@
+{
+  "name": "Mapa Interativo — GTA 6 e RDR2",
+  "short_name": "Mapa Interativo",
+  "description": "Mapa interativo de GTA 6 e Red Dead Redemption 2 com colecionáveis, progresso, rotas e anotações.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08090c",
+  "theme_color": "#08090c",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icones/icone-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

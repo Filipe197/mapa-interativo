@@ -1,0 +1,9 @@
+# arquivos locais que não vão para o GitHub
+.netlify/
+netlify/
+_headers
+.vercel/
+__pycache__/
+ferramentas/atualizacao.log
+.env*
+node_modules/

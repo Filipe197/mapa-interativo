@@ -1,0 +1,211 @@
+{
+  "_sobre": "Posição aproximada de cada região no mapa oficial de Hyrule do remake (mapas/zelda-hyrule-oficial.jpg, 1980x1440, imagem \"OoTNS2 Map of Hyrule\" da Zelda Wiki). tipo: campo | floresta | montanha | agua | deserto | cidade | masmorra",
+  "largura": 1980,
+  "altura": 1440,
+  "regioes": {
+    "Hyrule Field": {
+      "pt": "Campo de Hyrule",
+      "x": 900,
+      "y": 690,
+      "tipo": "campo"
+    },
+    "Market": {
+      "pt": "Mercado (Cidade do Castelo)",
+      "x": 845,
+      "y": 530,
+      "tipo": "cidade"
+    },
+    "Temple of Time": {
+      "pt": "Templo do Tempo",
+      "x": 935,
+      "y": 505,
+      "tipo": "cidade"
+    },
+    "Hyrule Castle": {
+      "pt": "Castelo de Hyrule",
+      "x": 790,
+      "y": 400,
+      "tipo": "cidade"
+    },
+    "Outside Ganon's Castle": {
+      "pt": "Arredores do Castelo de Ganon",
+      "x": 745,
+      "y": 350,
+      "tipo": "cidade"
+    },
+    "Lon Lon Ranch": {
+      "pt": "Rancho Lon Lon",
+      "x": 760,
+      "y": 770,
+      "tipo": "campo"
+    },
+    "Kakariko Village": {
+      "pt": "Vila Kakariko",
+      "x": 1215,
+      "y": 585,
+      "tipo": "cidade"
+    },
+    "Graveyard": {
+      "pt": "Cemitério de Kakariko",
+      "x": 1420,
+      "y": 530,
+      "tipo": "cidade"
+    },
+    "Death Mountain Trail": {
+      "pt": "Trilha da Montanha da Morte",
+      "x": 1120,
+      "y": 430,
+      "tipo": "montanha"
+    },
+    "Goron City": {
+      "pt": "Cidade Goron",
+      "x": 1290,
+      "y": 400,
+      "tipo": "montanha"
+    },
+    "Death Mountain Crater": {
+      "pt": "Cratera da Montanha da Morte",
+      "x": 1215,
+      "y": 290,
+      "tipo": "montanha"
+    },
+    "Zora's River": {
+      "pt": "Rio Zora",
+      "x": 1180,
+      "y": 730,
+      "tipo": "agua"
+    },
+    "Zora's Domain": {
+      "pt": "Domínio Zora",
+      "x": 1530,
+      "y": 690,
+      "tipo": "agua"
+    },
+    "Zora's Fountain": {
+      "pt": "Fonte Zora",
+      "x": 1680,
+      "y": 650,
+      "tipo": "agua"
+    },
+    "Lost Woods": {
+      "pt": "Bosque Perdido",
+      "x": 1180,
+      "y": 940,
+      "tipo": "floresta"
+    },
+    "Sacred Forest Meadow": {
+      "pt": "Prado Sagrado da Floresta",
+      "x": 1290,
+      "y": 860,
+      "tipo": "floresta"
+    },
+    "Kokiri Forest": {
+      "pt": "Floresta Kokiri",
+      "x": 1540,
+      "y": 880,
+      "tipo": "floresta"
+    },
+    "Lake Hylia": {
+      "pt": "Lago Hylia",
+      "x": 720,
+      "y": 1180,
+      "tipo": "agua"
+    },
+    "Gerudo Valley": {
+      "pt": "Vale Gerudo",
+      "x": 470,
+      "y": 700,
+      "tipo": "deserto"
+    },
+    "Gerudo's Fortress": {
+      "pt": "Fortaleza Gerudo",
+      "x": 410,
+      "y": 560,
+      "tipo": "deserto"
+    },
+    "Haunted Wasteland": {
+      "pt": "Deserto Assombrado",
+      "x": 290,
+      "y": 470,
+      "tipo": "deserto"
+    },
+    "Desert Colossus": {
+      "pt": "Colosso do Deserto",
+      "x": 320,
+      "y": 310,
+      "tipo": "deserto"
+    },
+    "Deku Tree": {
+      "pt": "Árvore Deku",
+      "x": 1340,
+      "y": 1010,
+      "tipo": "masmorra"
+    },
+    "Dodongo's Cavern": {
+      "pt": "Caverna Dodongo",
+      "x": 1060,
+      "y": 360,
+      "tipo": "masmorra"
+    },
+    "Jabu Jabu's Belly": {
+      "pt": "Barriga do Jabu-Jabu",
+      "x": 1600,
+      "y": 710,
+      "tipo": "masmorra"
+    },
+    "Forest Temple": {
+      "pt": "Templo da Floresta",
+      "x": 1250,
+      "y": 800,
+      "tipo": "masmorra"
+    },
+    "Fire Temple": {
+      "pt": "Templo do Fogo",
+      "x": 1215,
+      "y": 230,
+      "tipo": "masmorra"
+    },
+    "Water Temple": {
+      "pt": "Templo da Água",
+      "x": 800,
+      "y": 1170,
+      "tipo": "masmorra"
+    },
+    "Shadow Temple": {
+      "pt": "Templo das Sombras",
+      "x": 1530,
+      "y": 500,
+      "tipo": "masmorra"
+    },
+    "Spirit Temple": {
+      "pt": "Templo do Espírito",
+      "x": 345,
+      "y": 330,
+      "tipo": "masmorra"
+    },
+    "Bottom of the Well": {
+      "pt": "Fundo do Poço",
+      "x": 1250,
+      "y": 610,
+      "tipo": "masmorra"
+    },
+    "Ice Cavern": {
+      "pt": "Caverna de Gelo",
+      "x": 1690,
+      "y": 600,
+      "tipo": "masmorra"
+    },
+    "Gerudo Training Ground": {
+      "pt": "Campo de Treinamento Gerudo",
+      "x": 450,
+      "y": 590,
+      "tipo": "masmorra"
+    },
+    "Ganon's Castle": {
+      "pt": "Castelo de Ganon",
+      "x": 800,
+      "y": 330,
+      "tipo": "masmorra"
+    }
+  }
+}

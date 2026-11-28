@@ -1,0 +1,10 @@
+# Fica no GitHub, mas não vai para o site publicado no Vercel
+ferramentas/
+LEIA-ME.md
+previa-*
+mapas/gta6.jpg
+.gitignore
+# restos da hospedagem antiga (Netlify)
+netlify/
+.netlify/
+_headers
