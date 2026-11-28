@@ -340,7 +340,7 @@
     }
     const s = districtStats.get(d.name) || { total: 0, done: 0, cats: new Map() };
     const rows = [...s.cats.values()].sort((a, b) => b.total - a.total).slice(0, 10)
-      .map((c) => `<li><span>${c.cat.icon} ${esc(c.cat.name)}</span><b>${c.done}/${c.total}</b></li>`).join('');
+      .map((c) => `<li><span>${txtIco(c.cat)} ${esc(c.cat.name)}</span><b>${c.done}/${c.total}</b></li>`).join('');
     return `<div class="pop-cat">🗺️ Distrito</div><div class="pop-title">${esc(d.name)}</div>
       <div class="pop-sub">${s.done} de ${s.total} locais encontrados</div>
       <ul class="district-list">${rows || '<li>Nenhum local registrado.</li>'}</ul>
@@ -353,12 +353,63 @@
   $('showDistricts').onchange = () => { store.set(key('distritos'), $('showDistricts').checked); toggleDistricts(); };
 
   // ---------- marcadores ----------
-  // ícone da categoria: imagem do próprio jogo (iconImg) quando existe, senão o emoji
-  const catIco = (cat) => (cat.iconImg && localImg(cat.iconImg) ? `<img class="cat-img" src="${localImg(cat.iconImg)}" alt="">` : cat.icon);
+  // Estilo "Neon Vice" (só GTA 6): ícones de traço (icones.js) brilhando na cor da categoria, no lugar dos emojis.
+  // Chave: id da categoria/grupo nos dados; valor: nome do desenho em icones.js. O que não estiver aqui usa o emoji.
+  const NEON = {
+    gta6: {
+      cats: {
+        flamingo: 'feather', card: 'cards', waink: 'scan', magazine: 'books', playlist: 'playlist', package: 'package',
+        meteorite: 'meteor', treasure: 'coins', bottle: 'bottle', bookswap: 'book-2', mural: 'palette', streetart: 'spray',
+        vehicle: 'car', meditation: 'yoga', hoop: 'ball-basketball', stunt: 'motorbike', race: 'flag-3', drone: 'drone',
+        range: 'target', arcade: 'device-gamepad-2', bridge: 'building-bridge-2', knife: 'blade', basejump: 'parachute',
+        fishing: 'fish-hook', hunting: 'bow', event: 'alert-triangle', gang: 'skull', bank: 'building-bank', smash: 'diamond',
+        store: 'building-store', fence: 'tools', safe: 'lock-dollar', towatm: 'credit-card', payday: 'cash', weapon: 'bomb',
+        safehouse: 'home', shop: 'shopping-bag', food: 'glass-cocktail', transport: 'bus', civic: 'shield',
+        leisure: 'building-carousel', building: 'building-skyscraper', other: 'map-pin',
+      },
+      groups: { colecionaveis: 'star', atividades: 'target', crime: 'moneybag', locais: 'map-pin', outros: 'pin' },
+      trust: { comunidade: 'camera' },
+    },
+  };
+  // Categorias com a lista dividida em coleções. nome(item) diz a coleção; curto(item) é o nome mostrado dentro dela.
+  const NOME_SERIE = {
+    'Americas Next Top Hooker': "America's Next Top Hooker", 'Ed Comics': 'Ed Comics Universe', 'Jack Of Hearts': 'Jack of Hearts',
+    'Legends Of Ratface': 'Legends of Ratface', Nine1nine: 'Nine1Nine', 'Vice City Club De Futbol': 'Vice City Club de Fútbol',
+  };
+  const SUBGRUPOS = {
+    gta6: {
+      card: {
+        resto: 'Outras cartas',
+        nome: (it) => {
+          const m = /^Carta (.+)$/.exec(it.type || '');
+          return !m || /^colecionável$/i.test(m[1]) ? 'Outras cartas' : (NOME_SERIE[m[1]] || m[1]);
+        },
+        curto: (it) => (it.name.includes(':') ? it.name.slice(it.name.indexOf(':') + 1).trim() : it.name),
+      },
+    },
+  };
+  const openSubs = new Set(); // coleções abertas na lista ("card|Delights")
+
+  const neon = () => (game && NEON[game.id]) || null;
+  const temIco = (n) => !!(n && window.ICONES && window.ICONES[n]);
+  const neonCat = (cat) => { const n = neon()?.cats[cat.id]; return temIco(n) ? n : null; };
+  // ícone do grupo (barra da esquerda e estatísticas)
+  const grpIco = (g) => { const n = neon()?.groups[g.id]; return temIco(n) ? `<span class="neo-g">${icoSvg(n)}</span>` : g.icon; };
+  // ícone da categoria no meio de um texto
+  const txtIco = (cat) => (neonCat(cat) ? `<span class="ico ico-txt">${catIco(cat)}</span>` : cat.icon);
+
+  // ícone da categoria: Neon Vice, ou imagem do próprio jogo (iconImg) quando existe, senão o emoji
+  const catIco = (cat) => {
+    const n = neonCat(cat);
+    if (n) return `<span class="neo" style="--k:${cat.color}">${icoSvg(n)}</span>`;
+    return cat.iconImg && localImg(cat.iconImg) ? `<img class="cat-img" src="${localImg(cat.iconImg)}" alt="">` : cat.icon;
+  };
   function pinIcon(item, cat) {
-    const cls = ['pin', found.has(item.id) ? 'found' : '', item.custom ? 'custom' : '', item.nc ? 'nc' : '', notes[item.id] ? 'noted' : ''].join(' ');
+    const n = neonCat(cat);
+    const cls = ['pin', n ? 'neon' : '', found.has(item.id) ? 'found' : '', item.custom ? 'custom' : '', item.nc ? 'nc' : '', notes[item.id] ? 'noted' : ''].join(' ');
     return L.divIcon({
-      html: `<div class="${cls}" style="background:${cat.color}"><span>${catIco(cat)}</span></div>`,
+      html: n ? `<div class="${cls}" style="--k:${cat.color}"><span>${icoSvg(n)}</span></div>`
+        : `<div class="${cls}" style="background:${cat.color}"><span>${catIco(cat)}</span></div>`,
       className: '', iconSize: [30, 30], iconAnchor: [15, 34], popupAnchor: [0, -32],
     });
   }
@@ -366,7 +417,9 @@
   function trustBadge(cat, long) {
     const t = TRUST[cat.trust];
     if (!t) return '';
-    return `<span class="trust trust-${cat.trust}" title="${esc(t.help)}">${long ? t.icon + ' ' + t.label : t.icon}</span>`;
+    const n = neon()?.trust?.[cat.trust];
+    const ic = temIco(n) ? icoSvg(n) : t.icon;
+    return `<span class="trust trust-${cat.trust}${temIco(n) ? ' neo-t' : ''}" title="${esc(t.help)}">${long ? ic + ' ' + t.label : ic}</span>`;
   }
 
   function popupHtml(item, cat) {
@@ -461,7 +514,7 @@
       if (!cats.length) return;
 
       const btn = document.createElement('button');
-      btn.textContent = group.icon;
+      btn.innerHTML = grpIco(group);
       btn.title = group.name;
       btn.onclick = () => $(`g-${group.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       rail.appendChild(btn);
@@ -503,16 +556,42 @@
         // a lista abre dentro da própria barra lateral (sem rolagem interna, que "prendia" a rolagem);
         // listas longas mostram 50 itens por vez
         const PAGE = 50;
-        const row = (it) => `<div class="item ${found.has(it.id) ? 'found' : ''}" data-id="${esc(it.id)}">
-              <span class="n">${items.indexOf(it) + 1}</span>
-              <span class="label" title="${esc(it.name)}">${esc(it.name)}</span>
+        const row = (it, num = items.indexOf(it) + 1, rotulo = it.name) => `<div class="item ${found.has(it.id) ? 'found' : ''}" data-id="${esc(it.id)}">
+              <span class="n">${num}</span>
+              <span class="label" title="${esc(it.name)}">${esc(rotulo)}</span>
               ${notes[it.id] ? `<span class="note-tag" title="${esc(notes[it.id])}">📝</span>` : ''}
               ${it.custom ? '<span class="custom-tag">seu</span>' : ''}
               ${it.req ? `<span class="req-tag" title="${esc(it.req)}">⚠</span>` : ''}
               ${it.nc ? '<span class="nc-tag" title="Não confirmado: sem captura de tela nem fonte">?</span>' : ''}
               <input type="checkbox" ${found.has(it.id) ? 'checked' : ''} title="Encontrado">
             </div>`;
-        const fill = (count = Math.max(PAGE, shownCount.get(cat.id) || 0)) => {
+        // categorias divididas em coleções (ex.: cartas por série): cada coleção abre e fecha sozinha
+        const sub = SUBGRUPOS[game.id]?.[cat.id];
+        const fillSub = () => {
+          const grupos = new Map();
+          for (const it of items) {
+            const k = sub.nome(it);
+            if (!grupos.has(k)) grupos.set(k, []);
+            grupos.get(k).push(it);
+          }
+          const nomes = [...grupos.keys()].sort((a, b) => (a === sub.resto) - (b === sub.resto) || a.localeCompare(b, 'pt'));
+          box.innerHTML = nomes.map((k) => {
+            const todos = grupos.get(k);
+            const vis = todos.filter((it) => list.includes(it));
+            if (!vis.length) return '';
+            const feitos = todos.filter((it) => found.has(it.id)).length;
+            const chave = `${cat.id}|${k}`;
+            const aberto = openSubs.has(chave) || !!query;
+            const linhas = vis.map((it) => row(it, todos.indexOf(it) + 1, sub.curto(it))).join('');
+            return `<details class="sub${feitos === todos.length ? ' done' : ''}" data-sub="${esc(chave)}"${aberto ? ' open' : ''}>
+              <summary><span class="sub-name">${esc(k)}</span><span class="sub-count">${feitos}/${todos.length}</span></summary>${linhas}</details>`;
+          }).join('') || '<div class="empty">Nenhum item.</div>';
+          box.querySelectorAll('details.sub').forEach((d) => d.addEventListener('toggle', () => {
+            d.open ? openSubs.add(d.dataset.sub) : openSubs.delete(d.dataset.sub);
+          }));
+          box.dataset.filled = '1';
+        };
+        const fill = sub ? fillSub : (count = Math.max(PAGE, shownCount.get(cat.id) || 0)) => {
           const n = Math.min(count, list.length);
           shownCount.set(cat.id, n);
           box.innerHTML = (list.slice(0, n).map(row).join('') || '<div class="empty">Nenhum item.</div>')
@@ -805,7 +884,7 @@
   function updateRoutePanel() {
     if (!route) return;
     const left = route.ids.filter((id) => !found.has(id));
-    $('routeInfo').innerHTML = `<b>${route.cat.icon} Rota: ${esc(route.cat.name)}</b><br>${left.length} de ${route.ids.length} paradas restantes`;
+    $('routeInfo').innerHTML = `<b>${txtIco(route.cat)} Rota: ${esc(route.cat.name)}</b><br>${left.length} de ${route.ids.length} paradas restantes`;
     $('routeNext').disabled = !left.length;
     $('routePanel').hidden = false;
   }
@@ -1314,7 +1393,7 @@
       const gd = gr.reduce((n, r) => n + r.done, 0), gt = gr.reduce((n, r) => n + r.total, 0);
       total += gt; done += gd; catsAll += gr.length; catsDone += gr.filter((r) => !r.left).length;
       rows.push(...gr);
-      return `<section class="sgroup"><h2><span>${g.icon} ${esc(g.name)}</span><span class="snum">${gd}/${gt} · ${pct(gd, gt)}%</span></h2>${bar(gd, gt)}${gr.map((r) => r.html).join('')}</section>`;
+      return `<section class="sgroup"><h2><span>${grpIco(g)} ${esc(g.name)}</span><span class="snum">${gd}/${gt} · ${pct(gd, gt)}%</span></h2>${bar(gd, gt)}${gr.map((r) => r.html).join('')}</section>`;
     }).join('');
     let body = groupsHtml;
     if (statsSort !== 'grupo') {

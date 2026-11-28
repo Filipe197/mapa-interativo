@@ -7,3 +7,4 @@ __pycache__/
 ferramentas/atualizacao.log
 .env*
 node_modules/
+.claude/

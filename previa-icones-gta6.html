@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia: ícones GTA 6</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
+<style>
+:root{--bg:#15171d;--card:#1b1e26;--line:#2a2e38;--txt:#e8e8ee;--mut:#8d93a0;--acc:#e8542f;--pink:#ff4fa3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Arial,sans-serif;padding:20px 16px 40px}
+h1{font-family:Oswald,sans-serif;font-size:26px;margin:0 0 4px;letter-spacing:.5px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:0 0 20px;font-size:14px;max-width:760px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.col{background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px}
+.col.rec{border-color:var(--acc)}
+.col h2{font-family:Oswald,sans-serif;font-size:18px;margin:0 0 2px;letter-spacing:.4px}
+.col h2 small{font-family:"Segoe UI",sans-serif;font-size:12px;color:#ff8a5c;margin-left:6px;font-weight:600}
+.col p{margin:0 0 12px;color:var(--mut);font-size:13px}
+.grp{font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.6px;margin:14px 0 6px;color:#fff;display:flex;align-items:center;gap:8px}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .c{color:var(--mut);font-size:12px}
+.ic{width:28px;height:28px;flex:none;display:grid;place-items:center;font-size:17px;line-height:1}
+/* hoje */
+.s0 .ic{border-radius:7px;font-size:16px}
+/* A: radar (bolinha cheia, ícone branco) */
+.s1 .ic{border-radius:50%;color:#fff;box-shadow:0 0 0 2px #0d0f14,0 0 0 3px rgba(255,255,255,.35)}
+.s1 .ic i{filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+/* B: neon vice (fundo escuro, ícone e borda na cor) */
+.s2 .ic{border-radius:8px;background:#0d0f14!important;border:1.5px solid var(--k);color:var(--k);box-shadow:0 0 8px -1px var(--k),inset 0 0 6px -2px var(--k)}
+/* C: placa (quadrado cheio, ícone branco, faixa pôr do sol) */
+.s3 .ic{border-radius:6px;color:#fff;position:relative;overflow:hidden}
+.s3 .ic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff4fa3,#ff9f1c)}
+.s3 .ic i{position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+/* selo de confiança */
+.badge{font-size:11px;padding:2px 6px;border-radius:5px;display:inline-flex;align-items:center;gap:3px}
+.s0 .badge{background:#5a4320}
+.s1 .badge,.s3 .badge{background:#2a2e38;color:#cfd3dc}
+.s2 .badge{border:1px solid #ff4fa3;color:#ff4fa3}
+/* pinos do mapa */
+.map{height:120px;border-radius:10px;margin:0 0 12px;position:relative;background:#015b8e;background-image:radial-gradient(circle at 30% 60%,#2c8a5a 0 22%,transparent 23%),radial-gradient(circle at 72% 40%,#3a9a66 0 18%,transparent 19%)}
+.pin{position:absolute;width:30px;height:30px;transform:translate(-50%,-100%)}
+.pin .ic{width:30px;height:30px}
+.s0 .pin .ic{border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff}
+.s0 .pin .ic span{transform:rotate(45deg)}
+.rail{display:flex;gap:6px;margin:0 0 6px}
+.rail .ic{background:#262a33;color:#fff}
+.s2 .rail .ic{--k:#ff4fa3}
+.s1 .rail .ic{background:#262a33}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.pin .ic svg{width:19px;height:19px}
+.badge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<h1>PRÉVIA · <span>ÍCONES GTA VI</span></h1>
+<p class="sub">Os emojis viram ícones de traço (Tabler Icons, a mesma biblioteca do site), cada categoria com a cor que já tem hoje. A mudança vale para a lista, para os pinos do mapa e para os ícones dos grupos à esquerda. Nada foi aplicado ainda.</p>
+<div class="cols" id="cols"></div>
+<script>
+const G=[
+ ['Colecionáveis','star',[
+  ['🦩','feather','#ff6fae','Flamingos de cocaína',33],['🃏','cards','#ffd166','Cartas colecionáveis',596],['📷','scan','#7ae582','Escaneamentos WAiNK',126],
+  ['📚','books','#c77dff','Revistas, livros e quadrinhos',122],['🎵','playlist','#e76f51','Playlists únicas',7],['📦','package','#ffb703','Pacotes escondidos',194],
+  ['☄️','meteor','#b5179e','Meteoritos',117],['💰','coins','#e0a100','Tesouros',48],['🍾','bottle','#48cae4','Mensagens na garrafa',6],
+  ['📖','book-2','#9d4edd','Trocas de livros',8],['🎨','palette','#ff5d8f','Murais 1010',5],['🖌️','spray','#06d6a0','Arte de rua Ahol',85],['🚗','car','#f72585','Veículos especiais',455]]],
+ ['Atividades','target',[
+  ['🧘','yoga','#4cc9f0','Pontos de meditação',11],['🏀','ball-basketball','#fb8500','Cestas de basquete',100],['🏍','motorbike','#ef476f','Acrobacias e saltos',130],
+  ['🏁','flag-3','#06d6a0','Corridas',54],['🛸','drone','#90e0ef','Contrarrelógio de drone',42],['🔫','target','#adb5bd','Estandes de tiro',15],
+  ['🕹','device-gamepad-2','#b8c0ff','Fliperama, sinuca e minigolfe',51],['🌉','building-bridge-2','#4361ee','Sob a ponte',202],['🔪','blade','#4895ef','Voos de faca',40],
+  ['🪂','parachute','#3a86ff','Saltos BASE e paraquedas',36],['🎣','fish-hook','#00b4d8','Pontos de pesca',36],['🏹','bow','#6a994e','Caça',16],['❗','alert-triangle','#ff006e','Eventos aleatórios',451]]],
+ ['Crime','moneybag',[
+  ['💀','skull','#d62828','Operações de gangue',44],['🏦','building-bank','#e9c46a','Bancos e cofres-fortes',25],['💎','diamond','#f77f00',"Smash 'n' Grabs",35],
+  ['🏪','building-store','#8ecae6','Lojas para assaltar',87],['🔧','tools','#9a8c98','Receptadores e Pay n Spray',33],['🔐','lock-dollar','#c9a227','Cofres',126],
+  ['🏧','credit-card','#2ec4b6','Caixas eletrônicos rebocáveis',96],['💵','cash','#bc6c25','Empréstimos rápidos',7],['🧨','bomb','#8d99ae','Armas para pegar',212]]],
+ ['Locais','map-pin',[
+  ['🏠','home','#ffd60a','Esconderijos',25],['🛍','shopping-bag','#80ed99','Lojas e serviços',504],['🍔','glass-cocktail','#ff9f1c','Comida, bares e boates',449],
+  ['🚉','bus','#00bbf9','Transporte',336],['🏛','shield','#577590','Polícia, hospitais e governo',43],['🎡','building-carousel','#9b5de5','Lazer e esporte',13],
+  ['🏢','building-skyscraper','#ced4da','Prédios e pontos de referência',64]]],
+ ['Outros','pin',[['📍','map-pin','#ffffff','Outros',753]]],
+];
+const GE={Colecionáveis:'⭐',Atividades:'🎯',Crime:'💰',Locais:'📍',Outros:'📌'};
+const S=[
+ ['s0','Hoje','Emojis do sistema: mudam de desenho entre Windows, Android e iPhone.',false],
+ ['s1','A · Radar','Bolinha cheia na cor da categoria com ícone branco, no jeito dos ícones do radar dos jogos GTA.',true],
+ ['s2','B · Neon Vice','Fundo escuro com ícone e borda brilhando na cor da categoria, clima de letreiro de Vice City.',false],
+ ['s3','C · Placa Leonida','Quadrado cheio com ícone branco e uma faixa rosa e laranja de pôr do sol embaixo.',false],
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ico=(st,e,t,k)=>st==='s0'?`<span class="ic" style="background:${k}"><span>${e}</span></span>`
+ :st==='s2'?`<span class="ic" style="--k:${k}"><i class="ti ti-${t}"></i></span>`
+ :`<span class="ic" style="background:${k}${k==='#ffffff'||k==='#ced4da'?';color:#15171d':''}"><i class="ti ti-${t}"></i></span>`;
+const pins=[[G[0][2][0],18,62],[G[2][2][1],40,40],[G[0][2][12],58,70],[G[1][2][3],78,45],[G[3][2][2],88,78]];
+document.getElementById('cols').innerHTML=S.map(([st,nome,desc,rec])=>`
+ <section class="col ${st}${rec?' rec':''}">
+  <h2>${nome}${rec?'<small>recomendada</small>':''}</h2><p>${desc}</p>
+  <div class="map">${pins.map(([c,x,y])=>`<div class="pin" style="left:${x}%;top:${y}%">${ico(st,c[0],c[1],c[2])}</div>`).join('')}</div>
+  <div class="rail">${G.map(g=>st==='s0'?`<span class="ic">${GE[g[0]]}</span>`:`<span class="ic"><i class="ti ti-${g[1]}"></i></span>`).join('')}</div>
+  ${G.map(g=>`<div class="grp">${esc(g[0].toUpperCase())}</div>`+g[2].map(c=>`<div class="row">${ico(st,c[0],c[1],c[2])}<span class="n">${esc(c[3])}</span><span class="badge">${st==='s0'?'📷':'<i class="ti ti-camera"></i>'}</span><span class="c">0/${c[4]}</span></div>`).join('')).join('')}
+ </section>`).join('');
+/* desenhos: Tabler Icons 3.19 (MIT) */
+const P={"feather":"<path d=\"M4 20l10 -10m0 -5v5h5m-9 -1v5h5m-9 -1v5h5m-5 -5l4 -4l4 -4\" /><path d=\"M19 10c.638 -.636 1 -1.515 1 -2.486a3.515 3.515 0 0 0 -3.517 -3.514c-.97 0 -1.847 .367 -2.483 1m-3 13l4 -4l4 -4\" />","cards":"<path d=\"M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304z\" /><path d=\"M15 4h1a1 1 0 0 1 1 1v3.5\" /><path d=\"M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374\" />","scan":"<path d=\"M4 7v-1a2 2 0 0 1 2 -2h2\" /><path d=\"M4 17v1a2 2 0 0 0 2 2h2\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v1\" /><path d=\"M16 20h2a2 2 0 0 0 2 -2v-1\" /><path d=\"M5 12l14 0\" />","books":"<path d=\"M5 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z\" /><path d=\"M9 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z\" /><path d=\"M5 8h4\" /><path d=\"M9 16h4\" /><path d=\"M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041z\" /><path d=\"M14 9l4 -1\" /><path d=\"M16 16l3.923 -.98\" />","playlist":"<path d=\"M14 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /><path d=\"M17 17v-13h4\" /><path d=\"M13 5h-10\" /><path d=\"M3 9l10 0\" /><path d=\"M9 13h-6\" />","package":"<path d=\"M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5\" /><path d=\"M12 12l8 -4.5\" /><path d=\"M12 12l0 9\" /><path d=\"M12 12l-8 -4.5\" /><path d=\"M16 5.25l-8 4.5\" />","meteor":"<path d=\"M21 3l-5 9h5l-6.891 7.086a6.5 6.5 0 1 1 -8.855 -9.506l7.746 -6.58l-1 5l9 -5z\" /><path d=\"M9.5 14.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0\" />","coins":"<path d=\"M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z\" /><path d=\"M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4\" /><path d=\"M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z\" /><path d=\"M3 6v10c0 .888 .772 1.45 2 2\" /><path d=\"M3 11c0 .888 .772 1.45 2 2\" />","bottle":"<path d=\"M10 5h4v-2a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v2z\" /><path d=\"M14 3.5c0 1.626 .507 3.212 1.45 4.537l.05 .07a8.093 8.093 0 0 1 1.5 4.694v6.199a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6.2c0 -1.682 .524 -3.322 1.5 -4.693l.05 -.07a7.823 7.823 0 0 0 1.45 -4.537\" /><path d=\"M7 14.803a2.4 2.4 0 0 0 1 -.803a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 1 -.805\" />","book-2":"<path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z\" /><path d=\"M19 16h-12a2 2 0 0 0 -2 2\" /><path d=\"M9 8h6\" />","palette":"<path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" /><path d=\"M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","spray":"<path d=\"M4 10m0 2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2z\" /><path d=\"M6 10v-4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v4\" /><path d=\"M15 7h.01\" /><path d=\"M18 9h.01\" /><path d=\"M18 5h.01\" /><path d=\"M21 3h.01\" /><path d=\"M21 7h.01\" /><path d=\"M21 11h.01\" /><path d=\"M10 7h1\" />","car":"<path d=\"M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5\" />","yoga":"<path d=\"M12 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M4 20h4l1.5 -3\" /><path d=\"M17 20l-1 -5h-5l1 -7\" /><path d=\"M4 10l4 -1l4 -1l4 1.5l4 1.5\" />","ball-basketball":"<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /><path d=\"M5.65 5.65l12.7 12.7\" /><path d=\"M5.65 18.35l12.7 -12.7\" /><path d=\"M12 3a9 9 0 0 0 9 9\" /><path d=\"M3 12a9 9 0 0 1 9 9\" />","motorbike":"<path d=\"M5 16m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /><path d=\"M19 16m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /><path d=\"M7.5 14h5l4 -4h-10.5m1.5 4l4 -4\" /><path d=\"M13 6h2l1.5 3l2 4\" />","flag-3":"<path d=\"M5 14h14l-4.5 -4.5l4.5 -4.5h-14v16\" />","drone":"<path d=\"M10 10h4v4h-4z\" /><path d=\"M10 10l-3.5 -3.5\" /><path d=\"M9.96 6a3.5 3.5 0 1 0 -3.96 3.96\" /><path d=\"M14 10l3.5 -3.5\" /><path d=\"M18 9.96a3.5 3.5 0 1 0 -3.96 -3.96\" /><path d=\"M14 14l3.5 3.5\" /><path d=\"M14.04 18a3.5 3.5 0 1 0 3.96 -3.96\" /><path d=\"M10 14l-3.5 3.5\" /><path d=\"M6 14.04a3.5 3.5 0 1 0 3.96 3.96\" />","target":"<path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" /><path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />","device-gamepad-2":"<path d=\"M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4z\" /><path d=\"M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232\" /><path d=\"M8 9v2\" /><path d=\"M7 10h2\" /><path d=\"M14 10h2\" />","building-bridge-2":"<path d=\"M6 7h12a2 2 0 0 1 2 2v9a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-2a4 4 0 0 0 -8 0v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-9a2 2 0 0 1 2 -2\" />","blade":"<path d=\"M17.707 3.707l2.586 2.586a1 1 0 0 1 0 1.414l-.586 .586a1 1 0 0 0 0 1.414l.586 .586a1 1 0 0 1 0 1.414l-8.586 8.586a1 1 0 0 1 -1.414 0l-.586 -.586a1 1 0 0 0 -1.414 0l-.586 .586a1 1 0 0 1 -1.414 0l-2.586 -2.586a1 1 0 0 1 0 -1.414l.586 -.586a1 1 0 0 0 0 -1.414l-.586 -.586a1 1 0 0 1 0 -1.414l8.586 -8.586a1 1 0 0 1 1.414 0l.586 .586a1 1 0 0 0 1.414 0l.586 -.586a1 1 0 0 1 1.414 0z\" /><path d=\"M8 16l3.2 -3.2\" /><path d=\"M12.8 11.2l3.2 -3.2\" /><path d=\"M14 8l2 2\" /><path d=\"M8 14l2 2\" /><path d=\"M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","parachute":"<path d=\"M22 12a10 10 0 1 0 -20 0\" /><path d=\"M22 12c0 -1.66 -1.46 -3 -3.25 -3c-1.8 0 -3.25 1.34 -3.25 3c0 -1.66 -1.57 -3 -3.5 -3s-3.5 1.34 -3.5 3c0 -1.66 -1.46 -3 -3.25 -3c-1.8 0 -3.25 1.34 -3.25 3\" /><path d=\"M2 12l10 10l-3.5 -10\" /><path d=\"M15.5 12l-3.5 10l10 -10\" />","fish-hook":"<path d=\"M16 9v6a5 5 0 0 1 -10 0v-4l3 3\" /><path d=\"M16 7m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M16 5v-2\" />","bow":"<path d=\"M17 3h4v4\" /><path d=\"M21 3l-15 15\" /><path d=\"M3 18h3v3\" /><path d=\"M16.5 20c1.576 -1.576 2.5 -4.095 2.5 -6.5c0 -4.81 -3.69 -8.5 -8.5 -8.5c-2.415 0 -4.922 .913 -6.5 2.5l12.5 12.5z\" />","alert-triangle":"<path d=\"M12 9v4\" /><path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z\" /><path d=\"M12 16h.01\" />","skull":"<path d=\"M12 4c4.418 0 8 3.358 8 7.5c0 1.901 -.755 3.637 -2 4.96l0 2.54a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-2.54c-1.245 -1.322 -2 -3.058 -2 -4.96c0 -4.142 3.582 -7.5 8 -7.5z\" /><path d=\"M10 17v3\" /><path d=\"M14 17v3\" /><path d=\"M9 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" /><path d=\"M15 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />","building-bank":"<path d=\"M3 21l18 0\" /><path d=\"M3 10l18 0\" /><path d=\"M5 6l7 -3l7 3\" /><path d=\"M4 10l0 11\" /><path d=\"M20 10l0 11\" /><path d=\"M8 14l0 3\" /><path d=\"M12 14l0 3\" /><path d=\"M16 14l0 3\" />","diamond":"<path d=\"M6 5h12l3 5l-8.5 9.5a.7 .7 0 0 1 -1 0l-8.5 -9.5l3 -5\" /><path d=\"M10 12l-2 -2.2l.6 -1\" />","building-store":"<path d=\"M3 21l18 0\" /><path d=\"M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4\" /><path d=\"M5 21l0 -10.15\" /><path d=\"M19 21l0 -10.15\" /><path d=\"M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4\" />","tools":"<path d=\"M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4\" /><path d=\"M14.5 5.5l4 4\" /><path d=\"M12 8l-5 -5l-4 4l5 5\" /><path d=\"M7 8l-1.5 1.5\" /><path d=\"M16 12l5 5l-4 4l-5 -5\" /><path d=\"M16 17l-1.5 1.5\" />","lock-dollar":"<path d=\"M13 21h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10\" /><path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /><path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" /><path d=\"M21 15h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5\" /><path d=\"M19 21v1m0 -8v1\" />","credit-card":"<path d=\"M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z\" /><path d=\"M3 10l18 0\" /><path d=\"M7 15l.01 0\" /><path d=\"M11 15l2 0\" />","cash":"<path d=\"M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z\" /><path d=\"M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2\" />","bomb":"<path d=\"M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0z\" /><path d=\"M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1\" /><path d=\"M7 13a3 3 0 0 1 3 -3\" />","home":"<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\" /><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\" /><path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\" />","shopping-bag":"<path d=\"M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z\" /><path d=\"M9 11v-5a3 3 0 0 1 6 0v5\" />","glass-cocktail":"<path d=\"M8 21h8\" /><path d=\"M12 15v6\" /><path d=\"M12 5m-7 0a7 2 0 1 0 14 0a7 2 0 1 0 -14 0\" /><path d=\"M5 5v.388c0 .432 .126 .853 .362 1.206l5 7.509c.633 .951 1.88 1.183 2.785 .517c.191 -.141 .358 -.316 .491 -.517l5 -7.509c.236 -.353 .362 -.774 .362 -1.206v-.388\" />","bus":"<path d=\"M6 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M18 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M4 17h-2v-11a1 1 0 0 1 1 -1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8\" /><path d=\"M16 5l1.5 7l4.5 0\" /><path d=\"M2 10l15 0\" /><path d=\"M7 5l0 5\" /><path d=\"M12 5l0 5\" />","shield":"<path d=\"M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3\" />","building-carousel":"<path d=\"M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0\" /><path d=\"M5 8m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M12 4m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M19 8m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M5 16m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M19 16m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" /><path d=\"M8 22l4 -10l4 10\" />","building-skyscraper":"<path d=\"M3 21l18 0\" /><path d=\"M5 21v-14l8 -4v18\" /><path d=\"M19 21v-10l-6 -4\" /><path d=\"M9 9l0 .01\" /><path d=\"M9 12l0 .01\" /><path d=\"M9 15l0 .01\" /><path d=\"M9 18l0 .01\" />","map-pin":"<path d=\"M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" /><path d=\"M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z\" />","star":"<path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z\" />","moneybag":"<path d=\"M9.5 3h5a1.5 1.5 0 0 1 1.5 1.5a3.5 3.5 0 0 1 -3.5 3.5h-1a3.5 3.5 0 0 1 -3.5 -3.5a1.5 1.5 0 0 1 1.5 -1.5z\" /><path d=\"M4 17v-1a8 8 0 1 1 16 0v1a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z\" />","pin":"<path d=\"M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4\" /><path d=\"M9 15l-4.5 4.5\" /><path d=\"M14.5 4l5.5 5.5\" />","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\" /><path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />"};
+document.querySelectorAll("i.ti").forEach(i=>{const n=[...i.classList].find(c=>c.startsWith("ti-")).slice(3);i.outerHTML='<svg viewBox="0 0 24 24">'+(P[n]||"")+'</svg>';});
+</script>
+</body></html>
