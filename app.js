@@ -179,18 +179,21 @@
     if (overlay) map.removeLayer(overlay);
     const w = game.width / unit(), h = game.height / unit();
     const bounds = L.latLngBounds([[-h, 0], [0, w]]);
+    // Vindo de um jogo com mais zoom (ex.: GTA 6 ampliado), baixar o zoom máximo/mínimo e os limites faz o
+    // Leaflet iniciar um zoom/movimento ANIMADO; o fim dessa animação desfazia o enquadramento logo abaixo
+    // (o Zelda abria ampliado num canto do mapa). Por isso ajustamos o zoom sem animação antes, e encerramos
+    // qualquer animação que ainda tenha começado antes de enquadrar.
+    const maxZ = game.maxZoom ?? 2;
+    if (map.getZoom() > maxZ) map.setView(map.getCenter(), maxZ, { animate: false });
     map.setMinZoom(-6);
-    map.setMaxZoom(game.maxZoom ?? 2);
+    map.setMaxZoom(maxZ);
     applyStyle(store.get(key('estilo'), 'padrao'), bounds);
     const pad = Math.max(w, h) * 0.25;
     map.setMaxBounds([[-h - pad, -pad], [pad, w + pad]]);
     updateMinZoom();
-    map.fitBounds(contentBounds() || bounds, { animate: false });
-    if (mobileUI && contentBounds()) {
-      const cb = contentBounds(), sz = map.getSize();
-      const largura = (cb.getEast() - cb.getWest()) / (cb.getNorth() - cb.getSouth());
-      if (largura > 1.15 && sz.y > sz.x) map.setView(cb.getCenter(), map.getZoom() + 1, { animate: false });
-    }
+    map.stop();
+    if (map._animatingZoom && map._onZoomTransitionEnd) map._onZoomTransitionEnd();
+    vistaInicial(false);
     if (!map.hasLayer(cluster)) map.addLayer(cluster);
 
     buildDistricts();
@@ -235,6 +238,38 @@
     if (had) map.addLayer(cluster);
   }
   map.on('resize', () => setTimeout(updateMinZoom, 50));
+
+  // Visão padrão do jogo: a área com itens inteira na tela. Usada ao abrir o jogo e pelo botão "mapa inteiro".
+  function vistaInicial(animar) {
+    if (!game) return;
+    const todo = contentBounds() || L.latLngBounds([[-game.height / unit(), 0], [0, game.width / unit()]]);
+    let zoom = map.getBoundsZoom(todo, false);
+    // celular em pé com mapa mais largo que alto: um nível a mais, senão a terra fica pequena demais
+    const sz = map.getSize();
+    const largura = (todo.getEast() - todo.getWest()) / (todo.getNorth() - todo.getSouth());
+    if (mobileUI && contentBounds() && largura > 1.15 && sz.y > sz.x) zoom += 1;
+    zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zoom));
+    if (animar) map.flyTo(todo.getCenter(), zoom, { duration: 0.6 });
+    else map.setView(todo.getCenter(), zoom, { animate: false });
+  }
+
+  // botão "mapa inteiro" (como o de recentralizar dos apps de mapa): abaixo do + e −; no celular, no canto de baixo
+  const BotaoMapaInteiro = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd() {
+      const box = L.DomUtil.create('div', 'leaflet-bar ctl-home');
+      const a = L.DomUtil.create('a', '', box);
+      a.href = '#';
+      a.title = 'Ver o mapa inteiro';
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-label', 'Ver o mapa inteiro');
+      a.innerHTML = icoSvg('focus-2');
+      L.DomEvent.disableClickPropagation(box);
+      L.DomEvent.on(a, 'click', (e) => { L.DomEvent.preventDefault(e); map.closePopup(); vistaInicial(true); });
+      return box;
+    },
+  });
+  new BotaoMapaInteiro().addTo(map);
   window.mapaInterativo = { map, cluster }; // para inspeção no console do navegador
 
   // Fundo do mapa desenhado como imagem (1 pixel da cor do mar/papel). O modo escuro automático de alguns
