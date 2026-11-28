@@ -2,7 +2,7 @@
    - Arquivos do site e dados: "rede primeiro" (pega a versão nova quando há internet; usa a cópia sem internet).
    - Blocos do mapa e capturas de tela: "cache primeiro" (guarda o que você já viu).
    Ao publicar uma versão nova do site, aumente VERSAO para limpar os caches antigos. */
-const VERSAO = 'v-20261128-rapido';
+const VERSAO = 'v-20261128-janela';
 const APP = `app-${VERSAO}`;
 const BLOCOS = `blocos-${VERSAO}`;
 const IMAGENS = `imagens-${VERSAO}`;

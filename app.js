@@ -182,21 +182,20 @@
     if (overlay) map.removeLayer(overlay);
     const w = game.width / unit(), h = game.height / unit();
     const bounds = L.latLngBounds([[-h, 0], [0, w]]);
-    // Vindo de um jogo com mais zoom (ex.: GTA 6 ampliado), baixar o zoom máximo/mínimo e os limites faz o
-    // Leaflet iniciar um zoom/movimento ANIMADO; o fim dessa animação desfazia o enquadramento logo abaixo
-    // (o Zelda abria ampliado num canto do mapa). Por isso ajustamos o zoom sem animação antes, e encerramos
-    // qualquer animação que ainda tenha começado antes de enquadrar.
+    // Vindo de um jogo com mais zoom (ex.: GTA 6 ampliado), mudar o zoom máximo/mínimo e os limites faz o
+    // Leaflet iniciar zooms/movimentos ANIMADOS, que terminavam depois do enquadramento e o desfaziam
+    // (o Zelda abria ampliado num canto do mapa). Ordem segura: tirar os limites do jogo anterior, ajustar o
+    // zoom sem animação antes de cada limite novo, enquadrar, e só então pôr os limites novos.
     const maxZ = game.maxZoom ?? 2;
+    map.setMaxBounds(null);
     if (map.getZoom() > maxZ) map.setView(map.getCenter(), maxZ, { animate: false });
     map.setMinZoom(-6);
     map.setMaxZoom(maxZ);
     applyStyle(store.get(key('estilo'), 'padrao'), bounds);
+    updateMinZoom();
+    vistaInicial(false);
     const pad = Math.max(w, h) * 0.25;
     map.setMaxBounds([[-h - pad, -pad], [pad, w + pad]]);
-    updateMinZoom();
-    map.stop();
-    if (map._animatingZoom && map._onZoomTransitionEnd) map._onZoomTransitionEnd();
-    vistaInicial(false);
     if (!map.hasLayer(cluster)) map.addLayer(cluster);
 
     buildDistricts();
@@ -237,14 +236,46 @@
     // o markercluster monta os níveis pelo zoom mínimo/máximo quando é adicionado: sai e volta
     const had = map.hasLayer(cluster);
     if (had) map.removeLayer(cluster);
+    // se o zoom atual ficou abaixo do novo mínimo, ajusta SEM animação: o setMinZoom do Leaflet agendaria um
+    // zoom animado para o quadro seguinte, que desfazia qualquer enquadramento feito logo depois
+    if (map.getZoom() < min) map.setView(map.getCenter(), min, { animate: false });
     map.setMinZoom(min);
     if (had) map.addLayer(cluster);
   }
-  map.on('resize', () => setTimeout(updateMinZoom, 50));
+  // Se a página abriu com a janela pequena (minimizada, aba em segundo plano, celular girando), o enquadramento
+  // inicial era feito para aquele tamanho e o mapa ficava pequeno e fora do centro quando a janela voltava.
+  // Enquanto a pessoa não mexer no mapa, a mudança de tamanho refaz a visão padrão.
+  let vistaAuto = false;      // o mapa ainda está na visão padrão colocada pelo site
+  let ajustandoVista = false; // movimentos feitos pelo próprio site, que não contam como "mexeu no mapa"
+  // "mexeu no mapa" = interação de verdade (o Leaflet também se move sozinho, ex.: para dentro dos limites)
+  const mexeu = () => { vistaAuto = false; };
+  ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach((ev) => map.getContainer().addEventListener(ev, mexeu, { passive: true }));
+  map.on('popupopen', mexeu);
+  routeLayer.on('layeradd', mexeu);
+  nearLayer.on('layeradd', mexeu);
+  let timerResize = null;
+  map.on('resize', () => {
+    clearTimeout(timerResize);
+    timerResize = setTimeout(() => {
+      ajustandoVista = true;
+      try { updateMinZoom(); if (vistaAuto) vistaInicial(false); } finally { ajustandoVista = false; }
+    }, 80);
+  });
 
   // Visão padrão do jogo: a área com itens inteira na tela. Usada ao abrir o jogo e pelo botão "mapa inteiro".
   function vistaInicial(animar) {
     if (!game) return;
+    const antes = ajustandoVista;
+    ajustandoVista = true;
+    try { aplicarVista(animar); } finally { ajustandoVista = antes; }
+    vistaAuto = true;
+  }
+  function aplicarVista(animar) {
+    // encerra animações pendentes (ex.: mudança de zoom mínimo/máximo), senão o fim delas desfaz a visão.
+    // Não usar map.stop(): ele chama setZoom() e pode começar OUTRO zoom animado (API interna do Leaflet 1.9.4).
+    if (map._animatingZoom && map._onZoomTransitionEnd) map._onZoomTransitionEnd();
+    if (map._panAnim) map._panAnim.stop();
+    if (map._flyToFrame) L.Util.cancelAnimFrame(map._flyToFrame);
     const todo = contentBounds() || L.latLngBounds([[-game.height / unit(), 0], [0, game.width / unit()]]);
     let zoom = map.getBoundsZoom(todo, false);
     // celular em pé com mapa mais largo que alto: um nível a mais, senão a terra fica pequena demais
@@ -252,8 +283,24 @@
     const largura = (todo.getEast() - todo.getWest()) / (todo.getNorth() - todo.getSouth());
     if (mobileUI && contentBounds() && largura > 1.15 && sz.y > sz.x) zoom += 1;
     zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zoom));
-    if (animar) map.flyTo(todo.getCenter(), zoom, { duration: 0.6 });
-    else map.setView(todo.getCenter(), zoom, { animate: false });
+    const centro = todo.getCenter();
+    if (animar) { map.flyTo(centro, zoom, { duration: 0.6 }); return; }
+    map.setView(centro, zoom, { animate: false });
+    // Um zoom animado pedido logo antes (ex.: trocar de jogo no meio de um zoom) só começa no quadro seguinte
+    // e não pode ser cancelado pela API do Leaflet: confere nos próximos quadros e refaz a visão se ela mudou.
+    let quadros = 0;
+    const conferir = () => {
+      if (!vistaAuto || !game) return;
+      // só o zoom é conferido: o centro pode mudar de propósito (o Leaflet empurra a visão para dentro dos limites)
+      const fora = map._animatingZoom || Math.abs(map.getZoom() - zoom) > 0.01;
+      if (fora) {
+        if (map._animatingZoom && map._onZoomTransitionEnd) map._onZoomTransitionEnd();
+        const antes = ajustandoVista; ajustandoVista = true;
+        try { map.setView(centro, zoom, { animate: false }); } finally { ajustandoVista = antes; }
+      }
+      if (++quadros < 4) L.Util.requestAnimFrame(conferir);
+    };
+    L.Util.requestAnimFrame(conferir);
   }
 
   // botão "mapa inteiro" (como o de recentralizar dos apps de mapa): abaixo do + e −; no celular, no canto de baixo
@@ -273,7 +320,7 @@
     },
   });
   new BotaoMapaInteiro().addTo(map);
-  window.mapaInterativo = { map, cluster }; // para inspeção no console do navegador
+  window.mapaInterativo = { map, cluster, vistaAuto: () => vistaAuto }; // para inspeção no console do navegador
 
   // Fundo do mapa desenhado como imagem (1 pixel da cor do mar/papel). O modo escuro automático de alguns
   // navegadores de celular escurece cores de fundo, mas não imagens; assim não aparece uma borda em volta do mapa.
@@ -1236,6 +1283,7 @@
     if (mobileUI) showDetail(m); else m.openPopup();
   }
   function showDetail(m, center = true) {
+    mexeu(); // abriu um item: não refazer a visão padrão se a janela mudar de tamanho
     detailId = m._item.id;
     $('detailBody').innerHTML = popupHtml(m._item, m._cat);
     const img = $('detailBody').querySelector('.pop-img img');
