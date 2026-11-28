@@ -515,10 +515,9 @@ body.mobile-ui .post-galeria{gap:8px}
 .ico .cat-img{width:20px;height:20px}
 
 /* ---------- GTA 6 · Neon Vice: ícones de traço brilhando na cor da categoria (app.js: NEON) ---------- */
-.ico:has(> .neo){position:relative;background:none!important}
-.neo{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#0d0f14;border:1.5px solid var(--k);color:var(--k);box-shadow:0 0 7px -1px var(--k),inset 0 0 6px -2px var(--k)}
+.neo{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#0d0f14;border:1.5px solid var(--k);color:var(--k);box-shadow:0 0 6px -1px var(--k)}
 .ico .neo svg{width:15px;height:15px}
-.ico-txt{display:inline-grid;width:18px;height:18px;border-radius:5px;vertical-align:-4px}
+.ico-txt{position:relative;display:inline-grid;width:18px;height:18px;border-radius:5px;vertical-align:-4px}
 .ico-txt .neo{border-width:1px}
 .ico-txt .neo svg{width:12px;height:12px}
 .pin.neon{background:#0d0f14;border:2px solid var(--k);color:var(--k);box-shadow:0 0 8px -1px var(--k),0 2px 6px rgba(0,0,0,.6)}
@@ -527,8 +526,8 @@ body.mobile-ui .post-galeria{gap:8px}
 .pin.neon.custom{border:2px dashed #fff}
 .neo-g{display:inline-grid;place-items:center;color:#ff4fa3}
 .neo-g svg{width:20px;height:20px;display:block}
-.rail button:has(.neo-g){display:grid;place-items:center;border:1.5px solid rgba(255,79,163,.45);background:#0d0f14}
-.rail button:has(.neo-g):hover,.rail button:has(.neo-g).active{border-color:#ff4fa3;box-shadow:0 0 8px -1px #ff4fa3}
+.rail button.neo-btn{display:grid;place-items:center;border:1.5px solid rgba(255,79,163,.45);background:#0d0f14}
+.rail button.neo-btn:hover,.rail button.neo-btn.active{border-color:#ff4fa3;box-shadow:0 0 8px -1px #ff4fa3}
 .sgroup h2 .neo-g{vertical-align:-3px;margin-right:2px}
 .sgroup h2 .neo-g svg{width:18px;height:18px}
 .trust.neo-t{background:transparent;border:1px solid rgba(255,79,163,.7);color:#ff4fa3;display:inline-flex;align-items:center;gap:3px}

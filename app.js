@@ -55,8 +55,11 @@
   L.control.zoom({ position: 'topright' }).addTo(map);
   let overlay = null;
 
+  // Desempenho do zoom: sem a animação de abrir/fechar grupos (com centenas de pinos ela travava o zoom)
+  // e agrupando mais quando o mapa está afastado, para ter menos pinos desenhados de uma vez.
   const cluster = L.markerClusterGroup({
-    showCoverageOnHover: false, maxClusterRadius: 48, spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false, spiderfyOnMaxZoom: true, animate: false,
+    maxClusterRadius: (z) => { const max = map.getMaxZoom(); return z >= max - 1 ? 40 : z >= max - 3 ? 52 : 64; },
     iconCreateFunction: (c) => L.divIcon({ html: `<div class="cluster">${c.getChildCount()}</div>`, className: '', iconSize: [40, 40] }),
   });
   const districtLayer = L.layerGroup();
@@ -300,6 +303,7 @@
     if (game.tiles) {
       overlay = L.tileLayer(st.url || game.tiles.url, {
         noWrap: true, bounds, tileSize: 256,
+        updateWhenZooming: false, // não pede blocos novos no meio do zoom, só quando ele termina
         minNativeZoom: game.tiles.minNativeZoom, maxNativeZoom: game.tiles.maxNativeZoom,
         minZoom: -6, maxZoom: game.maxZoom ?? game.tiles.maxNativeZoom + 1,
       });
@@ -441,6 +445,8 @@
   // ícone da categoria no meio de um texto
   const txtIco = (cat) => (neonCat(cat) ? `<span class="ico ico-txt">${catIco(cat)}</span>` : cat.icon);
 
+  // fundo da caixinha do ícone: cor da categoria; no Neon Vice o próprio .neo desenha o fundo
+  const icoBg = (cat) => (neonCat(cat) ? 'position:relative' : `background:${cat.color}`);
   // ícone da categoria: Neon Vice, ou imagem do próprio jogo (iconImg) quando existe, senão o emoji
   const catIco = (cat) => {
     const n = neonCat(cat);
@@ -473,7 +479,7 @@
     const sources = item.custom ? '' : (cat.sources || [])
       .map((s) => `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' + ');
     return `
-      <div class="pop-cat"><span class="ico" style="background:${cat.color}">${catIco(cat)}</span>${esc(cat.name)}</div>
+      <div class="pop-cat"><span class="ico" style="${icoBg(cat)}">${catIco(cat)}</span>${esc(cat.name)}</div>
       <div class="pop-title">${esc(item.name)}</div>
       ${sub ? `<div class="pop-sub">${sub}</div>` : ''}
       ${item.img && safeUrl(item.img) ? `<a class="pop-img" href="${safeUrl(item.img)}" target="_blank" rel="noopener"><img src="${safeUrl(item.img)}" alt="Captura de tela do jogo" loading="lazy"></a>` : ''}
@@ -558,6 +564,7 @@
 
       const btn = document.createElement('button');
       btn.innerHTML = grpIco(group);
+      btn.classList.toggle('neo-btn', !!btn.querySelector('.neo-g'));
       btn.title = group.name;
       btn.onclick = () => $(`g-${group.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       rail.appendChild(btn);
@@ -585,7 +592,7 @@
         el.className = `cat ${hidden.has(cat.id) ? 'off' : ''} ${isOpen ? 'open' : ''}`;
         el.innerHTML = `
           <div class="cat-row">
-            <span class="ico" style="background:${cat.color}">${catIco(cat)}</span>
+            <span class="ico" style="${icoBg(cat)}">${catIco(cat)}</span>
             <span class="name" title="${esc(cat.req ? cat.name + ' — ' + cat.req : cat.name)}">${esc(cat.name)}${cat.req ? ' <span class="req-tag">⚠</span>' : ''}</span>
             ${trustBadge(cat, false)}
             <span class="count">${doneCount}/${items.length}</span>
@@ -846,7 +853,7 @@
     top.forEach(({ m }) => L.polyline([latlng, m.getLatLng()], { color: game.accent, weight: 1.5, opacity: 0.6, dashArray: '4 4', interactive: false }).addTo(nearLayer));
     const maxD = top.length ? top[top.length - 1].d : 1;
     $('nearList').innerHTML = top.map(({ m, d, dir }) => `
-      <li><button data-near="${esc(m._item.id)}"><span class="ico" style="background:${m._cat.color}">${catIco(m._cat)}</span>
+      <li><button data-near="${esc(m._item.id)}"><span class="ico" style="${icoBg(m._cat)}">${catIco(m._cat)}</span>
         <span class="near-name">${esc(m._item.name)}<small>${esc(m._cat.name)}</small></span>
         <span class="near-dist" title="Distância relativa">${dir}<i class="bar" style="width:${Math.max(6, Math.round((d / maxD) * 56))}px"></i></span></button></li>`).join('')
       || '<li class="empty">Nada visível e não encontrado por perto. Confira os filtros.</li>';
@@ -1415,7 +1422,7 @@
     const left = items.length - done;
     return { cat, done, total: items.length, left, html: `
       <div class="srow ${left === 0 ? 'complete' : ''}">
-        <span class="ico" style="background:${cat.color}">${catIco(cat)}</span>
+        <span class="ico" style="${icoBg(cat)}">${catIco(cat)}</span>
         <span class="sname">${esc(cat.name)} ${trustBadge(cat, false)}</span>
         ${bar(done, items.length)}
         <span class="snum">${done}/${items.length}</span>
