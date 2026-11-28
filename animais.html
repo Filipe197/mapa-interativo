@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animais — Mapa Interativo</title>
+<meta name="description" content="Animais e peixes do GTA VI e de Red Dead Redemption 2: espécies, animais únicos e lendários e onde encontrar cada um no mapa.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090c">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+<script src="portal.js"></script>
+</head>
+<body>
+<main class="p-main"><div class="abas" id="abas" role="tablist"></div><div id="app"><div class="vazio">Carregando…</div></div></main>
+
+<script src="dados/gta6.js"></script>
+<script src="dados/rdr2.js"></script>
+<script>
+(function () {
+  const P = window.Portal;
+  P.cabecalho('animais');
+  P.rodape();
+  const $ = (id) => document.getElementById(id);
+  const app = $('app');
+  const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const catsDe = (g) => g.groups.flatMap((gr) => gr.categories);
+  const catDe = (g, id) => catsDe(g).find((c) => c.id === id) || { items: [] };
+  const maisPerto = (it, lista) => {
+    let m = null, d = Infinity;
+    for (const r of lista) { const dd = (r.x - it.x) ** 2 + (r.y - it.y) ** 2; if (dd < d) { d = dd; m = r; } }
+    return m ? m.name : '';
+  };
+
+  // =====================================================================
+  // GTA VI: categorias "Caça" e "Pontos de pesca" do Open GTA 6 Map.
+  // Cada ponto de caça lista na descrição as espécies que aparecem ali; as fichas juntam os pontos por espécie.
+  // =====================================================================
+  function montarGta6() {
+    const g = P.normalize(window.GAMES.gta6);
+    const dentro = (x, y, rings) => {
+      let c = false;
+      for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+        const [xi, yi] = r[i], [xj, yj] = r[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    };
+    // área da fonte; senão o distrito que contém o ponto; senão o distrito com a borda mais próxima
+    const distritos = g.districts || [];
+    const maisProximo = (it) => {
+      let m = '', d = Infinity;
+      for (const ds of distritos) for (const r of ds.rings) for (const [x, y] of r) {
+        const dd = (x - it.x) ** 2 + (y - it.y) ** 2; if (dd < d) { d = dd; m = ds.name; }
+      }
+      return m;
+    };
+    const regiao = (it) => (it._reg ??= it.area || distritos.find((d) => dentro(it.x, it.y, d.rings))?.name || maisProximo(it));
+    const caca = catDe(g, 'hunting').items;
+    const pesca = catDe(g, 'fishing').items;
+    const porId = (id) => caca.find((it) => it.id === id);
+
+    // espécies citadas nas descrições dos pontos de caça (conferido ponto a ponto com o texto da fonte)
+    const ESPECIES = [
+      ['Jacaré-americano', 'American alligator', 'Répteis', ['hunting-001']],
+      ['Jacaré-albino', 'Albino alligator', 'Répteis', ['hunting-010', 'hunting-014', 'hunting-016']],
+      ['Raposa-negra', 'Black fox', 'Mamíferos', ['hunting-001', 'hunting-005', 'hunting-007']],
+      ['Pantera de Leonida', 'Leonida panther', 'Mamíferos', ['hunting-002', 'hunting-005']],
+      ['Urso-negro', 'Black bear', 'Mamíferos', ['hunting-003', 'hunting-006', 'hunting-007']],
+      ['Lince de Leonida', 'Leonida bobcat', 'Mamíferos', ['hunting-004']],
+      ['Javali', 'Wild boar', 'Mamíferos', ['hunting-005', 'hunting-006', 'hunting-014']],
+      ['Peru-selvagem-branco', 'Wild white turkey', 'Aves', ['hunting-005']],
+      ['Cervo', 'Deer', 'Mamíferos', ['hunting-014']],
+    ];
+    // animais únicos: um registro cada
+    const UNICOS = [
+      ['Cervo lendário', 'Legendary Deer', 'Mamíferos', 'hunting-008'],
+      ['Coelho único (soot-spotted cottontail)', 'Unique Rabbit', 'Mamíferos', 'hunting-009'],
+      ['Crocodilo-americano mutante', 'Mutant American Crocodile', 'Répteis', 'hunting-011'],
+      ['Urso único (tranquilizado)', 'Unique Bear', 'Mamíferos', 'hunting-012'],
+      ['Crocodilo único', 'Unique Crocodile', 'Répteis', 'hunting-013'],
+      ['Tigre na jaula', 'Tiger in a Cage', 'Mamíferos', 'hunting-015'],
+    ];
+    // peixes: nome do ponto "Hotspot - <peixe>"; nome em português quando há um nome comum estabelecido
+    const PEIXE_PT = {
+      'Tiger Grouper': 'Badejo-tigre', 'Black Grouper': 'Badejo-preto', 'Largemouth Bass': 'Achigã-boca-grande',
+      'Stoplight Parrotfish': 'Peixe-papagaio', 'Channel Catfish': 'Bagre-do-canal', 'Yellowfin Tuna': 'Atum-albacora',
+      'Redfin Pickerel': 'Lúcio-de-barbatana-vermelha', 'Cobia': 'Bijupirá', 'Mahi-Mahi': 'Dourado-do-mar',
+      'Common Snook': 'Robalo', 'Florida Gar': 'Peixe-agulha-da-flórida', 'Yellowtail Snapper': 'Guaiúba',
+      'Red Northern Snapper': 'Pargo-vermelho', 'Green Moray Eel': 'Moreia-verde', 'Red Lionfish': 'Peixe-leão',
+      'Great Barracuda': 'Barracuda', 'Spanish Mackerel': 'Cavala', 'Atlantic Herring': 'Arenque-do-atlântico',
+      'Striped Bass': 'Robalo-riscado', 'Spotted Moray Eel': 'Moreia-pintada', 'Permit': 'Pampo-galhudo',
+      'American Eel': 'Enguia-americana', 'Atlantic Tarpon': 'Tarpão', 'Greater Amberjack': 'Olho-de-boi',
+      'Atlantic Spadefish': 'Enxada', 'Hogfish': 'Peixe-porco', 'Black Drum': 'Corvina-preta',
+    };
+
+    const fichas = [];
+    ESPECIES.forEach(([nome, en, classe, ids]) => fichas.push({ nome, en, classe, tipo: 'Espécie', itens: ids.map(porId).filter(Boolean) }));
+    UNICOS.forEach(([nome, en, classe, id]) => fichas.push({ nome, en, classe, tipo: 'Único', itens: [porId(id)].filter(Boolean) }));
+    const peixes = new Map();
+    pesca.forEach((it) => {
+      const en = it.name.replace(/^Hotspot\s*-\s*/, '').trim();
+      if (!peixes.has(en)) peixes.set(en, []);
+      peixes.get(en).push(it);
+    });
+    peixes.forEach((itens, en) => fichas.push({ nome: PEIXE_PT[en] || en, en: PEIXE_PT[en] ? en : '', classe: 'Peixes', tipo: 'Espécie', itens }));
+
+    fichas.forEach((f) => {
+      f.lugares = [...new Set(f.itens.map(regiao))].filter(Boolean);
+      f.fotos = f.itens.map((it) => P.safeUrl(it.img)).filter((u) => u.startsWith('https://'));
+    });
+    return {
+      id: 'gta6', nome: 'GTA VI', titulo: 'Animais do <em>GTA VI</em>', fichas, rotuloLugar: 'Perto de',
+      intro: (fs) => `${fs.filter((f) => f.classe !== 'Peixes' && f.tipo === 'Espécie').length} espécies de caça, ${fs.filter((f) => f.tipo === 'Único').length} animais únicos e
+        ${fs.filter((f) => f.classe === 'Peixes').length} peixes, com os pontos onde a comunidade os encontrou. Os pontos de caça vêm de dicas das revistas de caça do jogo;
+        cada peixe tem um ponto de pesca ("hotspot"). A maioria dos registros ainda não tem captura de tela que confirme.`,
+      imagem: (f) => (f.fotos[0] ? { url: f.fotos[0], desenho: false } : null),
+      vazio: (f) => (f.classe === 'Peixes' ? '🐟' : f.classe === 'Aves' ? '🦃' : f.classe === 'Répteis' ? '🐊' : '🐾'),
+      creditoImg: 'Captura de tela da comunidade (Open GTA 6 Map, CC BY 4.0)',
+      linhaItem: (it, f) => ({
+        titulo: f.classe === 'Peixes' ? `Ponto de pesca — perto de ${regiao(it)}` : it.name,
+        sub: [f.classe !== 'Peixes' ? 'Perto de ' + regiao(it) : '', it.desc].filter(Boolean).join(' — '),
+      }),
+      aviso: 'Os animais andam pela região: o ponto marca onde a dica do jogo ou a comunidade diz que eles aparecem. Marcar aqui marca no mapa também.',
+    };
+  }
+
+  // =====================================================================
+  // RDR2: ícones de animais do mapa do jogo (habitats) e lendários (RDOMap).
+  // =====================================================================
+  function montarRdr2() {
+    const g = P.normalize(window.GAMES.rdr2);
+    const cidades = [...catDe(g, 'cidades').items, ...catDe(g, 'assentamentos').items];
+    const refs = [...cidades, ...catDe(g, 'referencias').items, ...catDe(g, 'propriedades').items, ...catDe(g, 'esconderijos').items];
+    const cidadeDe = (it) => (it._cid ??= maisPerto(it, cidades));
+    const refDe = (it) => (it._ref ??= maisPerto(it, refs));
+    const AVES = /eagle|songbird|cardinal|quail|spoonbill|condor|oriole|owl|crow|pheasant|bluejay|seagull|prairiechicken|goose|egret|heron|hawk|raven|crane|loon|sparrow|duck|pelican|parakeet|woodpecker|pigeon|waxwing|robin|vulture/;
+    const classeDe = (img) => {
+      const k = String(img || '');
+      if (/fish_/.test(k)) return 'Peixes';
+      if (AVES.test(k)) return 'Aves';
+      if (/snake|alligator|iguana|turtle/.test(k)) return 'Répteis';
+      if (/crab/.test(k)) return 'Crustáceos';
+      return 'Mamíferos';
+    };
+    const fichas = [];
+    const porNome = new Map();
+    catDe(g, 'habitats').items.forEach((it) => { if (!porNome.has(it.name)) porNome.set(it.name, []); porNome.get(it.name).push(it); });
+    porNome.forEach((itens, nome) => fichas.push({ nome, itens, img: itens[0].img, tipo: 'Espécie' }));
+    [...catDe(g, 'lendarios').items, ...catDe(g, 'peixes-lendarios').items].forEach((it) => fichas.push({ nome: it.name, itens: [it], img: it.img, tipo: 'Lendário' }));
+    fichas.forEach((f) => {
+      f.classe = classeDe(f.img);
+      f.lugares = [...new Set(f.itens.map(cidadeDe))].filter(Boolean);
+      f.epilogo = f.itens.every((it) => it.ep);
+      f.req = f.itens.map((it) => it.req).find((r) => r && !/^Fica em New Austin/.test(r)) || '';
+    });
+    fichas.forEach((f) => { // espécie comum <-> versão lendária (mesmo desenho do compêndio)
+      if (f.tipo !== 'Lendário' || !f.img) return;
+      const comum = fichas.find((o) => o.tipo === 'Espécie' && o.img === f.img);
+      if (comum) { f.parente = comum; (comum.lendarios ||= []).push(f); }
+    });
+    return {
+      id: 'rdr2', nome: 'RDR2', titulo: 'Animais do <em>RDR2</em>', fichas, rotuloLugar: 'Perto de',
+      intro: (fs) => `${fs.filter((f) => f.tipo === 'Espécie').length} espécies, ${fs.filter((f) => f.tipo === 'Lendário' && f.classe !== 'Peixes').length} animais lendários e
+        ${fs.filter((f) => f.tipo === 'Lendário' && f.classe === 'Peixes').length} peixes lendários do modo história, com os desenhos do compêndio e as áreas
+        onde cada um aparece no mapa do jogo. "Perto de" é a cidade mais próxima do ícone, calculada aqui.`,
+      imagem: (f) => (f.img ? { url: P.safeUrl(f.img), desenho: true } : null),
+      vazio: () => '🐎',
+      creditoImg: 'Desenho do compêndio do jogo (via RDOMap)',
+      linhaItem: (it, f, i) => ({
+        titulo: `${f.itens.length > 1 ? `Área ${i + 1}` : 'Área'} — perto de ${refDe(it)}`,
+        sub: [cidadeDe(it) !== refDe(it) ? 'Cidade mais próxima: ' + cidadeDe(it) : '', it.desc].filter(Boolean).join(' — '),
+      }),
+      aviso: 'O ícone marca a região onde a espécie costuma aparecer; o animal anda pela área e pode não estar lá na hora. Marcar aqui marca no mapa também.',
+    };
+  }
+
+  const JOGOS = [montarGta6(), montarRdr2()];
+  JOGOS.forEach((j) => {
+    j.fichas = j.fichas.filter((f) => f.itens.length);
+    const usados = new Set();
+    // únicos/lendários primeiro, depois por classe (bichos de terra antes dos peixes) e nome
+    const ORDEM = ['Mamíferos', 'Répteis', 'Aves', 'Crustáceos', 'Peixes'];
+    j.fichas.sort((a, b) => (a.tipo === 'Espécie') - (b.tipo === 'Espécie') || ORDEM.indexOf(a.classe) - ORDEM.indexOf(b.classe) || a.nome.localeCompare(b.nome, 'pt'));
+    j.fichas.forEach((f) => {
+      let s = slug(f.nome) || 'animal', n = 2;
+      while (usados.has(s)) s = `${slug(f.nome)}-${n++}`;
+      usados.add(s); f.id = s;
+    });
+    j.porId = new Map(j.fichas.map((f) => [f.id, f]));
+  });
+  const jogoPorId = (id) => JOGOS.find((j) => j.id === id) || JOGOS[0];
+  $('abas').innerHTML = JOGOS.map((j) => `<button role="tab" data-id="${j.id}">${j.nome}</button>`).join('');
+  $('abas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.id; });
+
+  const nFeitos = (f, set) => f.itens.filter((it) => set.has(it.id)).length;
+  const figura = (j, f, cls) => {
+    const im = j.imagem(f);
+    return `<div class="${cls}${im && im.desenho ? ' desenho' : ''}"${im ? ` style="background-image:url('${im.url}')"` : ''}>${im ? '' : j.vazio(f)}</div>`;
+  };
+  const rotuloTipo = (f) => (f.tipo === 'Espécie' ? f.classe : `⭐ ${f.tipo}`);
+
+  // ---------- lista ----------
+  const filtros = {};
+  let mostrando = 60;
+  const opcoes = (vals, rotulo) => `<option value="">${rotulo}</option>` + [...new Set(vals)].filter(Boolean)
+    .sort((a, b) => a.localeCompare(b, 'pt')).map((v) => `<option>${P.esc(v)}</option>`).join('');
+
+  function lista(j) {
+    const filtro = (filtros[j.id] ||= { q: '', classe: '', tipo: '', lugar: '', ordem: 'nome' });
+    app.innerHTML = `
+      <div class="p-head"><h1>${j.titulo}</h1><p>${j.intro(j.fichas)}</p></div>
+      <div class="filtros">
+        <input type="search" id="fq" placeholder="Buscar animal ou lugar" value="${P.esc(filtro.q)}">
+        <select id="fclasse">${opcoes(j.fichas.map((f) => f.classe), 'Todas as classes')}</select>
+        <select id="ftipo">${opcoes(j.fichas.map((f) => f.tipo), 'Todos os tipos')}</select>
+        <select id="flugar">${opcoes(j.fichas.flatMap((f) => f.lugares), j.id === 'rdr2' ? 'Perto de qualquer cidade' : 'Perto de qualquer lugar')}</select>
+        <select id="fordem"><option value="nome">Ordem: tipo e nome</option><option value="az">Ordem: A–Z</option><option value="locais">Ordem: mais locais</option><option value="falta">Ordem: ainda não achei</option></select>
+      </div>
+      <div class="contagem" id="cont"></div>
+      <div class="fichas" id="grade"></div>
+      <div style="text-align:center;margin-top:14px"><button class="btn sec" id="maisBtn" hidden>Mostrar mais</button></div>`;
+    $('fclasse').value = filtro.classe; $('ftipo').value = filtro.tipo; $('flugar').value = filtro.lugar; $('fordem').value = filtro.ordem;
+    const ligar = (id, campo, ev = 'change') => $(id).addEventListener(ev, (e) => { filtro[campo] = e.target.value; mostrando = 60; grade(j); });
+    ligar('fq', 'q', 'input'); ligar('fclasse', 'classe'); ligar('ftipo', 'tipo'); ligar('flugar', 'lugar'); ligar('fordem', 'ordem');
+    $('maisBtn').onclick = () => { mostrando += 60; grade(j); };
+    grade(j);
+  }
+
+  function grade(j) {
+    const filtro = filtros[j.id];
+    const set = P.encontrados(j.id);
+    const q = filtro.q.trim().toLowerCase();
+    let r = j.fichas.filter((f) => (!filtro.classe || f.classe === filtro.classe) && (!filtro.tipo || f.tipo === filtro.tipo)
+      && (!filtro.lugar || f.lugares.includes(filtro.lugar))
+      && (!q || [f.nome, f.en || '', ...f.lugares, ...f.itens.map((it) => it.name)].some((t) => t.toLowerCase().includes(q))));
+    if (filtro.ordem === 'az') r = [...r].sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+    if (filtro.ordem === 'locais') r = [...r].sort((a, b) => b.itens.length - a.itens.length || a.nome.localeCompare(b.nome, 'pt'));
+    if (filtro.ordem === 'falta') r = [...r].sort((a, b) => (nFeitos(a, set) > 0) - (nFeitos(b, set) > 0) || a.nome.localeCompare(b.nome, 'pt'));
+    $('cont').textContent = `${P.num(r.length)} animal(is)`;
+    $('grade').innerHTML = r.slice(0, mostrando).map((f) => {
+      const n = nFeitos(f, set);
+      const local = j.id === 'gta6' ? 'ponto' : 'área';
+      return `<div class="card ficha"><a class="ficha-link" href="#${j.id}/a/${f.id}">
+        ${figura(j, f, 'foto')}
+        <div class="corpo"><h3>${P.esc(f.nome)}</h3>${f.en ? `<small class="muted">No jogo: ${P.esc(f.en)}</small>` : ''}
+          <div class="meta"><span class="tag">${rotuloTipo(f)}</span>
+            <span class="tag">${f.itens.length} ${local}${f.itens.length === 1 ? '' : 's'}</span>
+            ${f.epilogo ? '<span class="tag" style="color:#ffd166">só no epílogo</span>' : ''}
+            ${n ? `<span class="tag" style="color:var(--ok)">✓ ${n === f.itens.length ? 'achei' : n + ' de ' + f.itens.length}</span>` : ''}</div>
+          ${f.lugares.length ? `<small class="muted">${j.rotuloLugar}: ${P.esc(f.lugares.slice(0, 3).join(', '))}${f.lugares.length > 3 ? '…' : ''}</small>` : ''}</div></a></div>`;
+    }).join('') || '<div class="vazio" style="grid-column:1/-1">Nenhum animal com esses filtros.</div>';
+    $('maisBtn').hidden = r.length <= mostrando;
+  }
+
+  // ---------- ficha do animal ----------
+  function ficha(j, f) {
+    const set = P.encontrados(j.id);
+    const ligados = [...(f.lendarios || []), ...(f.parente ? [f.parente] : [])];
+    const fotos = j.id === 'gta6' ? f.itens.filter((it) => P.safeUrl(it.img).startsWith('https://')) : [];
+    app.innerHTML = `<a class="voltar" href="#${j.id}">← Todos os animais do ${j.nome}</a>
+      <div class="det-top">
+        <div class="galeria">${j.imagem(f) ? figura(j, f, 'grande') + (fotos.length > 1
+            ? `<div class="mini">${fotos.map((it, i) => `<button data-img="${P.safeUrl(it.img)}" class="${i ? '' : 'on'}" style="background-image:url('${P.safeUrl(it.img)}')" title="${P.esc(it.name)}"></button>`).join('')}</div>` : '')
+            + `<span class="muted" style="font-size:12px">${j.creditoImg}</span>`
+          : '<div class="sem-foto">Ainda não há imagem deste animal na fonte.</div>'}</div>
+        <div class="card dados">
+          <span class="tag">${f.tipo === 'Espécie' ? 'Espécie' : '⭐ ' + f.tipo} · ${f.classe}</span>
+          <h1 style="margin-top:8px">${P.esc(f.nome)}</h1>
+          ${f.en ? `<p class="muted" style="margin:0">No jogo: ${P.esc(f.en)}</p>` : ''}
+          <dl>
+            <dt>${j.id === 'gta6' ? 'Pontos no mapa' : 'Áreas no mapa'}</dt><dd>${f.itens.length}</dd>
+            <dt>${j.rotuloLugar}</dt><dd>${P.esc(f.lugares.join(', ') || '—')}</dd>
+            ${f.epilogo ? '<dt>Quando</dt><dd>Só no epílogo (New Austin, jogando com John)</dd>' : ''}
+            ${f.req ? `<dt>Antes de ir</dt><dd>${P.esc(f.req)}</dd>` : ''}
+            ${ligados.length ? `<dt>${f.parente ? 'Espécie comum' : 'Versão lendária'}</dt><dd>${ligados.map((o) => `<a href="#${j.id}/a/${o.id}">${P.esc(o.nome)}</a>`).join(', ')}</dd>` : ''}
+            <dt>Você achou</dt><dd id="achou">${nFeitos(f, set)} de ${f.itens.length}</dd>
+          </dl>
+          <p style="margin:14px 0 0"><a class="btn" href="${P.linkMapa(j.id, f.itens[0].id)}">Ver no mapa</a></p>
+        </div>
+      </div>
+      <section class="p-sec"><h2>Onde encontrar <small>${f.itens.length} ${j.id === 'gta6' ? (f.itens.length === 1 ? 'ponto' : 'pontos') : (f.itens.length === 1 ? 'área' : 'áreas')}</small></h2>
+        <div class="card itens" id="locais">${f.itens.map((it, i) => { const l = j.linhaItem(it, f, i); return `
+          <div class="it${set.has(it.id) ? ' ok' : ''}" data-id="${P.esc(it.id)}">
+            <input type="checkbox" ${set.has(it.id) ? 'checked' : ''} aria-label="Achei: ${P.esc(l.titulo)}">
+            <div class="t"><span>${P.esc(l.titulo)}</span>${it.nc ? ' <span class="nc" title="Registro sem captura de tela nem fonte">não confirmado</span>' : ''}
+              ${l.sub ? `<small>${P.esc(l.sub)}</small>` : ''}
+              ${it.ep ? '<small style="color:#ffd166">⚠ Só no epílogo, jogando com John.</small>' : ''}</div>
+            <a class="ver" href="${P.linkMapa(j.id, it.id)}">ver no mapa</a></div>`; }).join('')}</div>
+        <p class="muted" style="font-size:12.5px">${j.aviso}</p></section>`;
+    app.querySelector('.mini')?.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      app.querySelector('.galeria .grande').style.backgroundImage = `url('${b.dataset.img}')`;
+      app.querySelectorAll('.mini button').forEach((x) => x.classList.toggle('on', x === b));
+    });
+    $('locais').addEventListener('change', (e) => {
+      const row = e.target.closest('.it'); if (!row) return;
+      P.marcar(j.id, row.dataset.id, e.target.checked);
+      row.classList.toggle('ok', e.target.checked);
+      $('achou').textContent = `${nFeitos(f, P.encontrados(j.id))} de ${f.itens.length}`;
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- rotas: #gta6 · #gta6/a/<id> · #rdr2 · #rdr2/a/<id> ----------
+  let posLista = 0;
+  function rota() {
+    const [jid, tipo, fid] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const j = jogoPorId(jid);
+    document.querySelectorAll('#abas button').forEach((b) => b.classList.toggle('on', b.dataset.id === j.id));
+    const f = tipo === 'a' && j.porId.get(fid);
+    if (f) { posLista = posLista || window.scrollY; ficha(j, f); document.title = `${f.nome} — Animais do ${j.nome}`; return; }
+    document.title = `Animais do ${j.nome} — Mapa Interativo`;
+    lista(j);
+    if (posLista) { window.scrollTo(0, posLista); posLista = 0; }
+  }
+  window.addEventListener('hashchange', rota);
+  window.addEventListener('storage', (e) => { if (e.key && e.key.endsWith(':found')) rota(); });
+  rota();
+})();
+</script>
+</body>
+</html>

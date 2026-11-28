@@ -95,6 +95,8 @@ Os arquivos `dados/gta6.js` e `dados/rdr2.js` são gerados: edite os geradores, 
 - `checklist.html`: checklists de 100% por jogo. Usa o mesmo progresso do mapa (`mapa:<jogo>:found` no navegador).
 - `fichas.html`: fichas de veículos e armas do GTA VI, montadas a partir dos locais do Open GTA 6 Map
   (sem estatísticas, que a fonte não tem). Rotas: `#f/<ficha>` e `#comparar/a,b,c`.
+- `animais.html`: animais do GTA VI (categorias "Caça" e "Pontos de pesca"; as espécies de cada ponto de caça estão
+  listadas à mão em `ESPECIES`, tiradas das descrições) e do RDR2 (habitats e lendários). Rotas: `#gta6/a/<animal>`, `#rdr2/a/<animal>`.
 - `gta6.html`: "Tudo sobre GTA VI". Texto escrito à mão com fontes no fim da página (mude a data "Atualizado em"
   ao revisar); a parte "O mapa em números" é calculada dos dados e se atualiza sozinha.
 - `portal.js`, `portal.css`: cabeçalho, rodapé, progresso e estilo comuns às páginas fora do mapa.

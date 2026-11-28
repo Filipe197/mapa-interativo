@@ -147,6 +147,8 @@ h1,h2,h3{font-family:Oswald,sans-serif;letter-spacing:.4px;line-height:1.15;marg
 .galeria .mini{display:flex;gap:6px;overflow-x:auto}
 .galeria .mini button{flex:none;width:96px;aspect-ratio:16/9;border-radius:8px;border:2px solid transparent;background:#0b0d11 center/cover no-repeat;cursor:pointer}
 .galeria .mini button.on{border-color:var(--accent)}
+.foto.desenho,.grande.desenho{background-color:#14171d;background-image:none;background-size:contain;background-origin:content-box;padding:14px}
+.ficha .foto.desenho{background-size:contain}
 .sem-foto{aspect-ratio:16/9;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
 .dados{padding:16px}
 .dados h1{font-size:30px;text-transform:uppercase;margin:0 0 6px}

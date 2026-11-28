@@ -63,6 +63,7 @@
     ['mapas', 'mapa.html', 'Mapas'],
     ['checklist', 'checklist.html', 'Checklists'],
     ['fichas', 'fichas.html', 'Fichas GTA VI'],
+    ['animais', 'animais.html', 'Animais'],
     ['gta6', 'gta6.html', 'Tudo sobre GTA VI'],
     ['blog', 'mapa.html#blog', 'Blog'],
   ];
