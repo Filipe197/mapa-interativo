@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fichas do GTA VI — Mapa Interativo</title>
+<meta name="description" content="Fichas de veículos e armas do GTA VI: onde encontrar, capturas de tela, regiões e comparação lado a lado.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090c">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+<script src="portal.js"></script>
+</head>
+<body>
+<main class="p-main" id="app"><div class="vazio">Carregando…</div></main>
+
+<script src="dados/gta6.js"></script>
+<script>
+(function () {
+  const P = window.Portal;
+  P.cabecalho('fichas');
+  P.rodape();
+  const $ = (id) => document.getElementById(id);
+  const app = $('app');
+  const g = P.normalize(window.GAMES.gta6);
+  const cats = g.groups.flatMap((gr) => gr.categories);
+
+  // ---------- montar as fichas a partir dos locais (Open GTA 6 Map) ----------
+  // Cada ficha = um modelo; variantes entre parênteses ("(Gold)", "(pedido do Moses)") viram locais da mesma ficha.
+  const dentro = (x, y, rings) => {
+    let c = false;
+    for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [xi, yi] = r[i], [xj, yj] = r[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  const regiao = (it) => it.area || (g.districts || []).find((d) => dentro(it.x, it.y, d.rings))?.name || 'Outras áreas';
+  const base = (nome) => nome.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  const fichas = [];
+  for (const [catId, classe] of [['vehicle', 'Veículo'], ['weapon', 'Arma']]) {
+    const cat = cats.find((c) => c.id === catId);
+    if (!cat) continue;
+    const porNome = new Map();
+    cat.items.forEach((it) => {
+      const k = base(it.name) || it.name;
+      if (!porNome.has(k)) porNome.set(k, []);
+      porNome.get(k).push(it);
+    });
+    porNome.forEach((itens, nome) => fichas.push({ nome, classe, cat, itens }));
+  }
+  // fabricante (veículos): a primeira palavra do nome, quando ela começa 2 ou mais modelos diferentes
+  // (marcas de duas palavras e grafias diferentes corrigidas à mão; palavras que não são marca ficam de fora)
+  const MARCA_2 = ['Del Perro'];
+  const MARCA_GRAFIA = { Ubermacht: 'Übermacht', 'MER-CAN': 'Mer-Can', JoBuilt: 'JoBuilt' };
+  const MARCA_SEMPRE = new Set(['Enus', 'Obey', 'Mammoth', 'JoBuilt', 'Übermacht']);
+  const NAO_MARCA = new Set(['Dodo', 'Pink', 'Seashark']);
+  const primeira = (n) => {
+    if (/^['’]?\d/.test(n)) return '';
+    const duas = MARCA_2.find((m) => n.startsWith(m + ' '));
+    const p = duas || n.split(/\s+/)[0];
+    return MARCA_GRAFIA[p] || p;
+  };
+  const freq = {};
+  fichas.filter((f) => f.classe === 'Veículo').forEach((f) => { const p = primeira(f.nome); if (p) freq[p] = (freq[p] || 0) + 1; });
+  const usados = new Set();
+  fichas.forEach((f) => {
+    const p = f.classe === 'Veículo' ? primeira(f.nome) : '';
+    f.fabricante = p && !NAO_MARCA.has(p) && (freq[p] >= 2 || MARCA_SEMPRE.has(p)) ? p : '';
+    f.tipos = [...new Set(f.itens.map((it) => it.type).filter(Boolean))];
+    f.regioes = [...new Set(f.itens.map(regiao))];
+    f.fotos = f.itens.map((it) => P.safeUrl(it.img)).filter((u) => u.startsWith('https://'));
+    f.comProva = f.itens.filter((it) => !it.nc).length;
+    f.desc = f.itens.map((it) => it.desc).find(Boolean) || '';
+    let s = slug(f.nome) || 'ficha', n = 2;
+    while (usados.has(s)) s = `${slug(f.nome)}-${n++}`;
+    usados.add(s); f.id = s;
+  });
+  fichas.sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+  const porId = new Map(fichas.map((f) => [f.id, f]));
+  const feitos = () => P.encontrados('gta6');
+  const nFeitos = (f, set) => f.itens.filter((it) => set.has(it.id)).length;
+
+  // ---------- estado da lista ----------
+  const filtro = { q: '', classe: '', tipo: '', fab: '', reg: '', foto: false, ordem: 'nome' };
+  let mostrando = 60;
+  const comparar = new Set();
+  const opcoes = (vals, rotulo) => `<option value="">${rotulo}</option>` + [...new Set(vals)].filter(Boolean)
+    .sort((a, b) => a.localeCompare(b, 'pt')).map((v) => `<option>${P.esc(v)}</option>`).join('');
+
+  function lista() {
+    const set = feitos();
+    app.innerHTML = `
+      <div class="p-head"><h1>Fichas do <em>GTA VI</em></h1>
+        <p>${P.num(fichas.filter((f) => f.classe === 'Veículo').length)} veículos e ${P.num(fichas.filter((f) => f.classe === 'Arma').length)} armas registrados pela comunidade,
+        com onde encontrar cada um. Marque até 3 para comparar lado a lado. Não há dados de velocidade, dano ou preço na fonte.</p></div>
+      <div class="filtros">
+        <input type="search" id="fq" placeholder="Buscar pelo nome" value="${P.esc(filtro.q)}">
+        <select id="fclasse"><option value="">Veículos e armas</option><option>Veículo</option><option>Arma</option></select>
+        <select id="ftipo">${opcoes(fichas.flatMap((f) => f.tipos), 'Todos os tipos')}</select>
+        <select id="freg">${opcoes(fichas.flatMap((f) => f.regioes), 'Todas as regiões')}</select>
+        <select id="ffab">${opcoes(fichas.map((f) => f.fabricante), 'Todos os fabricantes')}</select>
+        <select id="fordem"><option value="nome">Ordem: nome</option><option value="locais">Ordem: mais locais</option><option value="falta">Ordem: ainda não peguei</option></select>
+        <label class="tag" style="justify-content:center;cursor:pointer;padding:9px 12px;border-radius:10px;font-size:13px"><input type="checkbox" id="ffoto" ${filtro.foto ? 'checked' : ''} style="accent-color:var(--accent)"> Só com captura</label>
+      </div>
+      <div class="contagem" id="cont"></div>
+      <div class="fichas" id="grade"></div>
+      <div style="text-align:center;margin-top:14px"><button class="btn sec" id="maisBtn" hidden>Mostrar mais</button></div>
+      <div class="barra-cmp" id="barra" hidden><span id="barraTxt"></span>
+        <span style="display:flex;gap:8px"><button class="btn sec" id="limpar">Limpar</button><a class="btn" id="irCmp" href="#">Comparar</a></span></div>`;
+    $('fclasse').value = filtro.classe; $('ftipo').value = filtro.tipo; $('freg').value = filtro.reg;
+    $('ffab').value = filtro.fab; $('fordem').value = filtro.ordem;
+    const ligar = (id, campo, ev = 'change') => $(id).addEventListener(ev, (e) => {
+      filtro[campo] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; mostrando = 60; grade();
+    });
+    ligar('fq', 'q', 'input'); ligar('fclasse', 'classe'); ligar('ftipo', 'tipo'); ligar('freg', 'reg');
+    ligar('ffab', 'fab'); ligar('fordem', 'ordem'); ligar('ffoto', 'foto');
+    $('maisBtn').onclick = () => { mostrando += 60; grade(); };
+    $('limpar').onclick = () => { comparar.clear(); grade(); };
+    $('grade').addEventListener('change', (e) => {
+      if (!e.target.matches('.cmp input')) return;
+      const id = e.target.dataset.id;
+      if (e.target.checked) { if (comparar.size >= 3) { e.target.checked = false; alert('Compare no máximo 3 de cada vez.'); return; } comparar.add(id); }
+      else comparar.delete(id);
+      barra();
+    });
+    grade(set);
+  }
+
+  function filtradas(set) {
+    const q = filtro.q.trim().toLowerCase();
+    let r = fichas.filter((f) => (!filtro.classe || f.classe === filtro.classe)
+      && (!filtro.tipo || f.tipos.includes(filtro.tipo)) && (!filtro.reg || f.regioes.includes(filtro.reg))
+      && (!filtro.fab || f.fabricante === filtro.fab) && (!filtro.foto || f.fotos.length)
+      && (!q || f.nome.toLowerCase().includes(q) || f.itens.some((it) => it.name.toLowerCase().includes(q))));
+    if (filtro.ordem === 'locais') r = [...r].sort((a, b) => b.itens.length - a.itens.length || a.nome.localeCompare(b.nome, 'pt'));
+    if (filtro.ordem === 'falta') r = [...r].sort((a, b) => (nFeitos(a, set) === a.itens.length) - (nFeitos(b, set) === b.itens.length) || a.nome.localeCompare(b.nome, 'pt'));
+    return r;
+  }
+
+  function grade(set = feitos()) {
+    const r = filtradas(set);
+    $('cont').textContent = `${P.num(r.length)} ficha(s)`;
+    $('grade').innerHTML = r.slice(0, mostrando).map((f) => {
+      const n = nFeitos(f, set);
+      return `<div class="card ficha"><a class="ficha-link" href="#f/${f.id}">
+        <div class="foto"${f.fotos[0] ? ` style="background-image:url('${f.fotos[0]}')"` : ''}>${f.fotos[0] ? '' : (f.classe === 'Veículo' ? '🚗' : '🔫')}</div>
+        <div class="corpo"><h3>${P.esc(f.nome)}</h3>
+          <div class="meta"><span class="tag">${f.classe}${f.fabricante ? ' · ' + P.esc(f.fabricante) : ''}</span>
+            <span class="tag">${f.itens.length} ${f.itens.length === 1 ? 'local' : 'locais'}</span>
+            ${n ? `<span class="tag" style="color:var(--ok)">✓ ${n === f.itens.length ? 'pego' : n + ' pego(s)'}</span>` : ''}</div></div></a>
+        <label class="cmp" title="Comparar"><input type="checkbox" data-id="${f.id}" ${comparar.has(f.id) ? 'checked' : ''}> comparar</label></div>`;
+    }).join('') || '<div class="vazio" style="grid-column:1/-1">Nenhuma ficha com esses filtros.</div>';
+    $('maisBtn').hidden = r.length <= mostrando;
+    barra();
+  }
+  function barra() {
+    const b = $('barra');
+    if (!b) return;
+    b.hidden = !comparar.size;
+    $('barraTxt').textContent = `${comparar.size} de 3 para comparar`;
+    $('irCmp').href = `#comparar/${[...comparar].join(',')}`;
+  }
+
+  // ---------- ficha ----------
+  function ficha(f) {
+    const set = feitos();
+    const fotos = f.itens.filter((it) => P.safeUrl(it.img).startsWith('https://'));
+    app.innerHTML = `<a class="voltar" href="#">← Todas as fichas</a>
+      <div class="det-top">
+        <div class="galeria">${fotos.length
+          ? `<div class="grande" id="grande" style="background-image:url('${P.safeUrl(fotos[0].img)}')"></div>
+             ${fotos.length > 1 ? `<div class="mini">${fotos.map((it, i) => `<button data-img="${P.safeUrl(it.img)}" class="${i ? '' : 'on'}" style="background-image:url('${P.safeUrl(it.img)}')" title="${P.esc(it.name)}"></button>`).join('')}</div>` : ''}
+             <span class="muted" style="font-size:12px">Capturas de tela da comunidade (Open GTA 6 Map, CC BY 4.0)</span>`
+          : `<div class="sem-foto">Ainda não há captura de tela deste ${f.classe === 'Veículo' ? 'veículo' : 'item'} na fonte.</div>`}</div>
+        <div class="card dados">
+          <span class="tag">${f.classe}</span>
+          <h1 style="margin-top:8px">${P.esc(f.nome)}</h1>
+          ${f.desc ? `<p class="muted" style="margin:0">${P.esc(f.desc)}</p>` : ''}
+          <dl>
+            ${f.fabricante ? `<dt>Fabricante</dt><dd>${P.esc(f.fabricante)}</dd>` : ''}
+            <dt>Tipo</dt><dd>${P.esc(f.tipos.join(', ') || '—')}</dd>
+            <dt>Locais</dt><dd>${f.itens.length} (${f.comProva} com prova)</dd>
+            <dt>Regiões</dt><dd>${P.esc(f.regioes.join(', '))}</dd>
+            <dt>Você pegou</dt><dd id="pegou">${nFeitos(f, set)} de ${f.itens.length}</dd>
+          </dl>
+          <p style="margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn" href="${P.linkMapa('gta6', f.itens[0].id)}">Ver no mapa</a>
+            <a class="btn sec" href="#comparar/${f.id}">Comparar com outro</a></p>
+        </div>
+      </div>
+      <section class="p-sec"><h2>Onde encontrar <small>${f.itens.length} ${f.itens.length === 1 ? 'local' : 'locais'}</small></h2>
+        <div class="card itens" id="locais">${f.itens.map((it) => `
+          <div class="it${set.has(it.id) ? ' ok' : ''}" data-id="${P.esc(it.id)}">
+            <input type="checkbox" ${set.has(it.id) ? 'checked' : ''} aria-label="Peguei: ${P.esc(it.name)}">
+            <div class="t"><span>${P.esc(it.name)}</span>${it.nc ? ' <span class="nc" title="Registro sem captura de tela nem fonte">não confirmado</span>' : ''}
+              <small>${P.esc([it.type, regiao(it)].filter(Boolean).join(' · '))}${it.desc ? ' — ' + P.esc(it.desc) : ''}</small>
+              ${it.req ? `<small style="color:#ffd166">⚠ ${P.esc(it.req)}</small>` : ''}</div>
+            <a class="ver" href="${P.linkMapa('gta6', it.id)}">ver no mapa</a></div>`).join('')}</div></section>`;
+    app.querySelector('.mini')?.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      $('grande').style.backgroundImage = `url('${b.dataset.img}')`;
+      app.querySelectorAll('.mini button').forEach((x) => x.classList.toggle('on', x === b));
+    });
+    $('locais').addEventListener('change', (e) => {
+      const row = e.target.closest('.it'); if (!row) return;
+      P.marcar('gta6', row.dataset.id, e.target.checked);
+      row.classList.toggle('ok', e.target.checked);
+      $('pegou').textContent = `${nFeitos(f, feitos())} de ${f.itens.length}`;
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- comparação ----------
+  function comparacao(ids) {
+    const fs = ids.map((id) => porId.get(id)).filter(Boolean).slice(0, 3);
+    fs.forEach((f) => comparar.add(f.id));
+    const set = feitos();
+    const linha = (rot, fn) => `<tr><th scope="row">${rot}</th>${fs.map((f) => `<td>${fn(f)}</td>`).join('')}</tr>`;
+    app.innerHTML = `<a class="voltar" href="#">← Todas as fichas</a>
+      <div class="p-head"><h1>Comparar</h1><p>${fs.length < 2 ? 'Escolha mais uma ficha na lista para comparar (até 3).' : 'Lado a lado, com os dados que a fonte tem.'}</p></div>
+      <div class="card rolar"><table class="tabela">
+        <thead><tr><th></th>${fs.map((f) => `<th><a href="#f/${f.id}">${P.esc(f.nome)}</a></th>`).join('')}</tr></thead>
+        <tbody>
+          ${linha('Captura', (f) => (f.fotos[0] ? `<div class="mini-foto" style="background-image:url('${f.fotos[0]}')"></div>` : '<span class="muted">sem captura</span>'))}
+          ${linha('Classe', (f) => f.classe)}
+          ${linha('Fabricante', (f) => P.esc(f.fabricante || '—'))}
+          ${linha('Tipo', (f) => P.esc(f.tipos.join(', ') || '—'))}
+          ${linha('Locais', (f) => `${f.itens.length}`)}
+          ${linha('Com prova', (f) => `${f.comProva} de ${f.itens.length}`)}
+          ${linha('Regiões', (f) => P.esc(f.regioes.join(', ')))}
+          ${linha('Você pegou', (f) => `${nFeitos(f, set)} de ${f.itens.length}`)}
+          ${linha('Descrição', (f) => `<span class="muted">${P.esc(f.desc || '—')}</span>`)}
+          ${linha('', (f) => `<a class="btn sec" href="${P.linkMapa('gta6', f.itens[0].id)}">Ver no mapa</a>`)}
+        </tbody></table></div>
+      <p style="margin-top:14px"><a class="btn sec" href="#">Escolher outras</a></p>`;
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- rotas: #f/<id> · #comparar/a,b,c · (vazio) lista ----------
+  let posLista = 0;
+  function rota() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith('f/') && porId.has(h.slice(2))) { posLista = posLista || window.scrollY; ficha(porId.get(h.slice(2))); document.title = `${porId.get(h.slice(2)).nome} — Fichas do GTA VI`; return; }
+    if (h.startsWith('comparar/')) { comparacao(h.slice(9).split(',')); document.title = 'Comparar — Fichas do GTA VI'; return; }
+    document.title = 'Fichas do GTA VI — Mapa Interativo';
+    lista();
+    if (posLista) { window.scrollTo(0, posLista); posLista = 0; }
+  }
+  window.addEventListener('hashchange', rota);
+  window.addEventListener('storage', (e) => { if (e.key === `${P.PREFIX}gta6:found`) rota(); });
+  rota();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checklists de 100% — Mapa Interativo</title>
+<meta name="description" content="Checklists de 100% de GTA VI, Red Dead Redemption 2 e Zelda: Ocarina of Time, ligados ao mapa interativo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090c">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+<script src="portal.js"></script>
+</head>
+<body>
+<main class="p-main">
+  <div class="p-head">
+    <h1>Checklists de <em>100%</em></h1>
+    <p>Tudo o que o mapa registra, categoria por categoria. O progresso é o mesmo do mapa: marcar aqui marca lá, e vice-versa.
+      Não inclui missões da história, só os locais do mapa.</p>
+  </div>
+  <div class="abas" id="abas" role="tablist"></div>
+  <div class="card resumo" id="resumo"></div>
+  <div class="ferr">
+    <input type="search" id="busca" placeholder="Buscar item ou categoria">
+    <label><input type="checkbox" id="soFalta"> Só o que falta</label>
+  </div>
+  <div id="lista"><div class="vazio">Carregando…</div></div>
+</main>
+
+<script>
+(function () {
+  const P = window.Portal;
+  P.cabecalho('checklist');
+  P.rodape();
+
+  const JOGOS = [
+    { id: 'gta6', nome: 'GTA VI', arq: 'dados/gta6.js' },
+    { id: 'rdr2', nome: 'RDR II', arq: 'dados/rdr2.js' },
+    { id: 'zelda', nome: 'Zelda', arq: 'dados/zelda.js' },
+  ];
+  // coleções dentro de uma categoria: as cartas do GTA VI por série; as demais pelo tipo, quando há mais de um
+  const NOME_SERIE = {
+    'Americas Next Top Hooker': "America's Next Top Hooker", 'Ed Comics': 'Ed Comics Universe', 'Jack Of Hearts': 'Jack of Hearts',
+    'Legends Of Ratface': 'Legends of Ratface', Nine1nine: 'Nine1Nine', 'Vice City Club De Futbol': 'Vice City Club de Fútbol',
+  };
+  function colecao(g, cat, it) {
+    if (g.id === 'gta6' && cat.id === 'card') {
+      const m = /^Carta (.+)$/.exec(it.type || '');
+      return !m || /^colecionável$/i.test(m[1]) ? 'Outras cartas' : (NOME_SERIE[m[1]] || m[1]);
+    }
+    return it.type || 'Outros';
+  }
+  const nomeCurto = (g, cat, it) => (g.id === 'gta6' && cat.id === 'card' && it.name.includes(':') ? it.name.slice(it.name.indexOf(':') + 1).trim() : it.name);
+
+  let jogo = null, found = new Set();
+  const abertos = new Set();
+  const $ = (id) => document.getElementById(id);
+  const carregados = {};
+  const carregar = (j) => carregados[j.id] || (carregados[j.id] = new Promise((ok, erro) => {
+    if ((window.GAMES || {})[j.id]) return ok();
+    const s = document.createElement('script'); s.src = j.arq; s.onload = ok; s.onerror = erro; document.body.appendChild(s);
+  }));
+
+  $('abas').innerHTML = JOGOS.map((j) => `<button role="tab" data-id="${j.id}">${j.nome}</button>`).join('');
+  $('abas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) abrir(b.dataset.id); });
+
+  async function abrir(id) {
+    const j = JOGOS.find((x) => x.id === id) || JOGOS[0];
+    document.querySelectorAll('#abas button').forEach((b) => b.classList.toggle('on', b.dataset.id === j.id));
+    history.replaceState(null, '', '#' + j.id);
+    $('lista').innerHTML = '<div class="vazio">Carregando…</div>';
+    try { await carregar(j); } catch { $('lista').innerHTML = '<div class="vazio">Não foi possível carregar os dados.</div>'; return; }
+    jogo = P.normalize(window.GAMES[j.id]);
+    found = P.encontrados(jogo.id);
+    abertos.clear();
+    desenhar();
+  }
+
+  const busca = () => $('busca').value.trim().toLowerCase();
+  const casa = (cat, it, q) => !q || it.name.toLowerCase().includes(q) || (it.en || '').toLowerCase().includes(q)
+    || cat.name.toLowerCase().includes(q) || (it.type || '').toLowerCase().includes(q);
+
+  function desenhar() {
+    if (!jogo) return;
+    const q = busca(), soFalta = $('soFalta').checked;
+    let total = 0, feitos = 0;
+    const html = jogo.groups.map((gr) => {
+      let gt = 0, gf = 0;
+      const cats = gr.categories.map((cat) => {
+        const itens = P.itensDe(jogo, cat);
+        if (!itens.length) return '';
+        const f = itens.filter((it) => found.has(it.id)).length;
+        gt += itens.length; gf += f;
+        const vis = itens.filter((it) => casa(cat, it, q) && !(soFalta && found.has(it.id)));
+        if (!vis.length) return '';
+        const aberto = abertos.has(cat.id) || (q && vis.length <= 60);
+        return `<details class="card cat${f === itens.length ? ' feito' : ''}" data-cat="${P.esc(cat.id)}"${aberto ? ' open' : ''}>
+          <summary><span class="ic" style="background:${P.esc(cat.color)}">${cat.icon}</span>
+            <span class="nome">${P.esc(cat.name)}<div class="bar${f === itens.length ? ' done' : ''}"><div style="width:${P.pct(f, itens.length)}%"></div></div></span>
+            <span class="cnt">${f}/${itens.length}</span></summary>
+          <div class="itens">${aberto ? itensHtml(cat, vis) : ''}</div></details>`;
+      }).join('');
+      total += gt; feitos += gf;
+      if (!cats) return '';
+      return `<section class="grupo"><h3><span>${gr.icon} ${P.esc(gr.name)}</span><small>${gf}/${gt} · ${P.pct(gf, gt)}%</small></h3>${cats}</section>`;
+    }).join('');
+    $('lista').innerHTML = html || '<div class="vazio">Nada encontrado.</div>';
+    const p = P.pct(feitos, total);
+    $('resumo').innerHTML = `<div class="anel" style="--p:${p}"><span>${p}%</span></div>
+      <div><h2>${P.esc(jogo.name)}</h2><p>${P.num(feitos)} de ${P.num(total)} locais encontrados · faltam ${P.num(total - feitos)}</p>
+      <p style="margin-top:8px"><a class="btn sec" href="${P.linkMapa(jogo.id)}">Abrir no mapa</a></p></div>`;
+  }
+
+  function itensHtml(cat, vis) {
+    const tipos = new Set(vis.map((it) => colecao(jogo, cat, it)));
+    const linha = (it) => `<div class="it${found.has(it.id) ? ' ok' : ''}" data-id="${P.esc(it.id)}">
+        <input type="checkbox" ${found.has(it.id) ? 'checked' : ''} aria-label="Encontrado: ${P.esc(it.name)}">
+        <label class="t"><span>${P.esc(nomeCurto(jogo, cat, it))}</span>${it.nc ? ' <span class="nc" title="Registro sem captura de tela nem fonte">não confirmado</span>' : ''}
+          ${it.desc ? `<small>${P.esc(it.desc)}</small>` : ''}</label>
+        <a class="ver" href="${P.linkMapa(jogo.id, it.id)}">ver no mapa</a></div>`;
+    if (tipos.size < 2) return vis.map(linha).join('');
+    const grupos = new Map();
+    vis.forEach((it) => { const k = colecao(jogo, cat, it); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(it); });
+    const todos = P.itensDe(jogo, cat);
+    return [...grupos.keys()].sort((a, b) => (/^Outr/.test(a) - /^Outr/.test(b)) || a.localeCompare(b, 'pt')).map((k) => {
+      const doGrupo = todos.filter((it) => colecao(jogo, cat, it) === k);
+      const f = doGrupo.filter((it) => found.has(it.id)).length;
+      return `<div class="sub"><span>${P.esc(k)}</span><small>${f}/${doGrupo.length}</small></div>${grupos.get(k).map(linha).join('')}`;
+    }).join('');
+  }
+
+  // abrir/fechar categoria: a lista de itens só é montada quando abre
+  $('lista').addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (!d.matches || !d.matches('details.cat')) return;
+    const id = d.dataset.cat;
+    if (d.open) {
+      abertos.add(id);
+      const box = d.querySelector('.itens');
+      if (!box.innerHTML.trim()) {
+        const cat = jogo.groups.flatMap((g) => g.categories).find((c) => c.id === id);
+        const q = busca(), soFalta = $('soFalta').checked;
+        box.innerHTML = itensHtml(cat, P.itensDe(jogo, cat).filter((it) => casa(cat, it, q) && !(soFalta && found.has(it.id))));
+      }
+    } else abertos.delete(id);
+  }, true);
+
+  // marcar/desmarcar: grava no mesmo lugar que o mapa e atualiza os números sem fechar nada
+  $('lista').addEventListener('change', (e) => {
+    const row = e.target.closest('.it');
+    if (!row || e.target.type !== 'checkbox') return;
+    P.marcar(jogo.id, row.dataset.id, e.target.checked);
+    found = P.encontrados(jogo.id);
+    const y = window.scrollY;
+    desenhar();
+    window.scrollTo(0, y);
+  });
+  // clicar no nome também marca
+  $('lista').addEventListener('click', (e) => {
+    const t = e.target.closest('.it .t');
+    if (!t) return;
+    const cb = t.parentElement.querySelector('input');
+    cb.checked = !cb.checked;
+    cb.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  let timer;
+  $('busca').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(desenhar, 200); });
+  $('soFalta').addEventListener('change', desenhar);
+  // progresso mudou em outra aba (ex.: no mapa)
+  window.addEventListener('storage', (e) => { if (jogo && e.key === `${P.PREFIX}${jogo.id}:found`) { found = P.encontrados(jogo.id); desenhar(); } });
+  window.addEventListener('pageshow', (e) => { if (e.persisted && jogo) { found = P.encontrados(jogo.id); desenhar(); } });
+
+  abrir((location.hash || '#gta6').slice(1));
+})();
+</script>
+</body>
+</html>

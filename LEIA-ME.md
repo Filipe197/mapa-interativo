@@ -90,7 +90,14 @@ node ferramentas/gerar-rdr2.js
 Os arquivos `dados/gta6.js` e `dados/rdr2.js` são gerados: edite os geradores, não esses arquivos.
 
 ## Estrutura
-- `index.html`, `style.css`, `app.js`: o site.
+- `index.html`: página inicial do portal. Links antigos com `#` (ex.: `/#gta6`) são levados para o mapa.
+- `mapa.html`, `style.css`, `app.js`: o mapa interativo (e o blog, em `mapa.html#blog`).
+- `checklist.html`: checklists de 100% por jogo. Usa o mesmo progresso do mapa (`mapa:<jogo>:found` no navegador).
+- `fichas.html`: fichas de veículos e armas do GTA VI, montadas a partir dos locais do Open GTA 6 Map
+  (sem estatísticas, que a fonte não tem). Rotas: `#f/<ficha>` e `#comparar/a,b,c`.
+- `gta6.html`: "Tudo sobre GTA VI". Texto escrito à mão com fontes no fim da página (mude a data "Atualizado em"
+  ao revisar); a parte "O mapa em números" é calculada dos dados e se atualiza sozinha.
+- `portal.js`, `portal.css`: cabeçalho, rodapé, progresso e estilo comuns às páginas fora do mapa.
 - `vendor/`: Leaflet 1.9.4 e Leaflet.markercluster 1.5.3 (cópia local, licenças BSD-2 e MIT).
 - `mapas/gta6-tiles/`, `mapas/gta6-tiles-noite/`, `mapas/rdr2-tiles/`, `mapas/rdr2-tiles-escuro/`: blocos dos mapas.
 - `manifest.webmanifest`, `sw.js`, `icones/`: aplicativo instalável e cache offline.

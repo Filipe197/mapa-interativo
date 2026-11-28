@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa Interativo</title>
+<meta name="description" content="Mapa interativo de GTA 6 e Red Dead Redemption 2 com colecionáveis, progresso, rotas e anotações.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090c">
+<!-- o site já é escuro: impede o "modo escuro automático" do navegador de escurecer o fundo e deixar o mapa com uma borda -->
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="vendor/leaflet.min.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Vercel Web Analytics: conta visitas sem cookies (painel do Vercel → Analytics). Só no site publicado.
+  if (location.protocol === 'https:' && !/^(localhost|127\.)/.test(location.hostname)) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const s = document.createElement('script');
+    s.defer = true; s.src = '/_vercel/insights/script.js';
+    document.head.appendChild(s);
+  }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" title="Página inicial">MAPA<span>INTERATIVO</span></a>
+  <nav class="games" id="gameTabs"></nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="styleBtn" title="Estilo do mapa">🌙</button>
+    <button class="icon-btn" id="statsBtn" title="Painel de progresso 100%">📊<span class="lbl"> 100%</span></button>
+    <button class="icon-btn" id="backupBtn" title="Backup e sincronização do progresso">💾<span class="lbl"> Backup</span></button>
+    <button class="icon-btn mobile-only" id="toggleSidebar" title="Menu">☰</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sheet-grab mobile-only" data-drag></div>
+    <div class="side-head">
+      <h1 id="gameTitle">Mapa</h1>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 0 encontrados</div>
+      <div class="search"><span>🔍</span><input id="search" type="search" placeholder="Pesquisar locais, categorias ou anotações"></div>
+      <div class="row-btns">
+        <button id="showAll">Mostrar tudo</button>
+        <button id="hideAll">Ocultar tudo</button>
+      </div>
+      <label class="select-row">Confiança
+        <select id="trustFilter">
+          <option value="todos">Todos os dados</option>
+          <option value="jogo">✔ Do jogo ou verificados</option>
+          <option value="verificado">✔✔ Só verificados</option>
+        </select>
+      </label>
+      <label class="select-row" id="eraRow" hidden title="New Austin e alguns lendários só existem no epílogo, jogando com John">Época
+        <select id="eraFilter">
+          <option value="todos">Jogo todo</option>
+          <option value="arthur">Arthur (capítulos 2 a 6)</option>
+          <option value="epilogo">Só o que é do epílogo</option>
+        </select>
+      </label>
+      <div class="switches">
+        <label class="switch"><input type="checkbox" id="hideFound"><span class="slider"></span> Ocultar encontrados</label>
+        <label class="switch" id="districtsRow" hidden><input type="checkbox" id="showDistricts"><span class="slider"></span> Distritos</label>
+        <label class="switch" id="ncRow" hidden title="Mostra também registros da comunidade sem captura de tela nem fonte"><input type="checkbox" id="includeNc"><span class="slider"></span> Incluir sem prova</label>
+      </div>
+    </div>
+    <div class="side-body">
+      <div class="rail" id="rail"></div>
+      <div class="groups" id="groups"></div>
+    </div>
+    <div class="side-foot">
+      <button id="editorBtn" class="accent">+ Adicionar local</button>
+      <button id="nearBtn" title="Toque no mapa para listar os itens mais próximos">📍 Perto daqui</button>
+      <button id="exportBtn">Exportar meus locais</button>
+      <button id="resetBtn" class="ghost">Zerar progresso</button>
+    </div>
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map"></div>
+    <div class="editor-hint" id="editorHint">Modo editor: clique no mapa para adicionar um local. <button id="editorCancel">Sair</button></div>
+    <div class="near-hint">Toque no mapa para ver o que tem perto</div>
+    <div class="notice" id="notice"><span id="noticeText"></span> <button id="noticeClose" title="Fechar">✕</button></div>
+
+    <section class="panel" id="routePanel" hidden>
+      <div id="routeInfo"></div>
+      <div class="row-btns">
+        <button id="routeNext" class="accent">Próxima parada ▶</button>
+        <button id="routeClear">Limpar rota</button>
+      </div>
+    </section>
+
+    <section class="panel near-panel" id="nearPanel" hidden>
+      <div class="panel-head"><b>📍 Mais próximos não encontrados</b><button id="nearClose" title="Fechar">✕</button></div>
+      <ol id="nearList"></ol>
+    </section>
+
+    <div class="credit" id="credit"></div>
+    <div class="coords" id="coords">X 0 · Y 0</div>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <button class="chat-fab" id="chatBtn" title="Tirar dúvidas com a IA">💬 Perguntar à IA</button>
+    <section class="chat" id="chatPanel" hidden aria-label="Chat com IA">
+      <div class="chat-head"><b>💬 Guia com IA</b><span id="chatGame"></span>
+        <button id="chatClear" title="Limpar conversa">🗑</button><button id="chatClose" title="Fechar">✕</button></div>
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <form class="chat-form" id="chatForm">
+        <textarea id="chatInput" rows="2" maxlength="600" placeholder="Digite sua pergunta…"></textarea>
+        <button type="submit" id="chatSend" class="accent">Enviar</button>
+      </form>
+      <div class="chat-foot">Respostas geradas por IA (DeepSeek) com base nos dados do mapa. Podem conter erros.</div>
+    </section>
+  </main>
+
+  <section class="facts stats" id="statsView" hidden aria-label="Progresso 100%">
+    <div class="facts-inner">
+      <div class="facts-head">
+        <h1 id="statsTitle">Progresso 100%</h1>
+        <div class="facts-tabs" id="statsSort">
+          <button data-sort="grupo" class="active">Por grupo</button>
+          <button data-sort="perto">Mais perto de completar</button>
+          <button data-sort="falta">Mais itens faltando</button>
+        </div>
+        <button class="icon-btn" id="statsClose" title="Voltar ao mapa">✕ Voltar ao mapa</button>
+      </div>
+      <div class="stats-summary" id="statsSummary"></div>
+      <div id="statsRegions"></div>
+      <div id="statsBody"></div>
+    </div>
+  </section>
+
+  <section class="facts blog" id="factsView" hidden aria-label="Blog">
+    <div class="facts-inner">
+      <div class="facts-head">
+        <h1 id="factsTitle">Blog</h1>
+        <div class="facts-tabs" id="factsTabs"></div>
+        <button class="icon-btn" id="factsClose" title="Voltar ao mapa">✕ Voltar ao mapa</button>
+      </div>
+      <p class="facts-intro" id="factsIntro"></p>
+      <div class="facts-grid" id="factsGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== interface de celular (estilo app) ===== -->
+<div class="backdrop" id="backdrop" hidden></div>
+
+<section class="sheet detail-sheet" id="detailSheet" aria-label="Detalhes do local">
+  <div class="sheet-grab" data-drag></div>
+  <button class="sheet-x" id="detailClose" title="Fechar">✕</button>
+  <div class="sheet-body" id="detailBody"></div>
+</section>
+
+<section class="sheet more-sheet" id="moreSheet" aria-label="Mais opções">
+  <div class="sheet-grab" data-drag></div>
+  <div class="sheet-body">
+    <h2 class="sheet-title">Mais</h2>
+    <div class="more-grid">
+      <button data-more="stats"><span class="ico" data-ico="chart-bar" style="--c:#3fd6c9"></span>Progresso 100%</button>
+      <button data-more="facts"><span class="ico" data-ico="news" style="--c:#ffc24b"></span>Blog</button>
+      <button data-more="style"><span class="ico" id="moreStyleIcon" data-ico="moon" style="--c:#b18cff"></span><b id="moreStyleLbl">Mapa noturno</b></button>
+      <button data-more="tela" id="moreTela"><span class="ico" id="moreTelaIcon" data-ico="sun" style="--c:#ffc24b"></span><b id="moreTelaLbl">Tela sempre ligada: sim</b></button>
+      <button data-more="icones"><span class="ico" data-ico="palette" style="--c:#ff6a3d"></span><b id="moreIconesLbl">Ícones: Pôr do sol</b></button>
+      <button data-more="backup"><span class="ico" data-ico="device-floppy" style="--c:#4fa3ff"></span>Backup</button>
+      <button data-more="add"><span class="ico" data-ico="plus" style="--c:#7ee081"></span>Adicionar local</button>
+      <button data-more="export"><span class="ico" data-ico="file-export" style="--c:#ff4fa3"></span>Exportar meus locais</button>
+    </div>
+    <div class="more-about">
+      <h3>Sobre os dados</h3>
+      <p id="moreNotice"></p>
+      <p class="more-credit" id="moreCredit"></p>
+    </div>
+    <button class="more-reset" data-more="reset">Zerar progresso deste jogo</button>
+  </div>
+</section>
+
+<nav class="tabbar" id="tabbar" aria-label="Navegação">
+  <button data-tab="mapa" class="active"><span class="ico" data-ico="map-2" style="--c:#ff6a3d"></span>Mapa</button>
+  <button data-tab="categorias"><span class="ico" data-ico="stack-2" style="--c:#ff4fa3"></span>Categorias</button>
+  <button data-tab="perto"><span class="ico" data-ico="map-pin" style="--c:#ffc24b"></span>Perto</button>
+  <button data-tab="ia"><span class="ico" data-ico="sparkles" style="--c:#3fd6c9"></span>IA</button>
+  <button data-tab="mais"><span class="ico" data-ico="dots" style="--c:#b18cff"></span>Mais</button>
+</nav>
+
+<dialog id="addDialog">
+  <form method="dialog" id="addForm">
+    <h2>Novo local</h2>
+    <label>Nome<input name="name" required maxlength="80"></label>
+    <label>Categoria<select name="cat" id="addCat"></select></label>
+    <label>Descrição<textarea name="desc" rows="3" maxlength="300"></textarea></label>
+    <div class="coords-line" id="addCoords"></div>
+    <div class="row-btns">
+      <button value="cancel" formnovalidate>Cancelar</button>
+      <button value="ok" class="accent">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="backupDialog">
+  <form method="dialog">
+    <h2>Backup do progresso</h2>
+    <p class="dlg-text">O progresso, as anotações e os locais que você adicionou ficam salvos só neste navegador.
+      Use o backup para passar tudo para outro aparelho ou guardar uma cópia.</p>
+    <div class="dlg-grid">
+      <button type="button" id="bkDownload">⬇ Baixar arquivo de backup</button>
+      <label class="file-btn">⬆ Restaurar de um arquivo<input type="file" id="bkFile" accept="application/json,.json"></label>
+    </div>
+    <h3>Pelo código (rápido entre aparelhos)</h3>
+    <textarea id="backupCode" rows="4" placeholder="Clique em “Gerar e copiar código” aqui, ou cole o código de outro aparelho."></textarea>
+    <div class="dlg-grid">
+      <button type="button" id="bkCopy">📋 Gerar e copiar código</button>
+      <button type="button" id="bkApply">✅ Restaurar código colado</button>
+    </div>
+    <div class="row-btns"><button value="close">Fechar</button></div>
+  </form>
+</dialog>
+
+<script src="vendor/leaflet.min.js"></script>
+<script src="vendor/leaflet.markercluster-src.js"></script>
+<script src="dados/gta6.js"></script>
+<script src="dados/rdr2.js"></script>
+<script src="dados/zelda.js"></script>
+<script src="icones.js"></script>
+<script src="dados/blog.js"></script>
+<script src="dados/blog-auto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

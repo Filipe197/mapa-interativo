@@ -2,7 +2,7 @@
    - Arquivos do site e dados: "rede primeiro" (pega a versão nova quando há internet; usa a cópia sem internet).
    - Blocos do mapa e capturas de tela: "cache primeiro" (guarda o que você já viu).
    Ao publicar uma versão nova do site, aumente VERSAO para limpar os caches antigos. */
-const VERSAO = 'v-20261128-janela';
+const VERSAO = 'v-20261128-portal';
 const APP = `app-${VERSAO}`;
 const BLOCOS = `blocos-${VERSAO}`;
 const IMAGENS = `imagens-${VERSAO}`;
@@ -10,7 +10,7 @@ const LIMITE_BLOCOS = 4000;   // quantidade máxima de blocos guardados
 const LIMITE_IMAGENS = 300;
 
 const ESSENCIAIS = [
-  './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
+  './', 'index.html', 'mapa.html', 'portal.css', 'portal.js', 'style.css', 'app.js', 'manifest.webmanifest',
   'vendor/leaflet.min.js', 'vendor/leaflet.min.css', 'vendor/leaflet.markercluster-src.js', 'vendor/MarkerCluster.min.css',
   'dados/gta6.js', 'dados/rdr2.js', 'dados/zelda.js', 'mapas/zelda-hyrule-oficial.jpg', 'dados/blog.js', 'dados/blog-auto.js', 'icones.js', 'icones/icone-192.png', 'icones/icone-512.png',
 ];
@@ -48,7 +48,7 @@ async function redePrimeiro(req) {
     if (res.ok) c.put(req, res.clone());
     return res;
   } catch {
-    return (await c.match(req)) || (await c.match('index.html')) || Response.error();
+    return (await c.match(req)) || (await c.match(req.mode === 'navigate' && /mapa/.test(req.url) ? 'mapa.html' : 'index.html')) || Response.error();
   }
 }
 
