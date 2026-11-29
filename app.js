@@ -103,12 +103,23 @@
   function trustOk(cat) {
     return (TRUST[cat.trust]?.rank ?? 99) >= TRUST_MIN[trustFilter];
   }
+  // Busca: procura no nome (português e inglês), no tipo (ex.: "Posto de gasolina"), na categoria, no grupo,
+  // na região e nas anotações. Ignora acentos e maiúsculas; com várias palavras, todas precisam aparecer.
+  function paraBusca(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  const SINONIMOS = { combustivel: 'gasolina', gasosa: 'gasolina', atm: 'caixa eletronico' };
+  let buscaCache = { q: null, palavras: [] };
   function matches(item, cat) {
     if (!query) return true;
-    const q = query.toLowerCase();
-    return item.name.toLowerCase().includes(q) || cat.name.toLowerCase().includes(q)
-      || (item.en || '').toLowerCase().includes(q)
-      || (notes[item.id] || '').toLowerCase().includes(q);
+    if (buscaCache.q !== query) {
+      buscaCache = { q: query, palavras: paraBusca(query).split(/\s+/).filter(Boolean).map((p) => SINONIMOS[p] || p) };
+    }
+    // texto fixo do item, calculado uma vez; as anotações mudam e entram à parte. Os locais da própria pessoa
+    // (custom) podem ser renomeados e são salvos inteiros, então não guardam nada no objeto.
+    const grupo = () => catIndex.get(cat.id)?.group?.name || '';
+    const fixo = () => paraBusca([item.name, item.en, item.type, item.area, cat.name, grupo()].join(' '));
+    const texto = item.custom ? fixo() : (item._busca ??= fixo());
+    const nota = notes[item.id] ? paraBusca(notes[item.id]) : '';
+    return buscaCache.palavras.every((p) => texto.includes(p) || nota.includes(p));
   }
   function isVisible(item, cat) {
     if (hidden.has(cat.id)) return false;
