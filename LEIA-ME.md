@@ -17,7 +17,8 @@ Depois acesse http://localhost:8765.
 - **📍 Perto daqui:** toque no mapa, ou use o botão direito, para listar os itens não encontrados mais próximos.
 - **🧭 Rota de coleta:** no botão da categoria. Traça a ordem mais curta pelos itens que faltam, a partir do
   centro do mapa ou do último ponto de "Perto daqui".
-- **🌙 Estilo do mapa:** Noite no GTA 6 (blocos "night" do Open GTA 6 Map) e Escuro no RDR2 (blocos "darkmode").
+- **Tipo de mapa (GTA 6):** botão de camadas no topo (no celular: Mais → Tipo de mapa) abre um painel com miniaturas: Dia e Noite (Open GTA 6 Map) e **Oficial** (mapa do jogo remontado pelo gtadb.org, com relevo e prédios, nítido até o nível 6). Os três usam a mesma grade de blocos, então os locais ficam no mesmo lugar em todos. Miniaturas: `python ferramentas/miniaturas.py`; blocos do Oficial: `python ferramentas/mapa-oficial-gta6.py`.
+- **🌙 Estilo do mapa (RDR2):** o botão alterna Detalhado e Escuro (blocos "darkmode").
 - **Distritos (GTA 6):** contornos aproximados dos bairros. Clique num distrito para ver o progresso dele.
 - **RDR2 extra:** 29 tipos de ervas (533 pontos) e habitats de 97 espécies (576 pontos). Começam ocultos.
 - **📰 Blog:** posts com capa, subtítulos, imagens, fontes e botões "Ver no mapa". Os textos ficam em `dados/blog.js`
@@ -103,7 +104,7 @@ Os arquivos `dados/gta6.js` e `dados/rdr2.js` são gerados: edite os geradores, 
   ao revisar); a parte "O mapa em números" é calculada dos dados e se atualiza sozinha.
 - `portal.js`, `portal.css`: cabeçalho, rodapé, progresso e estilo comuns às páginas fora do mapa.
 - `vendor/`: Leaflet 1.9.4 e Leaflet.markercluster 1.5.3 (cópia local, licenças BSD-2 e MIT).
-- `mapas/gta6-tiles/`, `mapas/gta6-tiles-noite/`, `mapas/rdr2-tiles/`, `mapas/rdr2-tiles-escuro/`: blocos dos mapas.
+- `mapas/gta6-tiles/`, `mapas/gta6-tiles-noite/`, `mapas/gta6-oficial/`, `mapas/rdr2-tiles/`, `mapas/rdr2-tiles-escuro/`: blocos dos mapas. `mapas/miniaturas/`: miniaturas do painel Tipo de mapa.
 - `manifest.webmanifest`, `sw.js`, `icones/`: aplicativo instalável e cache offline.
 - `mapas/gta6.jpg`: pôster oficial da Rockstar. Não é usado no site, porque não alinha com os dados.
 - `dados/`: dados gerados.

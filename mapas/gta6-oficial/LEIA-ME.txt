@@ -1,0 +1,4 @@
+Mapa oficial do GTA VI remontado pelo gtadb.org — "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org"
+Copiado sem alterações da pasta maps/tiles/6/day do repositório https://github.com/rolux/gtadb.org
+(commit 55904430bd0aea5837c5501b4c4be8f12cd87a3c). Licença: https://creativecommons.org/licenses/by/4.0/
+Arte e nomes do jogo: © Rockstar Games. Para baixar de novo: python ferramentas/mapa-oficial-gta6.py

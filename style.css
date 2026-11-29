@@ -554,3 +554,21 @@ details.sub .item{margin-left:6px}
 body.mobile-ui .ctl-home{position:fixed;right:12px;bottom:calc(var(--tab-h) + var(--safe-b) + 14px);margin:0;border:0!important;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 body.mobile-ui .ctl-home a{width:46px;height:46px;border-radius:50%!important;background:rgba(11,12,16,.92)!important;border:1px solid #2a2e38}
 body.mobile-ui .ctl-home svg{width:24px;height:24px}
+
+/* ---------- tipo de mapa (caixa de camadas, como no Google Maps) ---------- */
+#styleBtn{display:inline-flex;align-items:center;gap:6px}
+#styleBtn svg{width:17px;height:17px;display:block}
+.camadas{position:fixed;top:calc(var(--top) + 8px);right:14px;z-index:1500;width:min(360px,calc(100% - 28px));background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:12px 12px 10px}
+.camadas[hidden]{display:none}
+.camadas-head{display:flex;align-items:center;margin-bottom:10px}
+.camadas-head h2{margin:0;font:600 15px Oswald,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+.camadas-head button{margin-left:auto;background:none;border:0;color:var(--muted);font-size:16px;padding:2px 6px}
+.camadas-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.camada{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--muted);font-size:12.5px}
+.camada .mini{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background-size:cover;background-position:center;overflow:hidden}
+.camada:hover .mini{border-color:var(--muted)}
+.camada.on{color:var(--text);font-weight:600}
+.camada.on .mini{border-color:var(--accent);box-shadow:0 0 0 2px rgba(232,84,47,.35)}
+.camadas-info{margin:10px 2px 0;color:var(--muted);font-size:12.5px;line-height:1.45}
+.camadas-info b{color:var(--text)}
+body.mobile-ui .camadas{top:auto;right:10px;left:10px;width:auto;bottom:calc(var(--tab-h) + var(--safe-b) + 10px)}

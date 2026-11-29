@@ -34,7 +34,7 @@
   <a class="brand" href="./" title="Página inicial">MAPA<span>INTERATIVO</span></a>
   <nav class="games" id="gameTabs"></nav>
   <div class="top-actions">
-    <button class="icon-btn" id="styleBtn" title="Estilo do mapa">🌙</button>
+    <button class="icon-btn" id="styleBtn" title="Tipo de mapa" aria-controls="camadas" aria-expanded="false">🗺️</button>
     <button class="icon-btn" id="statsBtn" title="Painel de progresso 100%">📊<span class="lbl"> 100%</span></button>
     <button class="icon-btn" id="backupBtn" title="Backup e sincronização do progresso">💾<span class="lbl"> Backup</span></button>
     <button class="icon-btn mobile-only" id="toggleSidebar" title="Menu">☰</button>
@@ -166,7 +166,7 @@
     <div class="more-grid">
       <button data-more="stats"><span class="ico" data-ico="chart-bar" style="--c:#3fd6c9"></span>Progresso 100%</button>
       <button data-more="facts"><span class="ico" data-ico="news" style="--c:#ffc24b"></span>Blog</button>
-      <button data-more="style"><span class="ico" id="moreStyleIcon" data-ico="moon" style="--c:#b18cff"></span><b id="moreStyleLbl">Mapa noturno</b></button>
+      <button data-more="style"><span class="ico" id="moreStyleIcon" data-ico="stack-2" style="--c:#b18cff"></span><b id="moreStyleLbl">Tipo de mapa</b></button>
       <button data-more="tela" id="moreTela"><span class="ico" id="moreTelaIcon" data-ico="sun" style="--c:#ffc24b"></span><b id="moreTelaLbl">Tela sempre ligada: sim</b></button>
       <button data-more="icones"><span class="ico" data-ico="palette" style="--c:#ff6a3d"></span><b id="moreIconesLbl">Ícones: Pôr do sol</b></button>
       <button data-more="backup"><span class="ico" data-ico="device-floppy" style="--c:#4fa3ff"></span>Backup</button>
@@ -181,6 +181,12 @@
     <button class="more-reset" data-more="reset">Zerar progresso deste jogo</button>
   </div>
 </section>
+
+<div class="camadas" id="camadas" role="dialog" aria-label="Tipo de mapa" hidden>
+  <div class="camadas-head"><h2>Tipo de mapa</h2><button id="camadasFechar" aria-label="Fechar">✕</button></div>
+  <div class="camadas-grade" id="camadasGrade"></div>
+  <p class="camadas-info" id="camadasInfo"></p>
+</div>
 
 <nav class="tabbar" id="tabbar" aria-label="Navegação">
   <button data-tab="mapa" class="active"><span class="ico" data-ico="map-2" style="--c:#ff6a3d"></span>Mapa</button>

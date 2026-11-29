@@ -337,7 +337,7 @@
     el.style.backgroundRepeat = 'repeat';
   }
 
-  // ---------- estilo do mapa (claro/escuro) ----------
+  // ---------- estilo do mapa (tipos de mapa, como no Google Maps) ----------
   function currentStyles() {
     return game.styles || [{ id: 'padrao', name: 'Padrão' }];
   }
@@ -351,7 +351,7 @@
       overlay = L.tileLayer(st.url || game.tiles.url, {
         noWrap: true, bounds, tileSize: 256,
         updateWhenZooming: false, // não pede blocos novos no meio do zoom, só quando ele termina
-        minNativeZoom: game.tiles.minNativeZoom, maxNativeZoom: game.tiles.maxNativeZoom,
+        minNativeZoom: st.minNativeZoom ?? game.tiles.minNativeZoom, maxNativeZoom: st.maxNativeZoom ?? game.tiles.maxNativeZoom,
         minZoom: -6, maxZoom: game.maxZoom ?? game.tiles.maxNativeZoom + 1,
       });
     } else {
@@ -362,19 +362,57 @@
     const el = overlay.getContainer ? overlay.getContainer() : overlay.getElement();
     if (el) el.style.filter = st.filter || '';
     setMapBackground(st.sea || game.sea);
-    document.body.classList.toggle('map-dark', st.id !== 'padrao');
-    $('styleBtn').textContent = st.id === 'padrao' ? '🌙' : '☀️';
-    $('styleBtn').title = `Estilo do mapa: ${st.name} (clique para trocar)`;
-    if (styles.length < 2) $('styleBtn').hidden = true; else $('styleBtn').hidden = false;
+    document.body.classList.toggle('map-dark', st.dark ?? st.id !== 'padrao');
+    if (comPainel()) {
+      $('styleBtn').innerHTML = `${icoSvg('stack-2')}<span class="lbl"> ${esc(st.name)}</span>`;
+      $('styleBtn').title = `Tipo de mapa: ${st.name}`;
+    } else { // jogos sem o painel: o botão de antes, que alterna claro/escuro
+      $('styleBtn').textContent = st.id === 'padrao' ? '🌙' : '☀️';
+      $('styleBtn').title = `Estilo do mapa: ${st.name} (clique para trocar)`;
+      abrirCamadas(false);
+    }
+    $('styleBtn').hidden = styles.length < 2;
+    if (!$('camadas').hidden) montarCamadas();
   }
-  $('styleBtn').onclick = () => {
+
+  // Painel "Tipo de mapa": miniaturas de cada mapa, como a caixa de camadas do Google Maps. A escolha vale por jogo.
+  // Só aparece nos jogos cujos estilos têm miniatura (hoje, o GTA 6); nos outros o botão só alterna os estilos.
+  const comPainel = () => currentStyles().some((s) => s.thumb);
+  function proximoEstilo() {
     const styles = currentStyles();
-    const cur = store.get(key('estilo'), 'padrao');
-    const i = styles.findIndex((s) => s.id === cur);
+    const i = styles.findIndex((s) => s.id === store.get(key('estilo'), 'padrao'));
     const next = styles[(i + 1) % styles.length];
     applyStyle(next.id);
     toast(`Mapa: ${next.name}`);
-  };
+  }
+  function montarCamadas() {
+    const styles = currentStyles();
+    const cur = store.get(key('estilo'), 'padrao');
+    const st = styles.find((s) => s.id === cur) || styles[0];
+    const cartao = (s) => `<button class="camada${s.id === st.id ? ' on' : ''}" data-estilo="${esc(s.id)}" aria-pressed="${s.id === st.id}">
+        <span class="mini" style="background-color:${esc(s.sea || game.sea || '#222')}${s.thumb ? `;background-image:url('${esc(s.thumb)}')` : ''}"></span>
+        <span class="nome">${esc(s.name)}</span></button>`;
+    $('camadasGrade').innerHTML = styles.map(cartao).join('');
+    $('camadasInfo').innerHTML = `<b>${esc(st.name)}</b>${st.desc ? ` — ${st.desc}` : ''}`;
+  }
+  function abrirCamadas(abrir) {
+    const p = $('camadas');
+    p.hidden = !abrir;
+    $('styleBtn').setAttribute('aria-expanded', String(!!abrir));
+    if (abrir) montarCamadas();
+  }
+  $('styleBtn').onclick = (e) => { e.stopPropagation(); if (comPainel()) abrirCamadas($('camadas').hidden); else proximoEstilo(); };
+  $('camadasFechar').onclick = () => abrirCamadas(false);
+  $('camadas').addEventListener('click', (e) => {
+    const b = e.target.closest('.camada');
+    if (!b) return;
+    applyStyle(b.dataset.estilo);
+    toast(`Mapa: ${(currentStyles().find((s) => s.id === b.dataset.estilo) || {}).name || ''}`);
+  });
+  document.addEventListener('click', (e) => {
+    if (!$('camadas').hidden && !e.target.closest('#camadas, #styleBtn, [data-more="style"]')) abrirCamadas(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('camadas').hidden) abrirCamadas(false); });
 
   // ---------- distritos (GTA 6) ----------
   let districtStats = null;
@@ -1357,11 +1395,17 @@
   function updateMore() {
     const styles = currentStyles();
     const cur = store.get(key('estilo'), 'padrao');
-    const next = styles[(styles.findIndex((x) => x.id === cur) + 1) % styles.length];
+    const atual = styles.find((x) => x.id === cur) || styles[0];
     document.querySelector('[data-more="style"]').hidden = styles.length < 2;
-    setIco($('moreStyleIcon'), cur === 'padrao' ? 'moon' : 'sun', cur === 'padrao' ? '#b18cff' : '#ffc24b');
     $('moreIconesLbl').textContent = `Ícones: ${ESTILOS_ICONE[estiloIcone]}`;
-    $('moreStyleLbl').textContent = `Mapa: ${next.name}`;
+    if (comPainel()) {
+      setIco($('moreStyleIcon'), 'stack-2', '#b18cff');
+      $('moreStyleLbl').textContent = `Tipo de mapa: ${atual.name}`;
+    } else { // como era: mostra o próximo estilo
+      const next = styles[(styles.indexOf(atual) + 1) % styles.length];
+      setIco($('moreStyleIcon'), cur === 'padrao' ? 'moon' : 'sun', cur === 'padrao' ? '#b18cff' : '#ffc24b');
+      $('moreStyleLbl').textContent = `Mapa: ${next.name}`;
+    }
     $('moreTela').hidden = !('wakeLock' in navigator);
     setIco($('moreTelaIcon'), telaLigada ? 'sun' : 'zzz', telaLigada ? '#ffc24b' : '#8b92a1');
     $('moreTelaLbl').textContent = telaLigada ? 'Tela sempre ligada: sim' : 'Tela sempre ligada: não';
@@ -1398,10 +1442,10 @@
       toast(telaLigada ? 'A tela não vai apagar enquanto o mapa estiver aberto.' : 'A tela volta a apagar normalmente.');
       return;
     }
-    if (a !== 'style') closeSheets();
+    if (a !== 'style' || comPainel()) closeSheets();
     if (a === 'stats') openStats();
     if (a === 'facts') openFacts();
-    if (a === 'style') { $('styleBtn').click(); updateMore(); }
+    if (a === 'style') { if (comPainel()) abrirCamadas(true); else { proximoEstilo(); updateMore(); } }
     if (a === 'backup') $('backupBtn').click();
     if (a === 'add') { setEditing(true); toast('Toque no mapa onde quer adicionar o local.'); }
     if (a === 'export') exportCustom();

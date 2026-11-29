@@ -8,3 +8,4 @@ ferramentas/atualizacao.log
 .env*
 node_modules/
 .claude/
+ferramentas/cache-gtadb/

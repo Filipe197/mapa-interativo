@@ -155,10 +155,16 @@ window.GAMES.gta6 = {
   tiles: { url: 'mapas/gta6-tiles/{z}/{z},{y},{x}.webp', minNativeZoom: 0, maxNativeZoom: 5, coordZoom: 0 },
   width: 1024, height: 1024, maxZoom: 7,
   accent: '#e8542f', accent2: '#ff4fa3', sea: '#015b8e',
-  credit: 'Dados e mapa: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), filtrado · © Rockstar Games',
+  credit: 'Dados e mapa: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), filtrado · Mapa oficial: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTA VI Map Tiles</a> (CC BY 4.0) · © Rockstar Games',
   notice: 'Mostrando todos os locais. Os ${total - proven.length} <b>não confirmados</b> (sem captura de tela nem fonte) têm contorno tracejado; desligue “Incluir sem prova” para ver só os comprovados.',
-  // estilos: blocos "day" e "night" do Open GTA 6 Map
-  styles: [{ id: 'padrao', name: 'Dia' }, { id: 'escuro', name: 'Noite', url: 'mapas/gta6-tiles-noite/{z}/{z},{y},{x}.webp', sea: '#060a1b' }],
+  // estilos (seletor "Tipo de mapa"): blocos "day" e "night" do Open GTA 6 Map e o mapa oficial remontado pelo
+  // gtadb.org ("day", até o nível 6). Os três usam a mesma grade de blocos, então os locais caem no mesmo lugar.
+  // Miniaturas: python ferramentas/miniaturas.py. Mapa oficial: python ferramentas/mapa-oficial-gta6.py.
+  styles: [
+    { id: 'padrao', name: 'Dia', thumb: 'mapas/miniaturas/gta6-dia.webp', desc: 'o mapa do Open GTA 6 Map, cores fortes.' },
+    { id: 'escuro', name: 'Noite', url: 'mapas/gta6-tiles-noite/{z}/{z},{y},{x}.webp', sea: '#060a1b', thumb: 'mapas/miniaturas/gta6-noite.webp', desc: 'o mesmo mapa no escuro, para os pinos se destacarem.' },
+    { id: 'oficial', name: 'Oficial', url: 'mapas/gta6-oficial/{z}/{z},{y},{x}.jpg', maxNativeZoom: 6, sea: '#2f90b0', dark: false, thumb: 'mapas/miniaturas/gta6-oficial.webp', desc: 'o mapa do jogo, com relevo, contorno dos prédios e pistas; o mais nítido de perto.' },
+  ],
   // distritos: contornos aproximados do Open GTA 6 Map (não há dado oficial de limites)
   districts: ${JSON.stringify(districts.map((d) => ({ name: d.name, x: d.x, y: d.y, rings: d.rings })))},
   groups: [
