@@ -34,6 +34,7 @@
   let trustFilter = store.get(PREFIX + 'confianca', 'todos');
   let era = 'todos'; // camada de época do jogo atual (salva por jogo)
   let includeNc = store.get(PREFIX + 'semProva2', true); // registros sem prova ("não confirmados"): ligados por padrão
+  let filtroExtra = null; // filtro de outro módulo (ex.: sessao.js mostra só os itens da sessão)
 
   const TRUST = {
     verificado: { rank: 3, icon: '✔✔', label: 'Verificado', help: 'Duas fontes independentes concordam na posição/existência.' },
@@ -122,6 +123,7 @@
     return buscaCache.palavras.every((p) => texto.includes(p) || nota.includes(p));
   }
   function isVisible(item, cat) {
+    if (filtroExtra) return filtroExtra(item, cat); // sessão: mostra exatamente os itens dela
     if (hidden.has(cat.id)) return false;
     if (!item.custom && !trustOk(cat)) return false;
     if ($('hideFound').checked && found.has(item.id)) return false;
@@ -213,6 +215,7 @@
     buildMarkers();
     renderSidebar();
     if (!$('chatPanel').hidden) { chatRender(); iniciarExemplos(); if (mobileUI) setTab('ia'); }
+    document.dispatchEvent(new CustomEvent('mapa:jogo', { detail: { id: game.id } }));
     return true;
   }
 
@@ -605,7 +608,8 @@
         <button data-act="found" data-id="${esc(item.id)}" class="${isFound ? 'done' : ''}">${isFound ? '✓ Encontrado' : 'Marcar como encontrado'}</button>
         ${item.custom ? '' : `<button data-act="link" data-id="${esc(item.id)}" title="Copiar link deste local">🔗 Link</button>`}
         ${item.custom ? `<button data-act="delete" data-id="${esc(item.id)}">Excluir</button>` : ''}
-      </div>`;
+      </div>
+      ${item.custom ? '' : `<button class="pop-report" data-act="report" data-id="${esc(item.id)}">⚑ Reportar erro neste local</button>`}`;
   }
 
   function buildMarkers() {
@@ -827,6 +831,7 @@
     if ($('hideFound').checked) refreshMarkers();
     renderSidebar();
     if (route && route.ids.includes(id)) updateRoutePanel();
+    document.dispatchEvent(new CustomEvent('mapa:found', { detail: { id, achado: found.has(id) } }));
   }
 
   function flyTo(id) {
@@ -896,6 +901,7 @@
     if (b.dataset.act === 'delete' && confirm('Excluir este local?')) deleteCustom(id);
     if (b.dataset.act === 'link') toast((await copyText(itemLink(id))) ? 'Link copiado!' : itemLink(id));
     if (b.dataset.act === 'near-go') { clearNear(false); flyTo(id); }
+    if (b.dataset.act === 'report') document.dispatchEvent(new CustomEvent('mapa:reportar', { detail: { id } }));
   }
   $('map').addEventListener('click', handleAct, true);
   $('detailSheet').addEventListener('click', handleAct);
@@ -1478,6 +1484,7 @@
     }
     if (a !== 'style' || comPainel()) closeSheets();
     if (a === 'stats') openStats();
+    if (a === 'sessao') document.dispatchEvent(new CustomEvent('mapa:sessao'));
     if (a === 'facts') openFacts();
     if (a === 'style') { if (comPainel()) abrirCamadas(true); else { proximoEstilo(); updateMore(); } }
     if (a === 'backup') $('backupBtn').click();
@@ -1508,6 +1515,23 @@
   }
   document.querySelectorAll('[data-ico]').forEach((el) => setIco(el, el.dataset.ico));
   aplicarEstiloIcone(estiloIcone);
+
+  // ---------- interface para os módulos à parte (sessao.js, reportar.js) ----------
+  // Só o necessário, sem expor o estado inteiro. Os módulos ouvem os eventos mapa:jogo, mapa:found e mapa:reportar.
+  window.mapaApp = {
+    map, store, PREFIX, esc, toast, icoSvg, catIco, txtIco, icoBg, toLatLng, toXY, solveRoute, districtOf,
+    get game() { return game; }, get mobileUI() { return mobileUI; },
+    achado: (id) => found.has(id),
+    alternarAchado: toggleFound,
+    irPara: flyTo,
+    abrirItem: (id) => { const m = markers.get(id); if (m) openItem(m); },
+    // itens que o mapa tem carregados agora (respeita "Incluir sem prova" e a época), com a categoria e o grupo
+    itens: () => { const out = []; markers.forEach((m) => out.push({ item: m._item, cat: m._cat, grupo: catIndex.get(m._cat.id)?.group })); return out; },
+    item: (id) => { const m = markers.get(id); return m ? { item: m._item, cat: m._cat } : null; },
+    definirFiltro(fn) { filtroExtra = fn; refreshMarkers(); renderSidebar(); },
+    fecharPaineis: () => { map.closePopup(); if (mobileUI) closeSheets(); },
+    mexeuNoMapa: () => mexeu(), // um módulo moveu o mapa: não refazer a visão padrão por cima
+  };
 
   // ---------- tela sempre ligada (celular) ----------
   // Screen Wake Lock: o navegador solta a trava quando a aba fica oculta; pedimos de novo ao voltar.

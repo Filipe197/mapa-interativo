@@ -35,6 +35,7 @@
   <nav class="games" id="gameTabs"></nav>
   <div class="top-actions">
     <button class="icon-btn" id="styleBtn" title="Tipo de mapa" aria-controls="camadas" aria-expanded="false">🗺️</button>
+    <button class="icon-btn" id="sessaoBtn" title="Modo sessão: lista curta do que falta numa região, com a tela sempre ligada">▶<span class="lbl"> Sessão</span></button>
     <button class="icon-btn" id="statsBtn" title="Painel de progresso 100%">📊<span class="lbl"> 100%</span></button>
     <button class="icon-btn" id="backupBtn" title="Backup e sincronização do progresso">💾<span class="lbl"> Backup</span></button>
     <button class="icon-btn mobile-only" id="toggleSidebar" title="Menu">☰</button>
@@ -164,6 +165,7 @@
   <div class="sheet-body">
     <h2 class="sheet-title">Mais</h2>
     <div class="more-grid">
+      <button data-more="sessao" class="more-destaque"><span class="ico" data-ico="player-play" style="--c:#3fbf73"></span>Modo sessão</button>
       <button data-more="stats"><span class="ico" data-ico="chart-bar" style="--c:#3fd6c9"></span>Progresso 100%</button>
       <button data-more="facts"><span class="ico" data-ico="news" style="--c:#ffc24b"></span>Blog</button>
       <button data-more="style"><span class="ico" id="moreStyleIcon" data-ico="stack-2" style="--c:#b18cff"></span><b id="moreStyleLbl">Tipo de mapa</b></button>
@@ -195,6 +197,65 @@
   <button data-tab="ia"><span class="ico" data-ico="sparkles" style="--c:#3fd6c9"></span>IA</button>
   <button data-tab="mais"><span class="ico" data-ico="dots" style="--c:#b18cff"></span>Mais</button>
 </nav>
+
+<!-- modo sessão (sessao.js) -->
+<section class="sessao" id="sessao" aria-label="Sessão de coleta" hidden>
+  <div class="ses-topo">
+    <div class="ses-tit"><b id="sesTitulo"></b><span id="sesProg"></span></div>
+    <button type="button" id="sesDesfazer" title="Desfazer o último “Achei”" hidden>↶ Desfazer</button>
+    <button type="button" id="sesEditar" title="Nova sessão">⚙</button>
+    <button type="button" id="sesEncerrar" title="Encerrar a sessão">✕</button>
+  </div>
+  <div class="ses-progresso"><i id="sesBarra"></i></div>
+  <div class="ses-corpo">
+    <div id="sesAtual"></div>
+    <div id="sesProximos"></div>
+  </div>
+</section>
+
+<dialog id="sesConfig" class="ses-config">
+  <form>
+    <h2>▶ Nova sessão</h2>
+    <p class="dlg-text">Escolha onde você está e o que quer fazer agora. O site monta uma lista curta, na ordem do caminho, e deixa a tela ligada.</p>
+    <label>Estou em<select id="sesRegiao"></select></label>
+    <div class="ses-cats" id="sesCats"></div>
+    <label>Tamanho da sessão
+      <select id="sesTamanho"><option value="10">10 itens</option><option value="20" selected>20 itens</option><option value="40">40 itens</option><option value="0">Tudo o que falta</option></select>
+    </label>
+    <p class="ses-resumo" id="sesResumo"></p>
+    <div class="row-btns">
+      <button type="button" id="sesCancelar">Cancelar</button>
+      <button type="submit" class="accent" id="sesComecar">Começar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- reportar erro num local (reportar.js) -->
+<dialog id="repDialog" class="rep-dialog">
+  <form>
+    <h2>⚑ Reportar erro</h2>
+    <p class="dlg-text" id="repItem"></p>
+    <fieldset class="rep-motivos" id="repMotivos">
+      <label><input type="radio" name="motivo" value="lugar" required> Está no lugar errado</label>
+      <label><input type="radio" name="motivo" value="nao-existe"> Não existe / não está lá</label>
+      <label><input type="radio" name="motivo" value="categoria"> Está na categoria errada</label>
+      <label><input type="radio" name="motivo" value="texto"> Nome ou descrição errados</label>
+      <label><input type="radio" name="motivo" value="outro"> Outro</label>
+    </fieldset>
+    <div class="rep-lugar" id="repLugar" hidden>
+      <button type="button" id="repMarcar">📍 Marcar o lugar certo no mapa</button>
+      <span id="repLugarInfo"></span>
+    </div>
+    <label>Detalhes (opcional)<textarea id="repTexto" rows="3" maxlength="500" placeholder="Ex.: fica no telhado do prédio ao lado; precisa do capítulo 4…"></textarea></label>
+    <label class="rep-mel" aria-hidden="true">Não preencha<input id="repMel" tabindex="-1" autocomplete="off"></label>
+    <p class="rep-aviso">O reporte vai para a lista de correções do site (pública no GitHub), sem dados pessoais. Se estiver sem internet, ele é enviado depois.</p>
+    <div class="row-btns">
+      <button type="button" id="repCancelar">Cancelar</button>
+      <button type="submit" class="accent" id="repEnviar">Enviar</button>
+    </div>
+  </form>
+</dialog>
+<div class="rep-marcando" id="repMarcando" hidden>Toque no mapa onde o item fica de verdade <button type="button" id="repMarcandoSair">Cancelar</button></div>
 
 <dialog id="addDialog">
   <form method="dialog" id="addForm">
@@ -238,6 +299,8 @@
 <script src="dados/blog.js"></script>
 <script src="dados/blog-auto.js"></script>
 <script src="app.js"></script>
+<script src="sessao.js"></script>
+<script src="reportar.js"></script>
 <script src="auto-atualizar.js" defer></script>
 </body>
 </html>

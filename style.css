@@ -572,3 +572,97 @@ body.mobile-ui .ctl-home svg{width:24px;height:24px}
 .camadas-info{margin:10px 2px 0;color:var(--muted);font-size:12.5px;line-height:1.45}
 .camadas-info b{color:var(--text)}
 body.mobile-ui .camadas{top:auto;right:10px;left:10px;width:auto;bottom:calc(var(--tab-h) + var(--safe-b) + 10px)}
+
+/* ---------- modo sessão ("segunda tela", sessao.js) ---------- */
+.sessao{position:fixed;z-index:1250;right:12px;top:calc(var(--top) + 12px);width:380px;max-height:calc(100dvh - var(--top) - 24px);display:flex;flex-direction:column;background:rgba(18,20,26,.97);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.55);overflow:hidden;contain:layout paint}
+.sessao[hidden]{display:none}
+.ses-topo{display:flex;align-items:center;gap:6px;padding:10px 10px 8px 14px}
+.ses-topo button{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-width:40px;height:40px;padding:0 10px;font-size:15px}
+.ses-tit{flex:1;min-width:0;display:flex;flex-direction:column}
+.ses-tit b{font:600 17px Oswald,sans-serif;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ses-tit span{color:var(--muted);font-size:13px}
+.ses-progresso{height:4px;background:#23262f}
+.ses-progresso i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.ses-corpo{overflow:auto;padding:12px 14px 14px;overscroll-behavior:contain}
+.ses-item{display:flex;gap:12px;align-items:flex-start}
+.ses-num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent2);color:#111;font:700 17px Inter}
+.ses-info{flex:1;min-width:0}
+.ses-cat{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.ses-cat .ico{width:20px;height:20px}
+.ses-nome{font:600 20px/1.25 Inter,sans-serif;margin:3px 0 2px;word-break:break-word}
+.ses-dist{color:var(--accent2);font-size:13px;font-weight:600}
+.ses-foto{flex:none;width:72px;height:72px;border-radius:10px;overflow:hidden;padding:0;border:1px solid var(--line);background:#000}
+.ses-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.ses-desc,.ses-req{margin:10px 0 0;font-size:15px;line-height:1.45;color:#d6dae3}
+.ses-req{color:#ffd166}
+.ses-botoes{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:14px}
+.ses-grande{min-height:58px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);font:600 18px Inter,sans-serif;touch-action:manipulation}
+.ses-grande:active{transform:scale(.97)}
+.ses-achei{background:var(--ok,#3fbf73);border-color:transparent;color:#06140b;font-size:21px}
+.ses-prox-tit{margin:16px 0 6px;color:var(--muted);font:600 12px Oswald,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+.ses-linha{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:6px 6px 6px 8px;background:none;border:0;border-top:1px solid #23262f;text-align:left;font-size:15px}
+.ses-linha .ico{width:22px;height:22px;flex:none}
+.ses-n{flex:none;width:24px;color:var(--muted);font-weight:700;text-align:right}
+.ses-l-nome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ses-l-nome small{color:var(--muted)}
+.ses-linha.ok .ses-l-nome{text-decoration:line-through;color:var(--muted)}
+.ses-check{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:2px solid #3a3f4b;font-weight:700;color:#06140b}
+.ses-linha.ok .ses-check{background:#3fbf73;border-color:#3fbf73}
+.ses-mais{display:block;width:100%;margin-top:8px;padding:12px;border-radius:12px;background:none;border:1px dashed var(--line);color:var(--muted)}
+.ses-fim{display:flex;flex-direction:column;gap:10px;text-align:center;padding:10px 0}
+.ses-fim b{font:600 22px Oswald,sans-serif}
+.ses-fim span{color:var(--muted)}
+.route-num.ses-atual span{width:30px;height:30px;font-size:14px;background:#3fbf73;transform:translate(-3px,-3px);box-shadow:0 0 0 4px rgba(63,191,115,.35),0 1px 4px rgba(0,0,0,.6)}
+body.sessao-on #routePanel,body.sessao-on #nearPanel{display:none}
+/* configurar a sessão */
+.ses-config{width:min(520px,94vw);max-height:90dvh}
+.ses-config form{display:flex;flex-direction:column}
+.ses-cats{max-height:42dvh;overflow:auto;margin:2px 0 12px;padding-right:2px}
+.ses-grupo{margin-bottom:10px}
+.ses-grupo-nome{display:flex;align-items:center;justify-content:space-between;margin:6px 0;color:var(--muted);font:600 12px Oswald,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+.ses-grupo-nome button{background:none;border:0;color:var(--accent2);font:600 12px Inter;text-transform:none}
+.ses-chip{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:7px 10px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);font-size:13px}
+.ses-chip .ico{width:18px;height:18px}
+.ses-chip b{color:var(--muted);font-weight:600}
+.ses-chip.on{border-color:var(--accent);background:rgba(232,84,47,.18)}
+.ses-chip.on b{color:var(--text)}
+.ses-resumo{margin:0 0 12px;color:var(--text);font-size:13px}
+.ses-vazio{color:var(--muted)}
+/* celular em pé: painel embaixo, acima da barra de abas */
+body.mobile-ui .sessao{left:0;right:0;top:auto;width:auto;bottom:calc(var(--tab-h) + var(--safe-b));max-height:54dvh;border-radius:18px 18px 0 0;border-bottom:0}
+body.mobile-ui.sessao-on .ctl-home,body.mobile-ui.sessao-on .chat-fab{display:none}
+/* celular deitado (ou tela baixa): painel do lado direito */
+@media (max-height:520px) and (orientation:landscape){
+  body.mobile-ui .sessao{left:auto;right:0;top:52px;width:min(46vw,420px);max-height:none;border-radius:16px 0 0 0}
+  /* celular deitado com o layout de computador (tela larga e baixa): sem a barra lateral, painel compacto */
+  body.sessao-on:not(.mobile-ui) .sidebar{display:none}
+  body:not(.mobile-ui) .sessao{top:calc(var(--top) + 6px);right:6px;width:min(44vw,380px);max-height:calc(100dvh - var(--top) - 12px)}
+  .ses-topo{padding:6px 8px 6px 12px}
+  .ses-corpo{padding:8px 12px 10px}
+  .ses-nome{font-size:17px}
+  .ses-desc,.ses-req{font-size:14px;margin-top:6px}
+  .ses-botoes{margin-top:8px}
+  .ses-grande{min-height:48px;font-size:16px}
+  .ses-achei{font-size:18px}
+  .ses-foto{width:56px;height:56px}
+}
+.more-grid .more-destaque{border-color:rgba(63,191,115,.5)}
+
+/* ---------- reportar erro (reportar.js) ---------- */
+.pop-report{display:block;width:100%;margin-top:8px;padding:8px;background:none;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:12.5px}
+.pop-report:hover{color:var(--text);border-color:var(--muted)}
+.rep-dialog{width:min(420px,94vw)}
+.rep-motivos{border:0;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:2px}
+.rep-motivos label{display:flex;align-items:center;gap:8px;margin:0;padding:8px 4px;font-size:14px;color:var(--text)}
+.rep-motivos input{display:inline;width:auto;margin:0}
+.rep-lugar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.rep-lugar button{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}
+.rep-lugar span{color:var(--muted);font-size:12px}
+.rep-mel{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rep-aviso{color:var(--muted);font-size:11.5px;margin:0 0 12px}
+.rep-marcando{position:fixed;z-index:1600;left:50%;top:calc(var(--top) + 14px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--accent);color:#fff;font-weight:600;padding:10px 12px 10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 24px)}
+.rep-marcando[hidden]{display:none}
+.rep-marcando button{background:rgba(0,0,0,.25);border:0;border-radius:8px;padding:6px 10px;color:#fff}
+body.rep-marcando-on #map{cursor:crosshair}
+body.rep-marcando-on .sessao,body.rep-marcando-on #detailSheet{display:none}
+body.mobile-ui .rep-marcando{top:62px}
