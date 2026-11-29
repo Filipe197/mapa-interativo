@@ -2,7 +2,7 @@
    - Arquivos do site e dados: "rede primeiro" (pega a versão nova quando há internet; usa a cópia sem internet).
    - Blocos do mapa e capturas de tela: "cache primeiro" (guarda o que você já viu).
    VERSAO muda sozinha a cada commit (gancho ferramentas/pre-commit), junto com versao.json. */
-const VERSAO = 'v-20261129-013956';
+const VERSAO = 'v-20261129-090010';
 const APP = `app-${VERSAO}`;
 const BLOCOS = `blocos-${VERSAO}`;
 const IMAGENS = `imagens-${VERSAO}`;
