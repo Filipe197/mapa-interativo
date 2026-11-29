@@ -8,6 +8,9 @@ window.GAMES.gta6 = {
   id: 'gta6', name: 'GTA 6', short: 'GTA VI',
   tiles: { url: 'mapas/gta6-tiles/{z}/{z},{y},{x}.webp', minNativeZoom: 0, maxNativeZoom: 5, coordZoom: 0 },
   width: 1024, height: 1024, maxZoom: 7,
+  // escala: a grade é a do gtadb.org (mapa de 32768 m em 1024 unidades), então 1 unidade = 32 m (usado no "Perto daqui")
+  metrosPorUnidade: 32,
+  defaultStyle: 'oficial', // mapa ao abrir, enquanto a pessoa não escolher outro no seletor
   accent: '#e8542f', accent2: '#ff4fa3', sea: '#015b8e',
   credit: 'Dados e mapa: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), filtrado · Mapa oficial: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTA VI Map Tiles</a> (CC BY 4.0) · © Rockstar Games',
   notice: 'Mostrando todos os locais. Os 4367 <b>não confirmados</b> (sem captura de tela nem fonte) têm contorno tracejado; desligue “Incluir sem prova” para ver só os comprovados.',

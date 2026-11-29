@@ -191,7 +191,7 @@
     if (map.getZoom() > maxZ) map.setView(map.getCenter(), maxZ, { animate: false });
     map.setMinZoom(-6);
     map.setMaxZoom(maxZ);
-    applyStyle(store.get(key('estilo'), 'padrao'), bounds);
+    applyStyle(estiloSalvo(), bounds);
     updateMinZoom();
     vistaInicial(false);
     const pad = Math.max(w, h) * 0.25;
@@ -338,6 +338,12 @@
   }
 
   // ---------- estilo do mapa (tipos de mapa, como no Google Maps) ----------
+  // Estilo ao abrir o jogo: o que a pessoa escolheu no seletor; se nunca escolheu, o padrão do jogo
+  // (game.defaultStyle; no GTA 6, o Oficial).
+  function estiloSalvo() {
+    const salvo = store.get(key('estilo'), 'padrao');
+    return store.get(key('estiloEscolhido'), false) ? salvo : (game.defaultStyle || salvo);
+  }
   function currentStyles() {
     return game.styles || [{ id: 'padrao', name: 'Padrão' }];
   }
@@ -382,6 +388,7 @@
     const styles = currentStyles();
     const i = styles.findIndex((s) => s.id === store.get(key('estilo'), 'padrao'));
     const next = styles[(i + 1) % styles.length];
+    store.set(key('estiloEscolhido'), true);
     applyStyle(next.id);
     toast(`Mapa: ${next.name}`);
   }
@@ -406,6 +413,7 @@
   $('camadas').addEventListener('click', (e) => {
     const b = e.target.closest('.camada');
     if (!b) return;
+    store.set(key('estiloEscolhido'), true);
     applyStyle(b.dataset.estilo);
     toast(`Mapa: ${(currentStyles().find((s) => s.id === b.dataset.estilo) || {}).name || ''}`);
   });
@@ -936,13 +944,28 @@
       list.push({ m, d: Math.hypot(dx, dy), dir: DIRS[Math.round(((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360 / 45) % 8] });
     });
     list.sort((a, b) => a.d - b.d);
-    const top = list.slice(0, 12);
+    // Jogos com escala conhecida (GTA 6: 1 unidade = 32 m) mostram a distância de verdade e só o que está num
+    // raio de 2 km; se nada estiver no raio, mostram os 3 mais próximos. Nos outros, os 12 mais próximos.
+    const mpu = game.metrosPorUnidade;
+    const RAIO_M = 2000;
+    let top, foraDoRaio = false, noRaioTotal = 0;
+    if (mpu) {
+      const noRaio = list.filter((x) => x.d * mpu <= RAIO_M);
+      noRaioTotal = noRaio.length;
+      top = noRaio.slice(0, 30); // a lista mostra até 30, os mais perto
+      if (!top.length) { top = list.slice(0, 3); foraDoRaio = true; }
+    } else top = list.slice(0, 12);
+    const distTxt = (d) => { const m = d * mpu; return m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`; };
+    $('nearTitulo').textContent = !mpu ? 'Mais próximos não encontrados'
+      : foraDoRaio ? 'Nada num raio de 2 km · os mais próximos'
+        : noRaioTotal > top.length ? `Num raio de 2 km · ${noRaioTotal} itens (os ${top.length} mais perto)`
+          : `Num raio de 2 km · ${top.length} ${top.length === 1 ? 'item' : 'itens'}`;
     top.forEach(({ m }) => L.polyline([latlng, m.getLatLng()], { color: game.accent, weight: 1.5, opacity: 0.6, dashArray: '4 4', interactive: false }).addTo(nearLayer));
     const maxD = top.length ? top[top.length - 1].d : 1;
     $('nearList').innerHTML = top.map(({ m, d, dir }) => `
       <li><button data-near="${esc(m._item.id)}"><span class="ico" style="${icoBg(m._cat)}">${catIco(m._cat)}</span>
         <span class="near-name">${esc(m._item.name)}<small>${esc(m._cat.name)}</small></span>
-        <span class="near-dist" title="Distância relativa">${dir}<i class="bar" style="width:${Math.max(6, Math.round((d / maxD) * 56))}px"></i></span></button></li>`).join('')
+        <span class="near-dist" title="${mpu ? 'Distância em linha reta' : 'Distância relativa'}">${dir}${mpu ? `<small>${distTxt(d)}</small>` : `<i class="bar" style="width:${Math.max(6, Math.round((d / maxD) * 56))}px"></i>`}</span></button></li>`).join('')
       || '<li class="empty">Nada visível e não encontrado por perto. Confira os filtros.</li>';
     $('nearPanel').hidden = false;
   }
