@@ -495,7 +495,7 @@
         vehicle: 'car', meditation: 'yoga', hoop: 'ball-basketball', stunt: 'motorbike', race: 'flag-3', drone: 'drone',
         range: 'target', arcade: 'device-gamepad-2', bridge: 'building-bridge-2', knife: 'blade', basejump: 'parachute',
         fishing: 'fish-hook', hunting: 'bow', event: 'alert-triangle', gang: 'skull', bank: 'building-bank', smash: 'diamond',
-        store: 'building-store', fence: 'tools', safe: 'lock-dollar', towatm: 'credit-card', payday: 'cash', weapon: 'bomb',
+        store: 'building-store', fence: 'tools', safe: 'lock-dollar', towatm: 'credit-card', atm: 'cash', payday: 'cash', weapon: 'bomb',
         safehouse: 'home', shop: 'shopping-bag', food: 'glass-cocktail', transport: 'bus', civic: 'shield',
         leisure: 'building-carousel', building: 'building-skyscraper', other: 'map-pin',
         lootbox: 'box', scoop: 'container', watch: 'clock-hour-4', wyman: 'engine', easteregg: 'egg', carmeet: 'car-garage',

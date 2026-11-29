@@ -32,10 +32,37 @@ const DIVIDIR_OUTROS = [
   ['helipad', 'helipad', 'Places', 'Helipontos', '🚁', '#4cc9f0'],
 ];
 const REGRA_OUTROS = new Map(DIVIDIR_OUTROS.map((r) => [r[0], r]));
-const kindDe = (l) => (l.kind === 'other' && REGRA_OUTROS.has(String(l.type || '').toLowerCase()) ? REGRA_OUTROS.get(String(l.type).toLowerCase())[1] : l.kind);
+// Categorias novas que não vêm de "other"
+const CATEGORIAS_NOVAS = [
+  ['atm', 'Places', 'Caixas eletrônicos', '🏧', '#3fbf73'],
+];
+// A fonte também cadastra o mesmo tipo de coisa em categorias diferentes (ex.: 158 caixas eletrônicos em
+// "shop" e 3 em "bank"; 56 flamingos de cocaína em "package" e 33 em "flamingo"). Aqui cada um vai para a
+// categoria do seu tipo, em qualquer categoria de origem. Ids não mudam: o progresso marcado continua valendo.
+// { tipo: tipo na fonte (minúsculas) | de + nome: categoria de origem e nome (regex), para: categoria, tipoNovo }
+const MOVER = [
+  { tipo: 'atm', para: 'atm' },
+  { tipo: 'easter egg', para: 'easteregg' },
+  { tipo: 'yellow loot box', para: 'lootbox' },
+  { tipo: 'vehicle request', para: 'vehicle' },
+  { de: 'package', nome: /cocaine flamingo/i, para: 'flamingo', tipoNovo: 'Cocaine Flamingo' },
+  { de: 'package', nome: /^easter egg/i, para: 'easteregg', tipoNovo: 'Easter Egg' },
+  { de: 'package', nome: /^scoop/i, para: 'scoop', tipoNovo: 'Scoop Container' },
+  { de: 'card', nome: /^right wing\b/i, para: 'card', tipoNovo: 'Right Wing card' }, // cadastrada como carta genérica
+];
+const regraDe = (l) => MOVER.find((r) => (r.tipo ? String(l.type || '').toLowerCase() === r.tipo : l.kind === r.de && r.nome.test(l.name)));
+const kindDe = (l) => {
+  const r = regraDe(l);
+  if (r) return r.para;
+  const t = String(l.type || '').toLowerCase();
+  return l.kind === 'other' && REGRA_OUTROS.has(t) ? REGRA_OUTROS.get(t)[1] : l.kind;
+};
+const tipoDe = (l) => regraDe(l)?.tipoNovo || l.type;
 const kinds = [...kindsFonte];
 DIVIDIR_OUTROS.filter((r) => r.length > 2 && !kinds.some((k) => k.key === r[1]))
   .forEach(([, key, group, name, icon, colour]) => kinds.push({ key, group, name, icon, colour }));
+CATEGORIAS_NOVAS.filter(([key]) => !kinds.some((k) => k.key === key))
+  .forEach(([key, group, name, icon, colour]) => kinds.push({ key, group, name, icon, colour }));
 const districts = load('districts.json');
 // traduções para o português (geradas à parte; nomes próprios do jogo continuam em inglês)
 const optional = (f) => (fs.existsSync(path.join(src, f)) ? load(f) : {});
@@ -113,7 +140,8 @@ const groups = GROUPS.map(([key, id, name, icon]) => ({
       .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
       .map((l) => {
         const extra = { id: l.id };
-        if (l.type) extra.type = TIPOS[l.type] || l.type;
+        const tipo = tipoDe(l);
+        if (tipo) extra.type = TIPOS[tipo] || tipo;
         if (l.area) extra.area = l.area;
         if (l.screenshot) extra.img = BASE + l.screenshot;
         if (l.source_urls && l.source_urls.length) extra.links = l.source_urls;

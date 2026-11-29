@@ -92,6 +92,12 @@ node ferramentas/gerar-rdr2.js
 
 Os arquivos `dados/gta6.js` e `dados/rdr2.js` são gerados: edite os geradores, não esses arquivos.
 
+**Organização das categorias do GTA 6:** a fonte às vezes cadastra o mesmo tipo de coisa em categorias diferentes
+(ex.: caixas eletrônicos em "shop" e em "bank"; flamingos de cocaína em "package"). O `gerar-gta6.js` corrige isso
+com a lista `MOVER` (por tipo ou por nome), e `DIVIDIR_OUTROS` separa a categoria "other". Depois de atualizar os
+dados, confira se algum tipo apareceu em mais de uma categoria e acrescente a regra. Os ids não mudam, então o
+progresso marcado continua valendo.
+
 ## Estrutura
 - `index.html`: página inicial do portal. Links antigos com `#` (ex.: `/#gta6`) são levados para o mapa.
 - `mapa.html`, `style.css`, `app.js`: o mapa interativo (e o blog, em `mapa.html#blog`).
