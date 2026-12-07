@@ -1,6 +1,53 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261207",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-07",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 425 locais novos",
+  "resumo": "A atualização de 07/12/2026 trouxe 425 locais novos ao mapa.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "❗ Eventos aleatórios: 88 locais novos (ex.: '90s Elegy Street Racer, Ambulance at Taco Bomb, Caixa eletrônico Thieves (tow truck))",
+     "📦 Caixas amarelas de saque: 84 locais novos (ex.: Caixa amarela de saque, Caixa amarela de saque, Caixa amarela de saque (alley rooftop))",
+     "🚗 Veículos especiais: 80 locais novos (ex.: Airgator Airboat 09, Albany Emperor '85, Albany Manana '77)",
+     "🥚 Easter eggs e segredos: 38 locais novos (ex.: \"I Knew You Would Do This\" Note, #NoFlushers Sticker (locked men's room), Aliens Took My Dad)",
+     "📦 Pacotes escondidos: 35 locais novos (ex.: Acid and Purple Drank (Aqua Stadium), Cash ($650, gas mart 2nd floor), Cash (fireplace))",
+     "🧨 Armas para pegar: 29 locais novos (ex.: Baseball Bat, Baseball Bat, Baseball Bat)",
+     "🏹 Caça: 18 locais novos (ex.: Albino Alligator (Leaf Links), Albino American Alligator, Albino American Alligator)",
+     "📍 Outros: 9 locais novos (ex.: Alpha Sports - Ocean Beach, Arthur Morgan's Hat, Dino Golf Cap)"
+    ]
+   },
+   {
+    "p": "E mais 14 outras categorias com novidades."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "event"
+    },
+    "rotulo": "Ver Eventos aleatórios no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261206",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
