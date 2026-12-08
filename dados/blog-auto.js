@@ -1,6 +1,56 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261208",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-08",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 336 locais novos",
+  "resumo": "A atualização de 08/12/2026 trouxe 336 locais novos ao mapa e tirou 10 que saíram da fonte.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "📦 Caixas amarelas de saque: 72 locais novos (ex.: Lockbox (eviction notice apartment), Mailbox (camp), Caixa amarela de saque (Ambrosia Fire Station))",
+     "❗ Eventos aleatórios: 70 locais novos (ex.: \"Hitman\" Herbert (3rd encounter), A Ride for Bifarrada, Backroom Dealings)",
+     "🚗 Veículos especiais: 57 locais novos (ex.: Albany DeVanity '59, Ascot Paragon, Avalanche Supervolito)",
+     "📍 Outros: 28 locais novos (ex.: Arthur Morgan's Hat (yard sale), Big Bucks Cap, Changing Bag (swimwear))",
+     "📦 Pacotes escondidos: 26 locais novos (ex.: Clutch Bags (yoga studio garage), Cocaine (balcony table), Cocaine (grounded red boat))",
+     "🥚 Easter eggs e segredos: 24 locais novos (ex.: BMX Stunt Video, Camp with Dead Bodies, Cat House)",
+     "🔒 Contêineres SCOOP: 12 locais novos (ex.: SCOOP Box (sticky bombs), SCOOP Box (sticky bombs), Contêiner SCOOP)",
+     "🧨 Armas para pegar: 12 locais novos (ex.: Baseball Bat, Gorse 425, Hammer)"
+    ]
+   },
+   {
+    "p": "E mais 11 outras categorias com novidades."
+   },
+   {
+    "p": "10 locais saíram da fonte (por exemplo, registros duplicados ou corrigidos) e também saíram do mapa."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "lootbox"
+    },
+    "rotulo": "Ver Caixas amarelas de saque no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261207",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
