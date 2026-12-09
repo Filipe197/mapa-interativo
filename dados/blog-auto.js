@@ -1,6 +1,53 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261209",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-09",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 228 locais novos",
+  "resumo": "A atualização de 09/12/2026 trouxe 228 locais novos ao mapa.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "📦 Caixas amarelas de saque: 34 locais novos (ex.: Caixa amarela de saque (36th floor), Caixa amarela de saque (APC hangar), Caixa amarela de saque (backyard))",
+     "❗ Eventos aleatórios: 34 locais novos (ex.: Antlerlocked Bucks, Bud the UFO Believer, Carjacking (woman with a bag))",
+     "🚗 Veículos especiais: 30 locais novos (ex.: Airgator Airboat 09, Blade 500, Bravado Gauntlet Custom '69)",
+     "📦 Pacotes escondidos: 26 locais novos (ex.: Black Loot Box (office desk), Cash (RHIB boat), Cash and Drugs (Lock'N'Store unit))",
+     "🚉 Transporte: 20 locais novos (ex.: Cicada Ave - A, Cicada Ave - B, Cicada Ave - C)",
+     "🥚 Easter eggs e segredos: 18 locais novos (ex.: Arcade Machine Colours, Captive Flamingo, Experimental Drug (max health upgrade))",
+     "📍 Outros: 18 locais novos (ex.: Circles of Hell Shirt, Cone Castle Cap, Gator Plaza Parking Garage)",
+     "🔒 Contêineres SCOOP: 15 locais novos (ex.: Contêiner SCOOP (airport), Contêiner SCOOP (ammunition), Contêiner SCOOP (beer))"
+    ]
+   },
+   {
+    "p": "E mais 11 outras categorias com novidades."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "lootbox"
+    },
+    "rotulo": "Ver Caixas amarelas de saque no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261208",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
