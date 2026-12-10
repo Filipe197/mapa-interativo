@@ -1,6 +1,56 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261210",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-10",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 253 locais novos",
+  "resumo": "A atualização de 10/12/2026 trouxe 253 locais novos ao mapa e tirou 255 que saíram da fonte.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "🚉 Transporte: 90 locais novos (ex.: 7777 Ocean Beach Parking, Ambrosia Medical Center Helipad, Banner Hotel & Spa Parking)",
+     "🪙 Doubloons: 80 locais novos (ex.: Gold Doubloon, Gold Doubloon, Gold Doubloon)",
+     "👕 Clothing pickups: 68 locais novos (ex.: Arthur Morgan's Hat, Arthur Morgan's Hat (yard sale), Aviator Sunglasses)",
+     "🐚 Descobertas subaquáticas: 8 locais novos (ex.: Aquatic Bones, Burg Facility 1, Burg Facility 2)",
+     "🃏 Cartas colecionáveis: 3 locais novos (ex.: Carta Backyard Wrestling: J.D. Wild, Carta Los Santos Corkers: Jesus De Fuente, Carta Los Santos Corkers: Xavier Gomez)",
+     "🚗 Veículos especiais: 1 local novo (ex.: Buckingham Windsor Drop (Randy's request))",
+     "❗ Eventos aleatórios: 1 local novo (ex.: Jump Off the Bridge)",
+     "🧨 Armas para pegar: 1 local novo (ex.: Marabunta Grande KZ-59)"
+    ]
+   },
+   {
+    "p": "E mais 1 outras categorias com novidades."
+   },
+   {
+    "p": "255 locais saíram da fonte (por exemplo, registros duplicados ou corrigidos) e também saíram do mapa."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "transport"
+    },
+    "rotulo": "Ver Transporte no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261209",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",

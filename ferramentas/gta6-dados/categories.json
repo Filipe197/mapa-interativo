@@ -18,6 +18,14 @@
       "pinnable": true
     },
     {
+      "key": "scoop",
+      "name": "SCOOP containers",
+      "colour": "#fb8500",
+      "icon": "🧰",
+      "group": "Collectibles",
+      "pinnable": true
+    },
+    {
       "key": "waink",
       "name": "WAiNK scans",
       "colour": "#7ae582",
@@ -159,6 +167,54 @@
       "colour": "#9a8c98",
       "icon": "🔧",
       "group": "Crime",
+      "pinnable": true
+    },
+    {
+      "key": "kittylab",
+      "name": "Kitty Litter labs",
+      "colour": "#c86bfa",
+      "icon": "🐱",
+      "group": "Crime",
+      "pinnable": true
+    },
+    {
+      "key": "loot",
+      "name": "Yellow loot boxes",
+      "colour": "#ffe066",
+      "icon": "🎁",
+      "group": "Collectibles",
+      "pinnable": true
+    },
+    {
+      "key": "doubloon",
+      "name": "Doubloons",
+      "colour": "#d4a373",
+      "icon": "🪙",
+      "group": "Collectibles",
+      "pinnable": true
+    },
+    {
+      "key": "watch",
+      "name": "Luxury watches",
+      "colour": "#e0e1dd",
+      "icon": "⌚",
+      "group": "Collectibles",
+      "pinnable": true
+    },
+    {
+      "key": "clothing",
+      "name": "Clothing pickups",
+      "colour": "#f28482",
+      "icon": "👕",
+      "group": "Collectibles",
+      "pinnable": true
+    },
+    {
+      "key": "easteregg",
+      "name": "Secrets and easter eggs",
+      "colour": "#b5e48c",
+      "icon": "🥚",
+      "group": "Other",
       "pinnable": true
     },
     {
