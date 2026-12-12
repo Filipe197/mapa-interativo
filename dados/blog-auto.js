@@ -1,6 +1,48 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261212",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-12",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 11 locais novos",
+  "resumo": "A atualização de 12/12/2026 trouxe 11 locais novos ao mapa e tirou 3 que saíram da fonte.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "📦 Pacotes escondidos: 5 locais novos (ex.: Lockbox (by the basketball hoop), Lockbox (office), Mailbox)",
+     "📦 Caixas amarelas de saque: 5 locais novos (ex.: Caixa amarela de saque, Caixa amarela de saque (blue shipping container), Caixa amarela de saque (next to two chairs))",
+     "🧰 SCOOP containers: 1 local novo (ex.: Contêiner SCOOP (military base))"
+    ]
+   },
+   {
+    "p": "3 locais saíram da fonte (por exemplo, registros duplicados ou corrigidos) e também saíram do mapa."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "package"
+    },
+    "rotulo": "Ver Pacotes escondidos no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261210",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
