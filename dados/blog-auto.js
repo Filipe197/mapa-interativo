@@ -1,6 +1,56 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261215",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-15",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 484 locais novos",
+  "resumo": "A atualização de 15/12/2026 trouxe 484 locais novos ao mapa e tirou 4 que saíram da fonte.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "❗ Eventos aleatórios: 128 locais novos (ex.: Advice for $1, Armed Carjacker, Bear Attack)",
+     "🚗 Veículos especiais: 85 locais novos (ex.: Airgator Airboat 09, Albany Cavalcade XL, Albany DeVanity '59)",
+     "📦 Caixas amarelas de saque: 72 locais novos (ex.: Lockbox (bedroom), Caixa amarela de saque, Caixa amarela de saque)",
+     "📦 Pacotes escondidos: 45 locais novos (ex.: 9 Cocaine Bricks (sunken ship container), Anabolics (bathroom), Black Loot Box (Bunch Farms Country Store))",
+     "🥚 Secrets and easter eggs: 38 locais novos (ex.: \"Content\" Filming Room, \"Jerk Off\" Lawn Markings, \"No Bird Noises\" Sign)",
+     "🏹 Caça: 27 locais novos (ex.: Albino American Alligator, Albino American Alligator, Blotched Tabby)",
+     "👕 Clothing pickups: 18 locais novos (ex.: Captain's Hat, Changing Bag (swimwear), Cherry Popper Ice Cream Shirt)",
+     "🧨 Armas para pegar: 17 locais novos (ex.: Brass Knuckles, Crowbar, FF-SR Sniper Rifle)"
+    ]
+   },
+   {
+    "p": "E mais 15 outras categorias com novidades."
+   },
+   {
+    "p": "4 locais saíram da fonte (por exemplo, registros duplicados ou corrigidos) e também saíram do mapa."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "event"
+    },
+    "rotulo": "Ver Eventos aleatórios no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261212",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
