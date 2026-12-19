@@ -1,6 +1,56 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261219",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-19",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 87 locais novos",
+  "resumo": "A atualização de 19/12/2026 trouxe 87 locais novos ao mapa e tirou 24 que saíram da fonte.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "📦 Caixas amarelas de saque: 15 locais novos (ex.: Caixa amarela de saque (beach picnic), Caixa amarela de saque (behind the building, by the generators), Caixa amarela de saque (billboard))",
+     "🦌 Alvos do Bret: 15 locais novos (ex.: Target Deck 1: Adrenal Glands and Venison, Target Deck 2: Hog Endocrine Glands, Target Deck 3: Cane Toad Venom Glands)",
+     "🏹 Caça: 13 locais novos (ex.: Albino American Alligator, Albino American Alligator, Blue Axanthic Iguana)",
+     "🪙 Doubloons: 11 locais novos (ex.: Gold Doubloon, Gold Doubloon, Gold Doubloon)",
+     "🚗 Veículos especiais: 11 locais novos (ex.: Albany Buccaneer '65, Buckingham Windsor Drop, Declasse Mamba GT '64)",
+     "🧰 SCOOP containers: 7 locais novos (ex.: Contêiner SCOOP (warehouse entrance), Caixote SCOOP, Caixote SCOOP)",
+     "🦩 Flamingos de cocaína: 4 locais novos (ex.: Flamingo de cocaína (half-submerged container), Flamingo de cocaína (next to the dead body), Flamingo de cocaína (outside the shipwreck))",
+     "❗ Eventos aleatórios: 4 locais novos (ex.: Bridge Jump, Give Ole' Beefslap a Ride, Snake in the Trunk)"
+    ]
+   },
+   {
+    "p": "E mais 7 outras categorias com novidades."
+   },
+   {
+    "p": "24 locais saíram da fonte (por exemplo, registros duplicados ou corrigidos) e também saíram do mapa."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "lootbox"
+    },
+    "rotulo": "Ver Caixas amarelas de saque no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261215",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
