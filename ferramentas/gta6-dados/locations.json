@@ -105144,8 +105144,16 @@
         "description": "Target deck 1 of 15. Targets: Whitetail Buck, Whitetail Doe. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [405, 313, 12],
-            [427, 330, 12]
+            [
+                405,
+                313,
+                12
+            ],
+            [
+                427,
+                330,
+                12
+            ]
         ]
     },
     {
@@ -105158,9 +105166,21 @@
         "description": "Target deck 2 of 15. Targets: Leonida Wild White Tom, Spotted Skunk (at night), Wild Boar. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [402, 276, 12],
-            [386, 255, 12],
-            [405, 313, 12]
+            [
+                402,
+                276,
+                12
+            ],
+            [
+                386,
+                255,
+                12
+            ],
+            [
+                405,
+                313,
+                12
+            ]
         ]
     },
     {
@@ -105173,9 +105193,21 @@
         "description": "Target deck 3 of 15. Targets: Cane Toad, Nutria, Nile Monitor. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [393, 461, 12],
-            [373, 459, 12],
-            [409, 670, 12]
+            [
+                393,
+                461,
+                12
+            ],
+            [
+                373,
+                459,
+                12
+            ],
+            [
+                409,
+                670,
+                12
+            ]
         ]
     },
     {
@@ -105188,8 +105220,16 @@
         "description": "Target deck 4 of 15. Targets: Golden Fox, Rattlesnake, Armadillo. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [402, 413, 12],
-            [371, 397, 12]
+            [
+                402,
+                413,
+                12
+            ],
+            [
+                371,
+                397,
+                12
+            ]
         ]
     },
     {
@@ -105202,9 +105242,21 @@
         "description": "Target deck 5 of 15. Targets: Black Coyote, Black Fox, Leonida Black Panther. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [356, 567, 12],
-            [395, 345, 12],
-            [397, 625, 12]
+            [
+                356,
+                567,
+                12
+            ],
+            [
+                395,
+                345,
+                12
+            ],
+            [
+                397,
+                625,
+                12
+            ]
         ]
     },
     {
@@ -105217,8 +105269,16 @@
         "description": "Target deck 6 of 15. Targets: American Crocodile, Marsh Rabbit, Cottonmouth. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [409, 670, 12],
-            [372, 745, 12]
+            [
+                409,
+                670,
+                12
+            ],
+            [
+                372,
+                745,
+                12
+            ]
         ]
     },
     {
@@ -105231,9 +105291,21 @@
         "description": "Target deck 7 of 15. Targets: Northern Albino Raccoon (at night), Canada Goose, North American White River Otter. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [395, 345, 12],
-            [371, 397, 12],
-            [402, 413, 12]
+            [
+                395,
+                345,
+                12
+            ],
+            [
+                371,
+                397,
+                12
+            ],
+            [
+                402,
+                413,
+                12
+            ]
         ]
     },
     {
@@ -105246,9 +105318,21 @@
         "description": "Target deck 8 of 15. Targets: Gloriana Opossum (at night), Spotted Wild Boar, American Black Bear. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [475, 312, 12],
-            [333, 461, 12],
-            [345, 313, 12]
+            [
+                475,
+                312,
+                12
+            ],
+            [
+                333,
+                461,
+                12
+            ],
+            [
+                345,
+                313,
+                12
+            ]
         ]
     },
     {
@@ -105261,9 +105345,21 @@
         "description": "Target deck 9 of 15. Targets: Leonida Black Bobcat, Blue Axanthic Iguana, Gulf Coast Box Turtle. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [316, 551, 12],
-            [311, 538, 12],
-            [318, 579, 12]
+            [
+                316,
+                551,
+                12
+            ],
+            [
+                311,
+                538,
+                12
+            ],
+            [
+                318,
+                579,
+                12
+            ]
         ]
     },
     {
@@ -105276,9 +105372,21 @@
         "description": "Target deck 10 of 15. Targets: Mosaic Mottled Duck, Albino American Alligator, Round-tailed Muskrat. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [450, 364, 12],
-            [393, 461, 12],
-            [402, 413, 12]
+            [
+                450,
+                364,
+                12
+            ],
+            [
+                393,
+                461,
+                12
+            ],
+            [
+                402,
+                413,
+                12
+            ]
         ]
     },
     {
@@ -105291,9 +105399,21 @@
         "description": "Target deck 11 of 15. Targets: Super Red Iguana, Softshell Turtle, Piebald Whitetail Buck. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [421, 611, 12],
-            [473, 654, 12],
-            [372, 745, 12]
+            [
+                421,
+                611,
+                12
+            ],
+            [
+                473,
+                654,
+                12
+            ],
+            [
+                372,
+                745,
+                12
+            ]
         ]
     },
     {
@@ -105306,9 +105426,521 @@
         "description": "Target deck 12 of 15. Targets: Northern Silver Coyote, Soot-Spotted Cottontail Rabbit, Albino Spectacled Caiman. The circles are approximate: Bret marks the exact search areas on the map once he sends the deck.",
         "screenshot": null,
         "areas": [
-            [378, 448, 12],
-            [396, 608, 12],
-            [397, 625, 12]
+            [
+                378,
+                448,
+                12
+            ],
+            [
+                396,
+                608,
+                12
+            ],
+            [
+                397,
+                625,
+                12
+            ]
         ]
+    },
+    {
+        "id": "parachuting-040",
+        "kind": "basejump",
+        "x": 509.15625,
+        "y": 539.15625,
+        "name": "Parachute (top of the crane)",
+        "type": "Parachuting",
+        "description": "At the top of the construction crane.",
+        "screenshot": "screenshots/gta6-parachuting-040.webp"
+    },
+    {
+        "id": "vehicle-spawn-526",
+        "kind": "vehicle",
+        "x": 520.5,
+        "y": 365.875,
+        "name": "Vapid Dominator '65",
+        "type": "Standout vehicle",
+        "description": "Parked in the driveway of the house.",
+        "screenshot": "screenshots/gta6-vehicle-spawn-526.webp"
+    },
+    {
+        "id": "random-event-1037",
+        "kind": "event",
+        "x": 498.8125,
+        "y": 520.40625,
+        "name": "Robbed at the ATM",
+        "type": "Random event",
+        "description": "A nervous kid asks you about the ATM, then pulls a gun and demands all your cash. Calmly refuse and he puts the gun away and walks off.",
+        "screenshot": "screenshots/gta6-random-event-1037.webp"
+    },
+    {
+        "id": "vehicle-spawn-525",
+        "kind": "vehicle",
+        "x": 531.125,
+        "y": 474.15625,
+        "name": "Pegassi Vitello",
+        "type": "Standout vehicle",
+        "description": "Parked in front of the garage. On Randy's wish list.",
+        "screenshot": "screenshots/gta6-vehicle-spawn-525.webp"
+    },
+    {
+        "id": "yellow-loot-box-1002",
+        "kind": "loot",
+        "x": 513.15625,
+        "y": 495.125,
+        "name": "Yellow Loot Box (under the bridge, by the trailer)",
+        "type": "Yellow Loot Box",
+        "description": "Under the bridge where the workers are, next to the site trailer. Random contents.",
+        "screenshot": "screenshots/gta6-yellow-loot-box-1002.webp"
+    },
+    {
+        "id": "random-event-1038",
+        "kind": "event",
+        "x": 440.5,
+        "y": 498.46875,
+        "name": "Failed Carjacking",
+        "type": "Random event",
+        "description": "Around 3 AM in the parking lot, a man tries to steal a car by the lamppost, but the driver fights back and takes him down. Check the green car's trunk for loot.",
+        "screenshot": "screenshots/gta6-random-event-1038.webp"
+    },
+    {
+        "id": "random-event-1036",
+        "kind": "event",
+        "x": 361.115625,
+        "y": 617.875,
+        "name": "Gasoline Bath",
+        "type": "Random event",
+        "description": "A man fills the bed of his pickup with gasoline at the gas station and accuses you of being a robot. Mock him and he pours gasoline on you.",
+        "screenshot": "screenshots/gta6-random-event-1036.webp"
+    },
+    {
+        "id": "standout-vehicle-323",
+        "kind": "vehicle",
+        "x": 477.09375,
+        "y": 474.21875,
+        "name": "Nagasaki KD's SFB 1000",
+        "type": "Standout vehicle",
+        "description": "Set: Race Bikes; Unique Nagasaki SFB 1000 used to rescue Dre'Quan and KD from Cash City. Comes with custom mods and an iridescent finish.; Unlocked: Dre'Quan's Gift, a few in-game days after Photo/Shoot (Chapter 4)",
+        "screenshot": null
+    },
+    {
+        "id": "vehicle-spawn-524",
+        "kind": "vehicle",
+        "x": 438.6875,
+        "y": 685.34375,
+        "name": "Vapid Ganado '70",
+        "type": "Standout vehicle",
+        "description": "Jason's own car, parked outside his house in the Leonida Keys.",
+        "screenshot": "screenshots/gta6-vehicle-spawn-524.webp"
+    },
+    {
+        "id": "vehicle-spawn-527",
+        "kind": "vehicle",
+        "x": 484.5625,
+        "y": 482.90625,
+        "name": "Sirius Transgressor '67",
+        "type": "Standout vehicle",
+        "description": "Rare spawn: on a trailer towed by a truck, inside the fenced police impound under the I-97 overpass. Another car can spawn instead: save first and reload until the Transgressor is there.",
+        "screenshot": "screenshots/gta6-vehicle-spawn-527.webp"
+    },
+    {
+        "id": "vehicle-spawn-528",
+        "kind": "vehicle",
+        "x": 315.625,
+        "y": 380.5,
+        "name": "Schyster Deviant '72",
+        "type": "Standout vehicle",
+        "description": "Rare spawn: loaded on a trailer hitched to a pickup, near Wasteland Off-Road. Lower the trailer, get in and unhitch it to drive away.",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-169",
+        "kind": "magazine",
+        "x": 511.8125,
+        "y": 541.34375,
+        "name": "Lights, Camera, Affirmative Action",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-170",
+        "kind": "magazine",
+        "x": 484.09375,
+        "y": 502.1875,
+        "name": "Lethal by Design",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-171",
+        "kind": "magazine",
+        "x": 484.25,
+        "y": 516.1875,
+        "name": "Orca: A Whole Different Animal",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-172",
+        "kind": "magazine",
+        "x": 490.84375,
+        "y": 474.4375,
+        "name": "Lights, Camera, Affirmative Action",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-173",
+        "kind": "magazine",
+        "x": 569.5,
+        "y": 453.3125,
+        "name": "Law & Litigation in Leonida",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-174",
+        "kind": "magazine",
+        "x": 564.15625,
+        "y": 453.75,
+        "name": "Help Me, Help You, Help Me",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-175",
+        "kind": "magazine",
+        "x": 471.375,
+        "y": 535.96875,
+        "name": "Children of Wizard Wang",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-176",
+        "kind": "magazine",
+        "x": 468.4375,
+        "y": 424.71875,
+        "name": "Help Me, Help You, Help Me",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "magazine-177",
+        "kind": "magazine",
+        "x": 351.8125,
+        "y": 608.09375,
+        "name": "Help Me, Help You, Help Me",
+        "type": "Magazine",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-183",
+        "kind": "food",
+        "x": 480.21875,
+        "y": 506.9375,
+        "name": "Las Palomas Restaurant",
+        "type": "Street food",
+        "description": "Fast-Food counters are the quickest way to grab a meal on the go.",
+        "screenshot": "screenshots/gta6-street-food-183.webp"
+    },
+    {
+        "id": "street-food-191",
+        "kind": "food",
+        "x": 561.6875,
+        "y": 502.6875,
+        "name": "Chacey's - Ocean Beach",
+        "type": "Street food",
+        "description": "Food stall. It doesn't count as a fast food robbery.",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-192",
+        "kind": "food",
+        "x": 561.84375,
+        "y": 502.9375,
+        "name": "Burger Shot - Ocean Beach",
+        "type": "Street food",
+        "description": "Food stall. It doesn't count as a fast food robbery.",
+        "screenshot": null
+    },
+    {
+        "id": "bar-144",
+        "kind": "food",
+        "x": 574.84375,
+        "y": 475.875,
+        "name": "VYB Bar",
+        "type": "Bar",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "bar-145",
+        "kind": "food",
+        "x": 573.46875,
+        "y": 476.34375,
+        "name": "Doigt d'Or Lobby Bar",
+        "type": "Bar",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "gym-014",
+        "kind": "leisure",
+        "x": 438.34375,
+        "y": 684.4375,
+        "name": "Jason's Home Gym",
+        "type": "Gym",
+        "description": "Outside Jason's house: a weight bench and workout machines you can use.",
+        "screenshot": null
+    },
+    {
+        "id": "gym-015",
+        "kind": "leisure",
+        "x": 511.875,
+        "y": 542.125,
+        "name": "Penthouse Gym (Pegassi Residences)",
+        "type": "Gym",
+        "description": "In the penthouse of Pegassi Residences.",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-167",
+        "kind": "food",
+        "x": 425.5625,
+        "y": 382.9375,
+        "name": "Rib It Up",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-168",
+        "kind": "food",
+        "x": 311.71875,
+        "y": 500.53125,
+        "name": "The Toss Spot - Capri",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-169",
+        "kind": "food",
+        "x": 308.1875,
+        "y": 497.6875,
+        "name": "Better Bread",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-170",
+        "kind": "food",
+        "x": 359.15625,
+        "y": 304.1875,
+        "name": "Boiled Peanuts Stand",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-171",
+        "kind": "food",
+        "x": 337.09375,
+        "y": 556.75,
+        "name": "The Salty Nut Shack",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-172",
+        "kind": "food",
+        "x": 485.15625,
+        "y": 378.9375,
+        "name": "Boiled Peanuts Stand",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-173",
+        "kind": "food",
+        "x": 507.15625,
+        "y": 388.28125,
+        "name": "Big City Coconuts - Waning Sands",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-174",
+        "kind": "food",
+        "x": 509.03125,
+        "y": 388,
+        "name": "Brodies Snack Bar - Waning Sands",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-175",
+        "kind": "food",
+        "x": 508.71875,
+        "y": 385.9375,
+        "name": "Cup & Squeeze",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-176",
+        "kind": "food",
+        "x": 505.53125,
+        "y": 385.9375,
+        "name": "Re:Pear",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-177",
+        "kind": "food",
+        "x": 501.3125,
+        "y": 386.875,
+        "name": "Slushsquatch",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-178",
+        "kind": "food",
+        "x": 471.8125,
+        "y": 312,
+        "name": "Tropical Juice Stand",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-179",
+        "kind": "food",
+        "x": 439.59375,
+        "y": 392.84375,
+        "name": "Mamma B's Homemade Wine",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-180",
+        "kind": "food",
+        "x": 439.375,
+        "y": 393.59375,
+        "name": "The Salty Nut Shack",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-181",
+        "kind": "food",
+        "x": 439.625,
+        "y": 393.3125,
+        "name": "Cody's Famous Fresh Road Grill - Ambrosia",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-182",
+        "kind": "food",
+        "x": 305.9375,
+        "y": 503,
+        "name": "A-Roamer Wild Coffee",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-184",
+        "kind": "food",
+        "x": 505.21875,
+        "y": 513.3125,
+        "name": "Pollo Diablo - Downtown",
+        "type": "Street food",
+        "description": "Food stall. It doesn't count as a fast food robbery.",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-185",
+        "kind": "food",
+        "x": 294.03125,
+        "y": 503.375,
+        "name": "Coffee Bandstand",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-186",
+        "kind": "food",
+        "x": 298.03125,
+        "y": 506.8125,
+        "name": "Miller Designs",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-187",
+        "kind": "food",
+        "x": 502.34375,
+        "y": 503.1875,
+        "name": "Re:Pear",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-188",
+        "kind": "food",
+        "x": 297.75,
+        "y": 502.84375,
+        "name": "Rise and Roast",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-189",
+        "kind": "food",
+        "x": 297.46875,
+        "y": 507.53125,
+        "name": "Pip Slip",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
+    },
+    {
+        "id": "street-food-190",
+        "kind": "food",
+        "x": 362.6875,
+        "y": 373.28125,
+        "name": "Thrillbilly Mud Club Merch Stall",
+        "type": "Street food",
+        "description": "",
+        "screenshot": null
     }
 ]
