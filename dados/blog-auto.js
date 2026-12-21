@@ -1,6 +1,50 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261221",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-21",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 223 locais novos",
+  "resumo": "A atualização de 21/12/2026 trouxe 223 locais novos ao mapa.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "📦 Caixas amarelas de saque: 79 locais novos (ex.: Caixa amarela de saque (2nd floor, by the white chair), Caixa amarela de saque (abandoned gas station), Caixa amarela de saque (advertising sign))",
+     "❗ Eventos aleatórios: 79 locais novos (ex.: Alligator in the Pool, Alvan's Ghost, Caixa eletrônico Theft)",
+     "📦 Pacotes escondidos: 27 locais novos (ex.: Acid, Pills, Purple Drank and Anabolics (warehouse), Antibiotics, Wallet and Anabolics (Pet Pep Veterinary), Cannabis Vape Oil (garage))",
+     "🧰 SCOOP containers: 20 locais novos (ex.: 2x SCOOP Containers, Contêiner SCOOP (cargo barge), Caixote SCOOP)",
+     "🍔 Comida, bares e boates: 7 locais novos (ex.: Ice Cream Cafe, Merry Berry, Queen's Cream)",
+     "🏢 Prédios e pontos de referência: 7 locais novos (ex.: Capri Country Club, Hummingbird Park Baseball Stadium, Lost Haven Cemetery)",
+     "📍 Outros: 3 locais novos (ex.: Manhunt (woman with a couch), Manhunt (woman with a couch), UFO Abduction (abandoned car))",
+     "🥚 Secrets and easter eggs: 1 local novo (ex.: Cool Dog's Camp)"
+    ]
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "lootbox"
+    },
+    "rotulo": "Ver Caixas amarelas de saque no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261220",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
@@ -495,56 +539,6 @@ window.BLOG_AUTO = [
    },
    {
     "p": "E mais 22 outras categorias com novidades."
-   },
-   {
-    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
-   },
-   {
-    "ver": {
-     "cat": "lootbox"
-    },
-    "rotulo": "Ver Caixas amarelas de saque no mapa"
-   }
-  ],
-  "fontes": [
-   {
-    "nome": "Open GTA 6 Map (CC BY 4.0)",
-    "url": "https://github.com/fbritoferreira/gta6"
-   }
-  ]
- },
- {
-  "id": "novidades-gta6-20261129",
-  "jogo": "gta6",
-  "capa": "imagens/blog/gta6-comunidade.jpg",
-  "data": "2026-11-29",
-  "auto": true,
-  "titulo": "Novidades no mapa do GTA VI: 988 locais novos",
-  "resumo": "A atualização de 29/11/2026 trouxe 988 locais novos ao mapa e tirou 935 que saíram da fonte.",
-  "blocos": [
-   {
-    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
-   },
-   {
-    "h": "Onde entraram os locais novos"
-   },
-   {
-    "lista": [
-     "📦 Caixas amarelas de saque: 456 locais novos (ex.: Black Loot Box, Black Loot Box, Cash Box (kitchen))",
-     "🏧 Caixas eletrônicos: 161 locais novos (ex.: Caixa eletrônico, Caixa eletrônico, Caixa eletrônico)",
-     "🔒 Contêineres SCOOP: 117 locais novos (ex.: Contêiner SCOOP, Contêiner SCOOP, Contêiner SCOOP)",
-     "🥚 Easter eggs e segredos: 71 locais novos (ex.: #NoFlushers QR Code, #NoFlushers QR Code Flyer, Abandoned Semi-Submersible)",
-     "🦩 Flamingos de cocaína: 55 locais novos (ex.: Flamingo de cocaína, Flamingo de cocaína, Flamingo de cocaína)",
-     "🚁 Helipontos: 50 locais novos (ex.: Ambrosia Medical Center Helipad, Capri Helipad, Coast Guard Base Helipad)",
-     "⌚ Relógios de luxo: 36 locais novos (ex.: Ashure Chrono, B&G Ark Royal Ashore, B&G Ark Royal Quantum)",
-     "🧪 Laboratórios de Kitty Litter: 20 locais novos (ex.: Kitty Litter Lab: Balsero Trailer, Kitty Litter Lab: Central Crosstown Lockup, Kitty Litter Lab: Central Rockridge Lockup)"
-    ]
-   },
-   {
-    "p": "E mais 4 outras categorias com novidades."
-   },
-   {
-    "p": "935 locais saíram da fonte (por exemplo, registros duplicados ou corrigidos) e também saíram do mapa."
    },
    {
     "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
