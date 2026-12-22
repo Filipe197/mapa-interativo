@@ -1,6 +1,56 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261222",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-22",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 293 locais novos",
+  "resumo": "A atualização de 22/12/2026 trouxe 293 locais novos ao mapa e tirou 3 que saíram da fonte.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "🚗 Veículos especiais: 115 locais novos (ex.: Albany Buccaneer '65, Albany Buccaneer '65, Albany Primo)",
+     "📦 Caixas amarelas de saque: 50 locais novos (ex.: Black Loot Box (garage), Black Loot Box (storage room), Grey Loot Box (behind the locked gate))",
+     "🥚 Secrets and easter eggs: 38 locais novos (ex.: Abandoned Airboat, Aliens Are Closer Than You Think Graffiti, Aliens Are Probing the Hollow Earth Graffiti)",
+     "📦 Pacotes escondidos: 29 locais novos (ex.: Black Lockbox (boat at the end of the pier), Black Lockbox (boat by the dock), Black Lockbox (upstairs bedroom))",
+     "👕 Clothing pickups: 21 locais novos (ex.: Bancroft's Bracelet, Changing Bag (swimwear), Changing Bag (swimwear))",
+     "🧨 Armas para pegar: 15 locais novos (ex.: Arras Bullhead Speargun, Baseball Bat, Baseball Bat)",
+     "🪂 Saltos BASE e paraquedas: 12 locais novos (ex.: Paraquedas (Aichi Condo terrace), Paraquedas (bank roof), Paraquedas (Circolocko tower))",
+     "❗ Eventos aleatórios: 10 locais novos (ex.: Dumpster Lawyer, Elevator Roleplay, Man Walking a Crocodile)"
+    ]
+   },
+   {
+    "p": "E mais 2 outras categorias com novidades."
+   },
+   {
+    "p": "3 locais saíram da fonte (por exemplo, registros duplicados ou corrigidos) e também saíram do mapa."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "vehicle"
+    },
+    "rotulo": "Ver Veículos especiais no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261221",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
@@ -492,53 +542,6 @@ window.BLOG_AUTO = [
    },
    {
     "p": "E mais 11 outras categorias com novidades."
-   },
-   {
-    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
-   },
-   {
-    "ver": {
-     "cat": "lootbox"
-    },
-    "rotulo": "Ver Caixas amarelas de saque no mapa"
-   }
-  ],
-  "fontes": [
-   {
-    "nome": "Open GTA 6 Map (CC BY 4.0)",
-    "url": "https://github.com/fbritoferreira/gta6"
-   }
-  ]
- },
- {
-  "id": "novidades-gta6-20261203",
-  "jogo": "gta6",
-  "capa": "imagens/blog/gta6-comunidade.jpg",
-  "data": "2026-12-03",
-  "auto": true,
-  "titulo": "Novidades no mapa do GTA VI: 1.337 locais novos",
-  "resumo": "A atualização de 03/12/2026 trouxe 1.337 locais novos ao mapa.",
-  "blocos": [
-   {
-    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
-   },
-   {
-    "h": "Onde entraram os locais novos"
-   },
-   {
-    "lista": [
-     "📦 Caixas amarelas de saque: 215 locais novos (ex.: At a house with colourful lights, Black Lockbox (Crude Island building), Black Loot Boxes)",
-     "🔐 Cofres: 185 locais novos (ex.: Cash Box (behind a locked door), Cofre, Cofre - Room 103)",
-     "❗ Eventos aleatórios: 171 locais novos (ex.: #NoFlushers Flyer (toilet block), Alien Abduction, Alien Nightmare)",
-     "🔒 Contêineres SCOOP: 88 locais novos (ex.: Box, Loop containers, Scoop box)",
-     "🚗 Veículos especiais: 85 locais novos (ex.: '65 Albany Buccaneer, Airboat, Albany Devanity '59 (lowrider))",
-     "🥚 Easter eggs e segredos: 82 locais novos (ex.: #NoFlushers QR Code (bar bathroom), #NoFlushers QR Code (men's bathroom), #NoFlushers QR Code (shower))",
-     "📦 Pacotes escondidos: 75 locais novos (ex.: Adrenaline Pills in First Aid Box, Black Box (site office), Black Loot Box (fruit stand))",
-     "🧨 Armas para pegar: 54 locais novos (ex.: 556 Assault Rifle (Rodgers Ranch, stand 8), Aluminum Bat (motel, 2nd floor), Baseball Bat (apartment 1))"
-    ]
-   },
-   {
-    "p": "E mais 22 outras categorias com novidades."
    },
    {
     "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
