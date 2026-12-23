@@ -1,6 +1,53 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261223",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-23",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 111 locais novos",
+  "resumo": "A atualização de 23/12/2026 trouxe 111 locais novos ao mapa.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "❗ Eventos aleatórios: 51 locais novos (ex.: Bag Thief, Carjacker at Gunpoint, Carjacker at Gunpoint)",
+     "🏹 Caça: 12 locais novos (ex.: Albino American Alligator, Albino American Alligator, Albino American Alligator)",
+     "📦 Pacotes escondidos: 11 locais novos (ex.: Anabolics (Gym Room), Black Lockbox (Bait Shop), Black Lockbox (Garth's Boat Repairs))",
+     "📍 Outros: 10 locais novos (ex.: Bald Eagle, Bengal, Big Brown Bat)",
+     "📦 Caixas amarelas de saque: 8 locais novos (ex.: Caixa amarela de saque (Airport Crates), Caixa amarela de saque (Airport Phone Box), Caixa amarela de saque (Aqua Stadium Stands))",
+     "🎡 Lazer e esporte: 8 locais novos (ex.: Beach Gym (Belpoint), Garage Gym (Capri), Garage Gym (Waning Sands))",
+     "🥚 Secrets and easter eggs: 5 locais novos (ex.: Burning House, Ferris Wheel Date, Mandy's Car Trunk)",
+     "🧨 Armas para pegar: 3 locais novos (ex.: Bae-Luxe's Bat, Bae-Luxe's W-10, Roxy's W-10)"
+    ]
+   },
+   {
+    "p": "E mais 3 outras categorias com novidades."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "event"
+    },
+    "rotulo": "Ver Eventos aleatórios no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261222",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
@@ -504,53 +551,6 @@ window.BLOG_AUTO = [
      "cat": "meteorite"
     },
     "rotulo": "Ver Meteoritos no mapa"
-   }
-  ],
-  "fontes": [
-   {
-    "nome": "Open GTA 6 Map (CC BY 4.0)",
-    "url": "https://github.com/fbritoferreira/gta6"
-   }
-  ]
- },
- {
-  "id": "novidades-gta6-20261205",
-  "jogo": "gta6",
-  "capa": "imagens/blog/gta6-comunidade.jpg",
-  "data": "2026-12-05",
-  "auto": true,
-  "titulo": "Novidades no mapa do GTA VI: 158 locais novos",
-  "resumo": "A atualização de 05/12/2026 trouxe 158 locais novos ao mapa.",
-  "blocos": [
-   {
-    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
-   },
-   {
-    "h": "Onde entraram os locais novos"
-   },
-   {
-    "lista": [
-     "📦 Caixas amarelas de saque: 39 locais novos (ex.: Dolphin Mailbox, Mailbox (cash), Walrus Mailbox)",
-     "❗ Eventos aleatórios: 32 locais novos (ex.: Abandoned Car with Cocaine, Arrested Woman, Caixa eletrônico Robbery (two brothers))",
-     "🚗 Veículos especiais: 20 locais novos (ex.: '90 Willard Lasso, Bravado Bison 900 '95, Classique Stallion '68)",
-     "🥚 Easter eggs e segredos: 12 locais novos (ex.: Baby Bonnet Cat, Bird Cult Clue (Birdgate Hoax sign), Four Cats in a Garage)",
-     "🔒 Contêineres SCOOP: 11 locais novos (ex.: SCOOP Box (mechanic's workshop), Contêiner SCOOP, Contêiner SCOOP)",
-     "🧨 Armas para pegar: 9 locais novos (ex.: BZI Vatra, Fortune & Son Gorse 425, Fortune & Son Laird 350)",
-     "📦 Pacotes escondidos: 8 locais novos (ex.: Acid and Shrooms, Black Loot Box (cash), Dolphin Mailbox)",
-     "☄️ Meteoritos: 4 locais novos (ex.: Fragmento de meteorito (Mount Kalaga), Fragmento de meteorito (near the truck crash), Fragmento de meteorito (roof))"
-    ]
-   },
-   {
-    "p": "E mais 11 outras categorias com novidades."
-   },
-   {
-    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
-   },
-   {
-    "ver": {
-     "cat": "lootbox"
-    },
-    "rotulo": "Ver Caixas amarelas de saque no mapa"
    }
   ],
   "fontes": [
