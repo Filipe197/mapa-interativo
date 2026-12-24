@@ -1,6 +1,53 @@
 /* Gerado por ferramentas/gerar-novidades.js — não edite à mão. */
 window.BLOG_AUTO = [
  {
+  "id": "novidades-gta6-20261224",
+  "jogo": "gta6",
+  "capa": "imagens/blog/gta6-comunidade.jpg",
+  "data": "2026-12-24",
+  "auto": true,
+  "titulo": "Novidades no mapa do GTA VI: 124 locais novos",
+  "resumo": "A atualização de 24/12/2026 trouxe 124 locais novos ao mapa.",
+  "blocos": [
+   {
+    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
+   },
+   {
+    "h": "Onde entraram os locais novos"
+   },
+   {
+    "lista": [
+     "📦 Pacotes escondidos: 20 locais novos (ex.: Cash (Ventilation Shaft), Cash Box (Bank Storage Room), Cash Box (Blessed Food Market))",
+     "❗ Eventos aleatórios: 17 locais novos (ex.: Bag Thief, Car Thief, Corrupt Cops Shake Down a Driver)",
+     "👕 Clothing pickups: 15 locais novos (ex.: Changing Bag (swimwear), Changing Bag (swimwear), Changing Bag (swimwear))",
+     "🚗 Veículos especiais: 12 locais novos (ex.: Airgator Airboat 09, Declasse Tulip M-100 '78, Dinka Double-T)",
+     "📦 Caixas amarelas de saque: 10 locais novos (ex.: Caixa amarela de saque (Billboard), Caixa amarela de saque (Bridge Support Beam), Caixa amarela de saque (By the Tree))",
+     "🪂 Saltos BASE e paraquedas: 9 locais novos (ex.: Paraquedas (Albany Hotel), Paraquedas (By the Helipad), Paraquedas (By the Stairs))",
+     "🧨 Armas para pegar: 9 locais novos (ex.: Baseball Bat, Baseball Bat, Duke Arms 556 Assault Rifle)",
+     "🧰 SCOOP containers: 7 locais novos (ex.: Contêiner SCOOP, Caixote SCOOP, Caixote SCOOP)"
+    ]
+   },
+   {
+    "p": "E mais 7 outras categorias com novidades."
+   },
+   {
+    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
+   },
+   {
+    "ver": {
+     "cat": "package"
+    },
+    "rotulo": "Ver Pacotes escondidos no mapa"
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Open GTA 6 Map (CC BY 4.0)",
+    "url": "https://github.com/fbritoferreira/gta6"
+   }
+  ]
+ },
+ {
   "id": "novidades-gta6-20261223",
   "jogo": "gta6",
   "capa": "imagens/blog/gta6-comunidade.jpg",
@@ -511,46 +558,6 @@ window.BLOG_AUTO = [
      "cat": "event"
     },
     "rotulo": "Ver Eventos aleatórios no mapa"
-   }
-  ],
-  "fontes": [
-   {
-    "nome": "Open GTA 6 Map (CC BY 4.0)",
-    "url": "https://github.com/fbritoferreira/gta6"
-   }
-  ]
- },
- {
-  "id": "novidades-gta6-20261206",
-  "jogo": "gta6",
-  "capa": "imagens/blog/gta6-comunidade.jpg",
-  "data": "2026-12-06",
-  "auto": true,
-  "titulo": "Novidades no mapa do GTA VI: 371 locais novos",
-  "resumo": "A atualização de 06/12/2026 trouxe 371 locais novos ao mapa.",
-  "blocos": [
-   {
-    "p": "Este post foi gerado automaticamente pela atualização diária do site, que compara os dados de hoje com os da última atualização. Os locais vêm de Open GTA 6 Map."
-   },
-   {
-    "h": "Onde entraram os locais novos"
-   },
-   {
-    "lista": [
-     "☄️ Meteoritos: 158 locais novos (ex.: (trash), Burg base meteorites, FeatherStone Islands)",
-     "🔒 Contêineres SCOOP: 116 locais novos (ex.: 3x SCOOP Containers, cocaine, Cocaine container)",
-     "📍 Outros: 96 locais novos (ex.: Badger R&D Tower, Gold Doubloon, Gold Doubloon)",
-     "❗ Eventos aleatórios: 1 local novo (ex.: M7 Gang Initiation)"
-    ]
-   },
-   {
-    "p": "Locais novos sem captura de tela ou fonte aparecem com a etiqueta “não confirmado”."
-   },
-   {
-    "ver": {
-     "cat": "meteorite"
-    },
-    "rotulo": "Ver Meteoritos no mapa"
    }
   ],
   "fontes": [
